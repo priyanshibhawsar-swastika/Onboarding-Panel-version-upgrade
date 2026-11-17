@@ -4,13 +4,16 @@
 @import 'responsive';
 @import './pages/authentication-page';
 @import './pages/review-card';
+@import 'framework-compat';
 body{
     background-color: #F0F3F6 !important;
 }
-[type="radio"]:checked + label:before, [type="radio"]:not(:checked) + label:before {
+[type="radio"]:checked:not(.mdc-radio__native-control) + label:before,
+[type="radio"]:not(:checked):not(.mdc-radio__native-control) + label:before {
     top: 10px;
 }
-[type="radio"]:checked + label:after, [type="radio"]:not(:checked) + label:after{
+[type="radio"]:checked:not(.mdc-radio__native-control) + label:after,
+[type="radio"]:not(:checked):not(.mdc-radio__native-control) + label:after{
     top: 14px;
 }
 .payment_type .foorm-group{

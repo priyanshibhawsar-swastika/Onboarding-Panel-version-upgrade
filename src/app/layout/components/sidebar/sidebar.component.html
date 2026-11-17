@@ -1,4 +1,4 @@
-<div id="sidebar" [ngStyle]="{ 'width.px': sidenavWidth }" (mouseleave)="decrease()" (mouseenter)="increase()">
+<div id="sidebar" [class.collapsed]="hideName" [ngStyle]="{ 'width.px': sidenavWidth }" (mouseleave)="decrease()" (mouseenter)="increase()">
     <!-- <div id="sidebar">(mouseenter)="increase()"-->
     <mat-nav-list opened="true">
         <div class="sidebar-header header-cover text-center">
@@ -22,39 +22,39 @@
         </a> -->
         <a mat-list-item class="height_69" [ngClass]="{'color_blue':activeHome}" (click)="goToHome()" [routerLink]="['dashboard']">
             <mat-icon class="sidenav-icon"><img class="center" src="./../assets/images/home.png" width="20"></mat-icon>
-            <div class="text-center font_color nav_menu">HOME</div>
+            <span class="font_color nav_menu">HOME</span>
         </a>
         <a mat-list-item class="height_69" [routerLinkActive]="'color_blue'" (click)="activeHome = false" *ngIf="userDept == 'Modification'" [routerLink]="['pan-status']">
             <mat-icon class="sidenav-icon"><img class="center" src="./../assets/images/Document-Icon@2x.png" width="20"></mat-icon>
-            <div class="text-center font_color nav_menu">PAN STATUS</div>
+            <span class="font_color nav_menu">PAN STATUS</span>
         </a>
         <a mat-list-item class="height_69" (click)="updateDepartMent(userDept == 'Modification' ? 'KYC' : 'Modification')" *ngIf="actualUserDept == 'KYC'">
             <mat-icon class="sidenav-icon"><i class="fa fa-retweet center" aria-hidden="true" ></i></mat-icon>
-            <div class="text-center font_color nav_menu">{{userDept == 'Modification' ? 'GO TO ACCOUNT OPENING' : 'GO TO MODIFICATION'}}</div>
+            <span class="font_color nav_menu">{{userDept == 'Modification' ? 'GO TO ACCOUNT OPENING' : 'GO TO MODIFICATION'}}</span>
         </a>
         <a mat-list-item class="height_69" (click)="updateDepartMent(userDept == 'Administrator' ?  'KYC' : 'Administrator')" *ngIf="actualUserDept == 'KYC' && (userDept == 'Administrator' || userDept == 'Modification' || userDept=='KYC')">
             <mat-icon class="sidenav-icon"><i class="fa fa-retweet center" aria-hidden="true" ></i></mat-icon>
-            <div class="text-center font_color nav_menu">{{userDept == 'Administrator' ? 'GO TO ACCOUNT OPENING' : 'GO TO ADMIN'}}</div>
+            <span class="font_color nav_menu">{{userDept == 'Administrator' ? 'GO TO ACCOUNT OPENING' : 'GO TO ADMIN'}}</span>
         </a>
         
 
           <!-- <a mat-list-item class="height_69" [href]="clientUpdatinLink" target="_blank" *ngIf="userDept == 'Modification'">
             <mat-icon class="sidenav-icon"><i class="fa fa-user-o" aria-hidden="true"></i></mat-icon>
-            <div class="text-center font_color nav_menu text-uppercase">Update Info</div>
+            <span class="font_color nav_menu text-uppercase">Update Info</span>
         </a> -->
 
         <a *ngIf="userDept == 'KYC'" (click)="activeHome = false" mat-list-item [routerLinkActive]="'color_blue'" class="height_69" [routerLink]="['remarks']">
             <mat-icon class="sidenav-icon"><img class="center" src="./../assets/images/remark.png" width="20"></mat-icon>
-            <div class="text-center font_color nav_menu">REMARKS</div>
+            <span class="font_color nav_menu">REMARKS</span>
         </a>
         <div class="bottom_menu">
             <a mat-list-item [routerLinkActive]="'color_blue'" (click)="activeHome = false" class="height_69" [routerLink]="['settings']">
                 <mat-icon class="sidenav-icon"><img class="center" src="./../assets/images/setting.png" width="20"></mat-icon>
-                <div class="text-center font_color nav_menu">SETTINGS</div>
+                <span class="font_color nav_menu">SETTINGS</span>
             </a>
             <a mat-list-item [routerLinkActive]="'color_blue'" (click)="activeHome = false" class="height_69" (click)="CRS.onLoggedout()">
                 <mat-icon class="sidenav-icon"><img class="center" src="./../assets/images/logout.png" width="20"></mat-icon>
-                <div class="text-center font_color nav_menu">LOGOUT</div>
+                <span class="font_color nav_menu">LOGOUT</span>
             </a>
         </div>
     </mat-nav-list>

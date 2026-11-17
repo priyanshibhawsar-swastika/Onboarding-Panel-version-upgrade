@@ -1,8 +1,7 @@
 @import '../layout/payments/scss/variables/variables';
-*,:host{
-    
+:host {
+    display: block;
+    min-height: 100vh;
     font-family: $font-family;
-}
-*,:host,body{
-    background-color: #F0F3F6 !important;
+    background-color: #F0F3F6;
 }

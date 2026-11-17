@@ -1,6 +1,7 @@
 @import '../../../layout/payments/scss/variables/variables';
 
-:host  .mat-card-header-text {
+:host .mat-card-header-text,
+:host .mat-mdc-card-header-text {
     width: 100%;
     text-align: right;
 }
@@ -9,19 +10,24 @@
     font-size: 40px;
 }
 
-.mat-card {
+.mat-card,
+.mat-mdc-card {
     color: $white;
-    .mat-card-header {
+    .mat-card-header,
+    .mat-mdc-card-header {
         width: 100%;
     }
-    .mat-card-title {
+    .mat-card-title,
+    .mat-mdc-card-title {
         font-size: 40px !important;
     }
-    .mat-card-subtitle {
+    .mat-card-subtitle,
+    .mat-mdc-card-subtitle {
         color: $white;
     }
 
-    .mat-card-actions {
+    .mat-card-actions,
+    .mat-mdc-card-actions {
         a {
             text-decoration: none;
             cursor: pointer;
@@ -30,18 +36,22 @@
     }
 }
 
-.mat-card.danger {
+.mat-card.danger,
+.mat-mdc-card.danger {
     background: linear-gradient(60deg, #ec407a, #d81b60);
 }
 
-.mat-card.warn {
+.mat-card.warn,
+.mat-mdc-card.warn {
     background: linear-gradient(60deg, #ffa726, #fb8c00);
 }
 
-.mat-card.success {
+.mat-card.success,
+.mat-mdc-card.success {
     background: linear-gradient(60deg, #66bb6a, #43a047);
 }
 
-.mat-card.info {
+.mat-card.info,
+.mat-mdc-card.info {
     background: linear-gradient(60deg, #26c6da, #00acc1);
 }

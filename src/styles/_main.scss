@@ -317,13 +317,13 @@ header .fix-nav a.active{
 .filter_nav a i{
     margin-right: 10px;
 }
-[type="checkbox"]:checked,
-[type="checkbox"]:not(:checked) {
+input[type="checkbox"]:checked:not(.mdc-checkbox__native-control),
+input[type="checkbox"]:not(:checked):not(.mdc-checkbox__native-control) {
     position: absolute;
     left: -9999px;
 }
-[type="checkbox"]:checked + label,
-[type="checkbox"]:not(:checked) + label
+input[type="checkbox"]:checked:not(.mdc-checkbox__native-control) + label,
+input[type="checkbox"]:not(:checked):not(.mdc-checkbox__native-control) + label
 {
     position: relative;
     padding-left: 28px;
@@ -333,8 +333,8 @@ header .fix-nav a.active{
     color: #666;
     font-weight: font-weight(300);
 }
-[type="checkbox"]:checked + label:before,
-[type="checkbox"]:not(:checked) + label:before {
+input[type="checkbox"]:checked:not(.mdc-checkbox__native-control) + label:before,
+input[type="checkbox"]:not(:checked):not(.mdc-checkbox__native-control) + label:before {
     content: '';
     position: absolute;
     left: 0;
@@ -346,8 +346,8 @@ header .fix-nav a.active{
     border-radius: 4px;
     font-weight: font-weight(300);
 }
-[type="checkbox"]:checked + label:after,
-[type="checkbox"]:not(:checked) + label:after {
+input[type="checkbox"]:checked:not(.mdc-checkbox__native-control) + label:after,
+input[type="checkbox"]:not(:checked):not(.mdc-checkbox__native-control) + label:after {
     color: $primary-blue;
     position: absolute;
     top: 3px;
@@ -357,12 +357,12 @@ header .fix-nav a.active{
     font: normal normal normal 14px/1 FontAwesome;
     font-weight: font-weight(300);
 }
-[type="checkbox"]:not(:checked) + label:after {
+input[type="checkbox"]:not(:checked):not(.mdc-checkbox__native-control) + label:after {
     opacity: 0;
     -webkit-transform: scale(0);
     transform: scale(0);
 }
-[type="checkbox"]:checked + label:after {
+input[type="checkbox"]:checked:not(.mdc-checkbox__native-control) + label:after {
     opacity: 1;
     -webkit-transform: scale(1);
     transform: scale(1);
@@ -418,7 +418,8 @@ mfbootstrappaginator mfpaginator ul{
         margin-bottom: 10px;
     }
 }
-.mat-nav-list .mat-icon{
+.mat-nav-list .mat-icon,
+.mat-mdc-nav-list .mat-icon {
     width: auto;
 }
 .layout_customer b{
@@ -873,7 +874,8 @@ color:$white !important;
 
 }
 
-span.mat-button-wrapper {
+span.mat-button-wrapper,
+.mdc-button__label {
     text-transform: uppercase;
     font-size: font-size(12);
     letter-spacing: 1px;

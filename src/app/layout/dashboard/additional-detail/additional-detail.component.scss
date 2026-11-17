@@ -138,7 +138,8 @@ button:focus{
     .custom-checkbox .custom-control-input:checked~.custom-control-label::after{
         background-image:none !important; color:$white;
     }
-    .mat-form-field{width:100%;}
+    .mat-form-field,
+    .mat-mdc-form-field { width: 100%; }
     .top-nav{
         background:#ccc; margin-bottom: 15px; display: flex;
         .nav_content {
