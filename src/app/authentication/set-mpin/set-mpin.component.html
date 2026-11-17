@@ -1,0 +1,96 @@
+<section class="authScreen d-flex align-items-center justify-content-center">
+  <div class="authScreen_bg d-flex align-items-center justify-content-center">
+    <div class="brandDetail d-flex flex-column align-items-center justify-content-center">
+      <img src="assets/images/swastika-white-logo.svg" alt="Swastika" />
+      <h1 class="mb-0">Welcome to <br> Swastika Onboarding</h1>
+    </div>
+  </div>
+
+  <div class="authScreen_form d-flex align-items-center justify-content-center">
+    <div class="card rounded">
+      <div class="box setMpinBox">
+        <div class="setMpinHeading">
+          <h2 class="otpHeading">Set MPIN</h2>
+          <p>Create a secure 4-digit MPIN and confirm it to continue.</p>
+        </div>
+
+        <form class="setMpinForm" [formGroup]="setPinForm" (ngSubmit)="setMpin()" autocomplete="off">
+          <div class="form-group">
+            <label class="email-label">Enter PIN</label>
+            <div class="otpField setMpinCode">
+              <input [type]="shaowpin ? 'text' : 'password'" class="form-control" id="digit_1" name="digit-1"
+                data-next="digit-2" maxlength="1" (click)="selectField($event)"
+                onkeypress='return event.charCode >= 48 && event.charCode <= 57'
+                (keyup)="keytab($event,1,'First')" (input)="checkPin()" formControlName="digit_1"
+                aria-label="MPIN digit 1" />
+              <input [type]="shaowpin ? 'text' : 'password'" class="form-control" id="digit_2" name="digit-2"
+                data-next="digit-3" data-previous="digit-1" maxlength="1" (click)="selectField($event)"
+                (keyup)="keytab($event,1,'')" (input)="checkPin()"
+                onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_2"
+                aria-label="MPIN digit 2" />
+              <input [type]="shaowpin ? 'text' : 'password'" class="form-control" id="digit_3" name="digit-3"
+                data-next="digit-4" data-previous="digit-2" maxlength="1" (click)="selectField($event)"
+                (keyup)="keytab($event,1,'')" (input)="checkPin()"
+                onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_3"
+                aria-label="MPIN digit 3" />
+              <input [type]="shaowpin ? 'text' : 'password'" class="form-control" id="digit_4" name="digit-4"
+                data-previous="digit-3" maxlength="1" (click)="selectField($event)"
+                (keyup)="keytab($event,1,'Fourth')" (input)="checkPin()"
+                onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_4"
+                aria-label="MPIN digit 4" />
+              <button type="button" class="setMpinVisibility" (click)="shaowpin = !shaowpin"
+                [attr.aria-label]="shaowpin ? 'Hide MPIN' : 'Show MPIN'">
+                <i [ngClass]="!shaowpin ? 'icon-eye-off' : 'icon-eye'" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div *ngIf="weakPinMSG" class="invalid-feedback d-block">
+              {{weakPinMSG}}
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="email-label">Confirm PIN</label>
+            <div class="otpField setMpinCode">
+              <input [type]="confirmPin ? 'text' : 'password'" class="form-control" id="digit_5" name="digit-5"
+                data-next="digit-5" maxlength="1" (click)="selectField($event)"
+                onkeypress='return event.charCode >= 48 && event.charCode <= 57'
+                (keyup)="keytab($event,1,'First')" (input)="checkPin()" formControlName="digit_5"
+                aria-label="Confirm MPIN digit 1" />
+              <input [type]="confirmPin ? 'text' : 'password'" class="form-control" id="digit_6" name="digit-6"
+                data-next="digit-7" data-previous="digit-5" maxlength="1" (click)="selectField($event)"
+                (keyup)="keytab($event,1,'')" (input)="checkPin()"
+                onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_6"
+                aria-label="Confirm MPIN digit 2" />
+              <input [type]="confirmPin ? 'text' : 'password'" class="form-control" id="digit_7" name="digit-7"
+                data-next="digit-8" data-previous="digit-6" maxlength="1" (click)="selectField($event)"
+                (keyup)="keytab($event,1,'')" (input)="checkPin()"
+                onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_7"
+                aria-label="Confirm MPIN digit 3" />
+              <input [type]="confirmPin ? 'text' : 'password'" class="form-control" id="digit_8" name="digit-8"
+                data-previous="digit-7" maxlength="1" (click)="selectField($event)"
+                (keyup)="keytab($event,1,'')" (input)="checkPin()"
+                onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_8"
+                aria-label="Confirm MPIN digit 4" />
+              <button type="button" class="setMpinVisibility" (click)="confirmPin = !confirmPin"
+                [attr.aria-label]="confirmPin ? 'Hide confirmation PIN' : 'Show confirmation PIN'">
+                <i [ngClass]="!confirmPin ? 'icon-eye-off' : 'icon-eye'" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div *ngIf="matchPassword" class="invalid-feedback d-block">
+              Enter PIN and confirmation PIN must match.
+            </div>
+          </div>
+
+          <button type="submit" [disabled]="setPinForm.invalid || loading || matchPassword || weakPinMSG"
+            class="btn btn_form text-uppercase w-100">
+            Continue
+            <span *ngIf="loading" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+              <span class="sr-only">Loading...</span>
+            </span>
+          </button>
+        </form>
+
+        <h6 class="mb-0 mt-3 text-center">Version 2.0.0</h6>
+      </div>
+    </div>
+  </div>
+</section>

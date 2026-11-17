@@ -1,0 +1,160 @@
+.btn:focus,
+.btn.active,
+input:focus,
+input:hover,
+button:focus,
+button.focus,
+button:hover,
+button:active,
+button.active,
+.selectpicker:focus,
+a:focus,
+.btn:active:focus {
+    @include no-outline();
+}
+a,.btn{
+    @include transition(all 0.3s ease 0s);
+    &:hover,&:focus{
+        text-decoration: none;outline: none;box-shadow: none;
+    }
+}
+
+// font and colors
+.font-reg{font-family:$font-reg;}
+.font-semi{font-family:$font-semi;}
+.font-med{font-family:$font-med;}
+.font-bold{font-family:$font-bold;}
+
+.grey-color{color:$grey !important;}
+.red-color{color:$orange !important;}
+.green-color{color:$green !important;}
+ 
+.text-danger{color: $red !important;}
+.text-success{color: $green !important;}
+.common-gredient{background-image:linear-gradient(120deg, #00e4d0, #5983e8); color: $white;}
+
+.shadow{
+  @include box-shadow(0,0,30px,rgba(black,0.08));
+}
+
+// headings
+.h-16{
+    font-size: font-size(16);
+}
+
+.h-18{
+    font-size: font-size(18);
+
+    @include media-breakpoint-down(lg){
+       font-size:17px;
+    }
+
+    @include media-breakpoint-down(md){
+       font-size:16px;
+    }
+    @include media-breakpoint-down(xs){ 
+        font-size:15px;
+     }
+}
+
+.h-20{
+    font-size: font-size(20);font-family: $font-semi;
+
+    @include media-breakpoint-down(lg){
+       font-size:18px;
+    }
+
+    @include media-breakpoint-down(md){
+       font-size:17px;
+    }
+}
+
+.h-22{
+    font-size: 22px;font-family: $font-semi;
+    @include media-breakpoint-down(lg){
+       font-size:20px;
+    }
+
+    @include media-breakpoint-down(md){
+       font-size:18px;
+    }
+}
+
+.h-24{
+    font-size: 24px;color:$black;
+
+    @include media-breakpoint-down(lg){
+       font-size:20px;
+    }
+    @include media-breakpoint-down(md){
+        font-size:18px
+    }
+}
+
+.h-30{
+    font-size: 30px;color:$black;font-family: $font-bold; 
+    
+	@media(max-width:1440px){
+		font-size: 26px;
+	}
+
+    @include media-breakpoint-down(lg){
+       font-size:20px;
+    }
+    @include media-breakpoint-down(md){
+        font-size:18px
+    }
+}
+
+.badge{
+	padding: 5px 10px;font-weight: normal;font-size: font-size(14);min-width: 95px;
+	&.badge-success{
+		background-color:#C8FBD3; color: $green;
+	}
+  &.badge-danger{
+    background-color:#FDDFCE;color: $orange;
+  }
+  &.badge-info{
+     background-color:#E4D2FA;color: $blue;
+  }
+  @include media-breakpoint-down(lg){
+      padding:4px 12px;font-size:12px;
+  }
+}
+
+/*//alert*/
+.alert {
+    border-width: 0 0 0 3px;
+    border-style: solid;
+    padding: 5px 10px;
+    border-radius: 0px;
+    margin-bottom:0px;
+    text-align:center;
+    font-size: font-size(15);
+    &.alert-danger {
+        color: #a94442;
+        background-color: #f2dede;
+        border-color: #A94442;
+    }
+    &.alert-success {
+        color: #3c763d;
+        background-color: #dff0d8;
+        border-color: #59935A;
+    }
+    &.alert-info {
+        color: #31708f;
+        background-color: #d9edf7;
+        border-color: #4C8BAA;
+    }
+    &.alert-warning {
+        background-color: #F6F2DD;
+        border-color: #AF9260;
+        color: #8A6D3B;
+    }
+}
+//
+.form-control.is-invalid, .was-validated .form-control:invalid,.form-control.is-valid, .was-validated .form-control:valid{
+	background-image: none;
+}
+ 
+

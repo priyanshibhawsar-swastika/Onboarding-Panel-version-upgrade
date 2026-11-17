@@ -1,0 +1,110 @@
+@import '../../../layout/payments/scss/variables/variables';
+.head{
+    font-weight: font-weight(300);
+}
+.btn_form{
+    background-color: transparent;
+    color: $white;
+    padding:15px;
+	font-size: font-size(12);
+    letter-spacing: 1px;
+	border-radius: .2rem;
+	margin: 10px 0 0 0;
+}
+
+.head_2{
+    font-weight: font-weight(300);
+    margin-top: 5%
+}
+.stock{
+    width: 41px;
+    height: 14px;
+    font-size: font-size(12);
+    font-weight: font-weight(500);
+    line-height: 1.17;
+    text-align: left;
+    color: rgba(69, 69, 69, 0.5);
+    margin-left:10% 
+}
+.call_feedback{
+    list-style: none;
+    margin-right: 27%;
+}
+.tel_list li{
+    width: 25%;
+    float: left;
+    margin: 0px;
+    padding: 7px;
+    border-right: 1px solid #ccc;
+}
+.tel_list li:last-child{
+    border: none;
+}
+.dateTime1{
+    display: inline-block;
+    width: 180px;
+    margin-right: 10px;
+}
+.dateTime2{
+    display: inline-block;
+    width: 150px;
+    margin-right: 10px;
+}
+.dateTime select{
+    display: inline-block;
+    width: 110px;
+    margin-right: 10px;
+}
+.customer_info p{
+    margin: 0px;
+    color: #999;
+}
+.green_shad{
+    padding: 15px 30px;
+    min-width: 45%;
+    color: $white;
+    text-align: center;
+    background-image: linear-gradient(#1DC4E9, #1DE9B6);
+    margin-top: 4%;
+    border: none;
+    display: inline-block;
+}
+thead{
+    background:#f0f0f0;
+    text-align: center;
+}
+td, th{
+    padding: 5px;
+}
+.table-responsive{
+    display: inline-block;
+}
+table.table thead th{
+    font-weight: font-weight(600);
+    text-align: left;
+}
+thead th,
+table td{
+    padding: 10px;
+}
+.btn_form_REJECTED{
+    border-radius: 2px;
+    padding: 13px 30px;
+    display: inline-block;
+    margin-top: 29px;
+    font-size: font-size(12);
+}
+
+.successfully {
+    font-size: font-size(18);
+}
+
+img.call_image {
+    margin-right: 10px;
+    width: 20px;
+	vertical-align: bottom;
+}
+.call_image{
+    font-size: font-size(16);
+    margin-right: 5px;
+}

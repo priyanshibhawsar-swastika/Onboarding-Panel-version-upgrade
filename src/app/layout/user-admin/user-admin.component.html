@@ -1,0 +1,2235 @@
+<div class="contentContainer pt-1 user-admin-page">
+    <mat-toolbar class="fix-nav justify-content-between" [hidden]="userDept == 'RBH'"> 
+        <div>
+            <span class="nav-spacer">Admin</span>
+
+            <a class="nav_content" [ngClass]="{'active':isActive==2}" *ngIf="userDept != 'CompanyAdmin'"
+                [class.active]="viewMode == 'tab1'" rel="tab1" (click)="viewMode ='tab1';OnStatusClick(2)">Add User</a>
+            <a class="nav_content" [ngClass]="{'active':isActive==6}" *ngIf="userDept != 'CompanyAdmin'"
+                [class.active]="viewMode == 'tab6'" rel="tab6" (click)="viewMode ='tab6';OnStatusClick(6)">Manage Client
+                Code</a>
+            <a class="nav_content" [ngClass]="{'active':isActive==5}" *ngIf="userDept != 'CompanyAdmin'"
+                [class.active]="viewMode == 'tab2'" rel="tab2" (click)="viewMode ='tab2';OnStatusClick(5)">Add
+                Branch</a>
+            <a class="nav_content" [ngClass]="{'active':isActive==4}"
+                *ngIf="userDept == 'Administrator' || userDept == 'CompanyAdmin'" [class.active]="viewMode == 'tab3'"
+                rel="tab3" (click)="viewMode ='tab3';OnStatusClick(4)">Transfer/Delete KYC</a>
+            <span *ngIf="userDetails.CompanyId==1">
+                <a class="nav_content" [ngClass]="{'active':isActive==7}"
+                    *ngIf="userDept == 'Administrator' || userDept == 'CompanyAdmin'"
+                    [class.active]="viewMode == 'tab4'" rel="tab4"
+                    (click)="viewMode ='tab4';OnStatusClick(7)">Report</a>
+            </span>
+            <a class="nav_content" [ngClass]="{'active':isActive==9}"
+                *ngIf="userDept == 'Administrator' || userDept == 'CompanyAdmin'" [class.active]="viewMode == 'tab9'"
+                rel="tab9" (click)="viewMode ='tab9'">
+                Kambala Client Creation
+            </a>
+            <a class="nav_content" [ngClass]="{'active':isActive==8}"
+                *ngIf="userDept == 'Administrator' || userDept == 'CompanyAdmin'" [class.active]="viewMode == 'tab8'"
+                rel="tab8" (click)="viewMode ='tab8';OnStatusClick(8)">Upload File</a>
+
+            <a class="nav_content" [ngClass]="{'active':isActive==10}"
+                *ngIf="userDept == 'Administrator' || userDept == 'CompanyAdmin'" [class.active]="viewMode == 'tab10'"
+                rel="tab10" (click)="viewMode ='tab10';OnStatusClick(10)">Pricing Plan</a>
+
+             <a class="nav_content" [ngClass]="{'active':isActive==11}"
+                *ngIf="userDept == 'Administrator' || userDept == 'CompanyAdmin'" [class.active]="viewMode == 'tab11'"
+                rel="tab11" (click)="viewMode ='tab11';OnStatusClick(11)">Modification Communication</a>
+
+        </div>
+
+
+
+    </mat-toolbar>
+
+
+
+    <div class="tab-slider-container " [ngSwitch]="viewMode">
+        <div id="tab1" class="tab-slider-body admin-table-tab" *ngSwitchCase="'tab1'">
+            <div class="user-list-heading user-directory-toolbar">
+                <div class="user-directory-title">
+                    <span class="user-list-heading__eyebrow">USER MANAGEMENT</span>
+                    <h2>User directory</h2>
+                </div>
+                
+                <div class="user-directory-actions">
+                    <div class="app-search-toggle user-directory-search">
+                        <div class="search-box">
+                            <input type="text"
+                                (keypress)="Helper.omitSpecialChar($event)"
+                                name="search"
+                                (keyup.enter)="onSearchChange(searchText)"
+                                [(ngModel)]="searchText"
+                                autocomplete="off"
+                                placeholder="Search users"
+                                aria-label="Search users">
+                            <span class="fa fa-search" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <span class="user-list-heading__count" *ngIf="employeeData">
+                        {{employeeData.length}} {{employeeData.length === 1 ? 'user' : 'users'}}
+                    </span>
+                    <button class="btn btn_form" (click)="addNewCustomer()">Add New User</button>
+                </div>
+            </div>
+
+            <div class="table-responsive dashboard-table-wrap">
+                <table class="table table-striped dashboard-table app-data-table"
+                    [mfData]="employeeData | search : {RMFullName: searchText,employeeCode: searchText,lastname: searchText, emailaddress: searchText, mobile: searchText, branch_name: searchText,UserStatus:searchText,department_name:searchText}"
+                    #mf="mfDataTable" [mfRowsOnPage]="25">
+                    <thead>
+                        <tr>
+                            <th style="width: 2%">
+                                <mfDefaultSorter by="srno">#</mfDefaultSorter>
+                            </th>
+                            <th style="width: 15%">
+                                <mfDefaultSorter by="RMFullName">Name</mfDefaultSorter>
+                            </th>
+                            <th style="width: 15%">
+                                <mfDefaultSorter by="emailaddress">Email</mfDefaultSorter>
+                            </th>
+                            <th style="width: 15%">
+                                <mfDefaultSorter by="mobile">Mobile</mfDefaultSorter>
+                            </th>
+                            <th style="width: 5%">
+                                <mfDefaultSorter by="employeeCode">Emp Code</mfDefaultSorter>
+                            </th>
+                            <th style="width: 15%">
+                                <mfDefaultSorter by="branch_name">Branch</mfDefaultSorter>
+                            </th>
+                            <th style="width: 5%">
+                                <mfDefaultSorter by="department_name">User Type</mfDefaultSorter>
+                            </th>
+                            <th style="width: 10%">
+                                <mfDefaultSorter by="UserStatus">Status</mfDefaultSorter>
+                            </th>
+                            <th style="width: 18%">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item_employee of mf.data | paginate: {itemsPerPage: usersPageSize, currentPage: usersPage, id: 'user-admin-users'};let i = index">
+                            <td>{{i + 1}}</td>
+                            <td>{{item_employee.RMFullName}} </td>
+                            <td class="user-admin-email">{{item_employee.emailaddress}}</td>
+                            <td>{{item_employee.mobile}}</td>
+                            <td>{{item_employee.employeeCode}}</td>
+                            <td>{{item_employee.branch_name}}</td>
+                            <td>{{item_employee.department_name}}</td>
+                            <td>
+                                <button mat-raised-button class="user-status user-status--inactive"
+                                    *ngIf="item_employee.UserStatus=='Inactive'"
+                                    (click)="activeuser(item_employee)">{{item_employee.UserStatus}}</button>
+                                <button mat-raised-button class="user-status user-status--active"
+                                    *ngIf="item_employee.UserStatus=='Active'"
+                                    (click)="deleteuser(item_employee)">{{item_employee.UserStatus}}</button>
+                            </td>
+                            <td class="user-admin-actions">
+                                <button type="button" class="user-admin-action" (click)="edituser(item_employee)"
+                                    title="EDIT USER" aria-label="Edit user">
+                                    <img src="./../../../assets/images/resume.png" alt="">
+                                </button>
+                                <button type="button" class="user-admin-action" title="RESET PASSWORD"
+                                    (click)="resetPassword(item_employee)" aria-label="Reset password">
+                                    <img src="./../../../assets/images/lock.png" alt="">
+                                </button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="row m-0 align-items-center transfer-kyc-pagination" *ngIf="employeeData && employeeData.length">
+                <div class="col-sm-3 pagination_section">
+                    <form autocomplete="off" class="form-inline m-0 text-13">
+                        <label class="my-1 mr-2 text-dark text-13" for="userListPageSize">RECORDS:</label>
+                        <select class="custom-select my-1 mr-sm-2 lead-select-options text-13"
+                            id="userListPageSize" [(ngModel)]="usersPageSize" name="userListPageSize"
+                            (ngModelChange)="usersPage = 1">
+                            <option [ngValue]="25">25</option>
+                            <option [ngValue]="50">50</option>
+                            <option [ngValue]="100">100</option>
+                        </select>
+                    </form>
+                </div>
+                <div class="pagination_section col-sm-9 text-right text-13">
+                    <pagination-controls (pageChange)="usersPage = $event" id="user-admin-users"></pagination-controls>
+                </div>
+            </div>
+            <!-- </form> -->
+        </div>
+
+        <div id="tab6" class="tab-slider-body admin-table-tab" *ngSwitchCase="'tab6'">
+            <form autocomplete="off" class="form-horizontal">
+                <div class="user-list-heading user-directory-toolbar">
+                    <div class="user-directory-title">
+                        <span class="user-list-heading__eyebrow">CLIENT CODE MANAGEMENT</span>
+                        <h2>Manage client code</h2>
+                    </div>
+                    <div class="user-directory-actions">
+                        <div class="app-search-toggle user-directory-search">
+                            <div class="search-box">
+                                <input type="text"
+                                    (keypress)="Helper.omitSpecialChar($event)"
+                                    name="clientCodeSearch"
+                                    [(ngModel)]="searchText"
+                                    autocomplete="off"
+                                    (keyup.enter)="onSearchChange(searchText)"
+                                    (ngModelChange)="clientCodesPage = 1"
+                                    placeholder="Search client codes"
+                                    aria-label="Search client codes">
+                                <span class="fa fa-search" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                        <span class="user-list-heading__count" *ngIf="clientcodedetails">
+                            {{clientcodedetails.length}} {{clientcodedetails.length === 1 ? 'code' : 'codes'}}
+                        </span>
+                        <button type="button" class="btn btn_form" (click)="openAddClientCodeDialog()">
+                            Add Client Code
+                        </button>
+                    </div>
+                </div>
+
+                <div class="table-responsive dashboard-table-wrap">
+                    <table class="table table-striped dashboard-table app-data-table"
+                        [mfData]="clientcodedetails | search : {Prefix: searchText, PrefixDigit: searchText, PrefixCount: searchText}"
+                        #mf="mfDataTable" [mfRowsOnPage]="clientcodedetails ? clientcodedetails.length : 1">
+                        <thead>
+                            <tr>
+                                <th style="width: 2%">
+                                    <mfDefaultSorter by="srno">#</mfDefaultSorter>
+                                </th>
+                                <th style="width: 15%">
+                                    <mfDefaultSorter by="Prefix">Prefix</mfDefaultSorter>
+                                </th>
+                                <th style="width: 15%">
+                                    <mfDefaultSorter by="PrefixDigit">Prefix Digit</mfDefaultSorter>
+                                </th>
+                                <th style="width: 15%">
+                                    <mfDefaultSorter by="PrefixCount">Prefix Count</mfDefaultSorter>
+                                </th>
+                                <th style="width: 5%">
+                                    <mfDefaultSorter by="employeeCode">Created Date</mfDefaultSorter>
+                                </th>
+
+                                <th style="width: 18%">Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let clientcodedata of mf.data | paginate: {itemsPerPage: clientCodesPageSize, currentPage: clientCodesPage, id: 'client-codes-table'};let i = index">
+                                <td>{{i + 1}}</td>
+                                <td>{{clientcodedata.Prefix}}</td>
+                                <td style="word-break: break-all">{{clientcodedata.PrefixDigit}}</td>
+                                <td>{{clientcodedata.PrefixCount}}</td>
+                                <td>{{clientcodedata.CreatedDate | date:'dd/MM/yyyy h:mm a'}}</td>
+                                <td><img (click)="editclientcodemodaldata(clientcodedata)"
+                                        style="width: 25px;margin-left: 10px;cursor: pointer;"
+                                        src="./../../../assets/images/resume.png" alt="alternative text"
+                                        title="EDIT CLIENT"> <span *ngIf="clientcodedata.PrefixCount == 0"></span>
+                                    <img *ngIf="clientcodedata.PrefixCount == 0"
+                                        style="width: 25px;margin-left: 10px;cursor: pointer;" alt="alternative text"
+                                        title="DELETE CLIENT" (click)="deleteclientcode(clientcodedata)"
+                                        src="./../../../assets/images/delete.png" title="DELETE KYC">
+
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row m-0 align-items-center transfer-kyc-pagination"
+                    *ngIf="clientcodedetails && clientcodedetails.length">
+                    <div class="col-sm-3 pagination_section">
+                        <form autocomplete="off" class="form-inline m-0 text-13">
+                            <label class="my-1 mr-2 text-dark" for="clientCodesPageSize">RECORDS:</label>
+                            <select class="custom-select my-1 mr-sm-2 lead-select-options text-13"
+                                id="clientCodesPageSize" [(ngModel)]="clientCodesPageSize" name="clientCodesPageSize"
+                                (ngModelChange)="clientCodesPage = 1">
+                                <option [ngValue]="25">25</option>
+                                <option [ngValue]="50">50</option>
+                                <option [ngValue]="100">100</option>
+                            </select>
+                        </form>
+
+                        <!-- <form autocomplete="off" class="form-inline m-0 text-13">
+                        <label class="my-1 mr-2 text-dark" for="userListPageSize">RECORDS:</label>
+                        <select class="custom-select my-1 mr-sm-2 lead-select-options text-13"
+                            id="userListPageSize" [(ngModel)]="usersPageSize" name="userListPageSize"
+                            (ngModelChange)="usersPage = 1">
+                            <option [ngValue]="25">25</option>
+                            <option [ngValue]="50">50</option>
+                            <option [ngValue]="100">100</option>
+                        </select>
+                    </form> -->
+                    </div>
+                    <!-- <div class="pagination_section col-sm-9 text-right text-13">
+                        <pagination-controls (pageChange)="clientCodesPage = $event"
+                            id="client-codes-table"></pagination-controls>
+                    </div> -->
+                    <div class="pagination_section col-sm-9 text-right text-13">
+                        <pagination-controls (pageChange)="clientCodesPage = $event" id="client-codes-table"></pagination-controls>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <div id="tab2" class="tab-slider-body admin-table-tab" *ngSwitchCase="'tab2'">
+            <form autocomplete="off" class="form-horizontal">
+                <div class="user-list-heading user-directory-toolbar">
+                    <div class="user-directory-title">
+                        <span class="user-list-heading__eyebrow">BRANCH MANAGEMENT</span>
+                        <h2>Branch directory</h2>
+                    </div>
+                    <div class="user-directory-actions">
+                        <div class="app-search-toggle user-directory-search">
+                            <!-- <button type="button" class="app-search-toggle__button" *ngIf="!branchSearchOpen"
+                                (click)="branchSearchOpen = true"
+                                aria-label="Open branch search" title="Search branches">
+                                <span class="fa fa-search" aria-hidden="true"></span>
+                            </button> -->
+                            <!-- <div class="app-search-toggle__fields">
+                                <input type="text" (keypress)="Helper.omitSpecialChar($event)"
+                                    name="branchSearch" [(ngModel)]="searchTextBranch" autocomplete="off"
+                                    (ngModelChange)="branchesPage = 1"
+                                    placeholder="Search branches" aria-label="Search branches">
+                            </div> -->
+                            <div class="search-box">
+                                <input type="text"
+                                    (keypress)="Helper.omitSpecialChar($event)"
+                                    name="branchSearch"
+                                    (keyup.enter)="onSearchChange(searchTextBranch)"
+                                    [(ngModel)]="searchTextBranch"
+                                    autocomplete="off"
+                                    placeholder="Search branches"
+                                    aria-label="Search branches">
+
+                                <span class="fa fa-search" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                        <span class="user-list-heading__count" *ngIf="branchData">
+                            {{branchData.length}} {{branchData.length === 1 ? 'branch' : 'branches'}}
+                        </span>
+                        <button type="button" class="btn btn_form" (click)="openClientFeedback()">Add New Branch</button>
+                    </div>
+                </div>
+
+
+                <div class="table-responsive dashboard-table-wrap">
+                <table class="table table-striped dashboard-table app-data-table"
+                    [mfData]="branchData | search : {branch_name: searchTextBranch, RegionalBranchName: searchTextBranch, BranchCode: searchTextBranch}"
+                    #mf="mfDataTable" [mfRowsOnPage]="branchData ? branchData.length : 1">
+                    <thead>
+                        <tr>
+                            <th style="width: 30%">
+                                <mfDefaultSorter by="branch_name">Branch</mfDefaultSorter>
+                            </th>
+                            <th style="width: 30%">
+                                <mfDefaultSorter by="RegionalBranchName">Regional Branch</mfDefaultSorter>
+                            </th>
+                            <th style="width: 20%">
+                                <mfDefaultSorter by="BranchCode">Branch Code</mfDefaultSorter>
+                            </th>
+                            <th style="width: 20%">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr *ngFor="let item of mf.data | paginate: {itemsPerPage: branchesPageSize, currentPage: branchesPage, id: 'branches-table'}">
+                            <td>{{item.branch_name}}</td>
+                            <td>{{item.RegionalBranchName}}</td>
+                            <td>{{item.BranchCode}}</td>
+                            <td (click)="editBranch(item)"><img style="width: 25px;margin-left: 10px;cursor: pointer;"
+                                    src="./../../../assets/images/resume.png" title="EDIT BRANCH"></td>
+                        </tr>
+                    </tbody>
+                </table>
+                </div>
+                <div class="row m-0 align-items-center transfer-kyc-pagination" *ngIf="branchData && branchData.length">
+                    <div class="col-sm-3 pagination_section">
+                        <form autocomplete="off" class="form-inline m-0 text-13">
+                            <label class="my-1 mr-2 text-dark" for="branchesPageSize">RECORDS:</label>
+                            <select class="custom-select my-1 mr-sm-2 lead-select-options text-13"
+                                id="branchesPageSize" [(ngModel)]="branchesPageSize" name="branchesPageSize"
+                                (ngModelChange)="branchesPage = 1">
+                                <option [ngValue]="25">25</option>
+                                <option [ngValue]="50">50</option>
+                                <option [ngValue]="100">100</option>
+                            </select>
+                        </form>
+                    </div>
+                    <div class="pagination_section col-sm-9 text-right text-13">
+                        <pagination-controls (pageChange)="branchesPage = $event"
+                            id="branches-table"></pagination-controls>
+                    </div>
+                </div>
+            </form>
+        </div>
+        <!--Transfer delete kyc tab data start-->
+        <div id="tab3" class="tab-slider-body admin-table-tab" *ngSwitchCase="'tab3'">
+            <div class="user-list-heading user-directory-toolbar">
+                <div class="user-directory-title">
+                    <span class="user-list-heading__eyebrow">APPLICATION ADMINISTRATION</span>
+                    <h2>Transfer or delete KYC</h2>
+                </div>
+                <div class="user-directory-actions application-admin-actions"
+                    *ngIf="userDept!='RBH' && userDept!='CompanyAdmin'">
+                    <div class="app-search-toggle user-directory-search">
+                        <div class="search-box">
+                            <input type="text"
+                                (keypress)="Helper.omitSpecialChar($event)"
+                                name="searchApplications"
+                                [(ngModel)]="searchTextForkyc"
+                                autocomplete="off"
+                                (keyup.enter)="onSearchChange(searchTextForkyc)"
+                                (ngModelChange)="kycPage = 1"
+                                placeholder="Search applications"
+                                aria-label="Search applications">
+
+                            <button type="button"
+                                class="app-search-submit"
+                                (click)="onSearchChange(searchTextForkyc)"
+                                aria-label="Search applications"
+                                title="Search applications">
+                                <span class="fa fa-search" aria-hidden="true"></span>
+                            </button>
+                            <button type="button"
+                                class="app-search-toggle__button"
+                                (click)="applicationSearchOpen = false; searchTextForkyc = ''; searchlength = 0; getKycData(statusId, 1, pageSize)"
+                                aria-label="Close application search"
+                                title="Close search">
+                                <span class="fa fa-times" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn_form"
+                        (click)="transferAllRMLead=true;!KYCPersionList ? getkycfromBranch('All','') : ''">
+                        Lead transfer to KYC
+                    </button>
+                    <button type="button" class="btn btn_form" (click)="openAadharForm()">Generate Aadhaar XML</button>
+                    <button type="button" class="btn btn_form" (click)="openKraForm()">Generate Bulk KRA PDF</button>
+                </div>
+            </div>
+
+
+            <div class="btn_section" *ngIf="userDept=='RBH'">
+                <div class="row">
+                    <div class="col-md-5">
+                        <div class="app-search-toggle">
+                            <div class="app-search-toggle__fields">
+                                <div class="search-hero" style="text-align: left;">
+                                    <input class="form-control fa" type="text" name="search"
+                                        (keypress)="Helper.omitSpecialChar($event)" [(ngModel)]="searchTextForkyc"
+                                        autocomplete="off" placeholder="Start searching for a Rejected KYC"
+                                        (keyup.enter)="onSearchChangeforRbh($event.target.value)"
+                                        (blur)="onSearchChangeforRbh($event.target.value)">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-7">
+                        <div class="row searchDate">
+                            <div class="col-md-5">
+                                <div class="form-group">
+                                    <input type="text" (keypress)="Helper.omitSpecialChar($event)" class="form-control"
+                                        placeholder="Start Date" name="startDate">
+                                </div>
+                            </div>
+                            <div class="col-md-5">
+                                <input type="text" (keypress)="Helper.omitSpecialChar($event)" class="form-control"
+                                    placeholder="End Date" name="endDate">
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn_form">Search</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <div class="btn_section" *ngIf="userDept=='CompanyAdmin'">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="app-search-toggle">
+                            <div class="app-search-toggle__fields">
+                                <div class="search-hero" style="text-align: left;">
+                                    <input class="form-control fa" type="text" (keypress)="Helper.omitSpecialChar($event)"
+                                        name="search" [(ngModel)]="searchTextForCompanyAdmin" autocomplete="off"
+                                        placeholder="Start searching for a Rejected KYC"
+                                        (keyup.enter)="onSearchChangeforCompanyAdmin($event.target.value)">
+                                    <div class="d-flex position-absolute search-action">
+                                        <span class="fa fa-times form-control-feedback mr-2" style="right: 20px;"
+                                            (click)="searchTextForCompanyAdmin = '';searchlength = 0; getAllekycByCompanyId(statusId)"
+                                            [hidden]="searchlength==0"></span>
+                                        <span class="fa fa-search form-control-feedback"
+                                            (click)="onSearchChangeforCompanyAdmin(searchTextForCompanyAdmin)"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div *ngIf="!searchlength">
+                <div class="tab-slider-nav" [hidden]="userDept == 'RBH' || userDept == 'CompanyAdmin'">
+                    <ul class="tab-slider-tabs">
+                        <li class="sub-tab-slider-trigger active" [class.active]="subViewMode == 'subtab1'"
+                            rel="subtab1" (click)="subViewMode ='subtab1';getKycData(2, 1, pageSize)">
+                            In-Process
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab2'" rel="subtab2"
+                            (click)="subViewMode ='subtab2';getKycData(5, 1, pageSize)">
+                            Pending Authorization
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab3'" rel="subtab3"
+                            (click)="subViewMode ='subtab3';getKycData(4, 1, pageSize)">
+                            Rejected
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab4'" rel="subtab4"
+                            (click)="subViewMode ='subtab4';getKycData(7, 1, pageSize)">
+                            Review
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab7'" rel="subtab7"
+                            (click)="subViewMode ='subtab7';getKycData(8, 1, pageSize)">
+                            Pending eSign
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab8'" rel="subtab8"
+                            (click)="subViewMode ='subtab8';getKycData(9, 1, pageSize)">
+                            Ready to dispatch
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab5'" rel="subtab5"
+                            (click)="subViewMode ='subtab5';getKycData(10, 1, pageSize)">
+                            Dispatched
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab6'" rel="subtab6"
+                            (click)="subViewMode ='subtab6';getKycData(6, 1, pageSize)">
+                            Authorized
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tab-slider-nav" *ngIf="userDept == 'CompanyAdmin'">
+                    <ul class="tab-slider-tabs">
+                        <li class="sub-tab-slider-trigger active" [class.active]="subViewMode == 'subtab1'"
+                            rel="subtab1" (click)="subViewMode ='subtab1';getAllekycByCompanyId(2)">
+                            In-Process
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab2'" rel="subtab2"
+                            (click)="subViewMode ='subtab2';getAllekycByCompanyId(5)">
+                            Pending Authorization
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab3'" rel="subtab3"
+                            (click)="subViewMode ='subtab3';getAllekycByCompanyId(4)">
+                            Rejected
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab4'" rel="subtab4"
+                            (click)="subViewMode ='subtab4';getAllekycByCompanyId(7)">
+                            Review
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab7'" rel="subtab7"
+                            (click)="subViewMode ='subtab7';getAllekycByCompanyId(8)">
+                            Pending eSign
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab8'" rel="subtab8"
+                            (click)="subViewMode ='subtab8';getAllekycByCompanyId(9)">
+                            Ready to dispatch
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab5'" rel="subtab5"
+                            (click)="subViewMode ='subtab5';getAllekycByCompanyId(10)">
+                            Dispatched
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab6'" rel="subtab6"
+                            (click)="subViewMode ='subtab6';getAllekycByCompanyId(6)">
+                            Authorized
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="tab-slider-nav" *ngIf="userDept == 'RBH'">
+                    <ul class="tab-slider-tabs">
+                        <li class="sub-tab-slider-trigger active" [class.active]="subViewMode == 'subtab1'"
+                            rel="subtab1" (click)="subViewMode ='subtab1';getAllekycbyRBH(2)">
+                            In-Process
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab2'" rel="subtab2"
+                            (click)="subViewMode ='subtab2';getAllekycbyRBH(5)">
+                            Pending Authorization
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab3'" rel="subtab3"
+                            (click)="subViewMode ='subtab3';getAllekycbyRBH(4)">
+                            Rejected
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab4'" rel="subtab4"
+                            (click)="subViewMode ='subtab4';getAllekycbyRBH(7)">
+                            Review
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab7'" rel="subtab7"
+                            (click)="subViewMode ='subtab7';getAllekycbyRBH(8)">
+                            Pending eSign
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab8'" rel="subtab8"
+                            (click)="subViewMode ='subtab8';getAllekycbyRBH(9)">
+                            Ready to dispatch
+                        </li>
+
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab5'" rel="subtab5"
+                            (click)="subViewMode ='subtab5';getAllekycbyRBH(10)">
+                            Dispatched
+                        </li>
+                        <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab6'" rel="subtab6"
+                            (click)="subViewMode ='subtab6';getAllekycbyRBH(6)">
+                            Authorized
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="tab-slider-container">
+                <div class="tab-slider-body-new">
+                    <form autocomplete="off" class="form-horizontal">
+                        <div class="table-responsive dashboard-table-wrap transfer-kyc-table-wrap">
+
+                            <table class="table table-striped dashboard-table app-data-table">
+                                <thead>
+                                    <tr>
+                                        <!-- <th style="width: 5%">Select</th> -->
+                                        <th style="width: 10%">
+                                            Customer Name
+                                        </th>
+                                        <th style="width: 10%">
+                                            PAN Number
+                                        </th>
+                                        <th style="width: 10%">
+                                            RM Name
+                                        </th>
+                                        <th style="width: 10%">
+                                            KYC
+                                        </th>
+                                        <th style="width: 10%">
+                                            Branch
+                                        </th>
+                                        <th *ngIf="searchlength" style="width: 10%" [hidden]="userDept == 'RBH'">
+                                            Staus
+                                        </th>
+                                        <th style="width: 10%" [hidden]="userDept == 'RBH'">
+                                            PDF
+                                        </th>
+                                        <th style="width: 10%" [hidden]="userDept == 'RBH'">
+                                            Transfer to RM
+                                        </th>
+                                        <th style="width: 10%" [hidden]="userDept == 'RBH'">
+                                            Transfer to KYC
+                                        </th>
+                                        <th style="width: 10%" [hidden]="userDept == 'RBH'">
+                                            Delete KYC
+                                        </th>
+                                        <th style="width: 30%" *ngIf="userDept == 'RBH'">
+                                            Rejected Remark
+                                        </th>
+                                        <th style="width: 10%" *ngIf="userDept == 'RBH'">
+                                            View All Rejected Remark
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr
+                                        *ngFor="let item_employee of ekycData | paginate: {itemsPerPage: pageSize, id: 'page', currentPage: p, totalItems: pageCount };let i = index">
+                                        <!-- <td>{{i + 1}}</td> -->
+                                        <!-- <td>
+                                            <div class="custom-checkbox td-checkbox" title="Select Lead">
+                                                <input type="checkbox" name="checkbox" (change)="multiSelect(item_employee.eKycApplicationId,$event)"
+                                                    value="{{item_employee.eKycApplicationId}}"
+                                                    id="{{item_employee.eKycApplicationId}}">
+                                                <label for="{{item_employee.eKycApplicationId}}"></label>
+                                            </div>
+                                        </td> -->
+                                        <td>{{item_employee.CustomerName}}</td>
+                                        <td>{{item_employee.PanNumber}}</td>
+                                        <td>{{item_employee.RMName}}</td>
+                                        <td>{{item_employee.KYCName}}</td>
+                                        <td>{{item_employee.BranchName}}</td>
+                                        <td *ngIf="searchlength"
+                                            [ngClass]="{'text-success': item_employee.StatusId == 6, 'text-warning': item_employee.StatusId == 2, 'text-danger': item_employee.StatusId == 4, 'text-primary': item_employee.StatusId == 5}">
+                                            {{item_employee.StatusName}}</td>
+                                        <td *ngIf="userDept == 'RBH'">{{item_employee.Remark}}</td>
+
+                                        <td (click)="viewAllRemark(item_employee,item_employee.StatusId)"
+                                            *ngIf="userDept == 'RBH'"><img
+                                            style="margin-left: 30px;cursor: pointer;width: 35px;"
+                                            src="./../../../assets/images/comment.png" title="All Remarks"></td>
+                                        <td [hidden]="userDept == 'RBH'"><img
+                                            class="transfer-kyc-icon"
+                                            (click)="downloadAccountDoc(item_employee.PdfUrl, 'ADMIN',item_employee.eKycApplicationId)"
+                                            *ngIf="item_employee.PdfUrl!=''" style="cursor: pointer;"
+                                            src="./../../../assets/images/pdf.png" title="DOWNLOAD PDF"><img
+                                            *ngIf="item_employee.PdfUrl==''" style="width: 20px; cursor: pointer;"
+                                            src="./../../../assets/images/pdf-disable.png" title="DOWNLOAD PDF">
+                                            <a *ngIf="item_employee.StatusName === 'Authorized' && item_employee.KRAPdfUrl" href="javascript:void(0)"
+                                            (click)="downloadAccountDoc(item_employee.KRAPdfUrl, 'ADMIN',item_employee.eKycApplicationId)"
+                                                style="color: #1dc6e8;"> | KRA PDF</a>
+
+                                        </td>
+                                        <td (click)="transferToRmbyadmin(item_employee,item_employee.StatusId)"
+                                            [hidden]="userDept == 'RBH'"><img style="cursor: pointer;" class="transfer-kyc-icon"
+                                                src="./../../../assets/images/transfer.png" title="TRANSFER TO RM"></td>
+                                        <td (click)="transferToKycByAdmin(item_employee,item_employee.StatusId)"
+                                            [hidden]="userDept == 'RBH'"><img style="cursor: pointer;" class="transfer-kyc-icon"
+                                                src="./../../../assets/images/transfer_kyc.png" title="TRANSFER TO KYC">
+                                        </td>
+                                        <td (click)="deleteKYCdetails(item_employee,item_employee.StatusId)"
+                                            [hidden]="userDept == 'RBH'"><img style="height: 18px;cursor: pointer;"
+                                                src="./../../../assets/images/delete.png" title="DELETE KYC"></td>
+                                    </tr>
+                                    <tr *ngIf="!ekycData.length">
+                                        <td colspan="10">
+                                            <div class="w-100 alert alert-danger text-center">Data not found</div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row m-0 align-items-center transfer-kyc-pagination" *ngIf="!searchlength && userDept != 'CompanyAdmin'">
+                            <div class="col-sm-3 pagination_section">
+                                <form autocomplete="off" class="form-inline m-0 text-13">
+                                    <label class="my-1 mr-2 text-dark" for="kycRecordsPerPage">RECORDS:</label>
+                                    <select class="custom-select my-1 mr-sm-2 lead-select-options text-13"
+                                        id="kycRecordsPerPage"
+                                        [value]="pageSize"
+                                        (change)="onKycPageSizeChange($event.target.value)">
+                                        <option value="25">25</option>
+                                        <option value="50">50</option>
+                                        <option value="100">100</option>
+                                    </select>
+                                </form>
+                            </div>
+                            <div class="pagination_section col-sm-9 text-right text-13">
+                            <pagination-controls (pageChange)="onKycPageChange($event)" id="page"></pagination-controls>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+
+        </div>
+        <!--Transfer delete kyc tab data end-->
+        <!--report data start-->
+        <div id="tab4" class="tab-slider-body admin-report-page" *ngSwitchCase="'tab4'">
+            <div class="tab-slider-nav">
+                <ul class="tab-slider-tabs">
+                    <li class="sub-tab-slider-trigger" [ngClass]="{'active':tabActive=='statusReport'}"
+                        (click)="reportTab('statusReport')">Report by Status
+                    </li>
+                    <li class="sub-tab-slider-trigger" [ngClass]="{'active':tabActive=='referralReport'}"
+                        (click)="reportTab('referralReport')">Report by Referral
+                    </li>
+                    <li class="sub-tab-slider-trigger" [ngClass]="{'active':tabActive=='authorizeReport'}"
+                        (click)="reportTab('authorizeReport')">Authorize Report
+                    </li>
+                </ul>
+            </div>
+            <!--Status Report-->
+            <div class="admin-report-section" *ngIf="tabActive=='statusReport'">
+                <div class="btn_section">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div class="row searchDate">
+                                <div class="col-md-4">
+                                    <label>From Date</label>
+                                    <input type="date" class="form-control" [max]="futureDate" placeholder="Start Date"
+                                        [(ngModel)]="frmDateStatus">
+                                    <!-- <span class="invalid-feedback d-block" *ngIf="!frmDateStatus">Please select From
+                                        date</span> -->
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label>To Date</label>
+                                    <input type="date" [disabled]="!frmDateStatus" [max]="futureDate"
+                                        class="form-control" [min]="frmDateStatus" placeholder="End Date"
+                                        [(ngModel)]="toDateStatus">
+                                    <!-- <span class="invalid-feedback d-block" *ngIf="frmDateStatus && !toDateStatus">Please
+                                        select To date</span> -->
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="d-block">&nbsp;</label>
+                                    <button [disabled]="!frmDateStatus || !toDateStatus"
+                                        (click)="reportByStatus(0,25,1);" class="btn btn_form mr-2">Search
+                                    </button>
+                                    <button [disabled]="!frmDateStatus && !toDateStatus" (click)="resetStatusReport();"
+                                        class="btn btn_form">Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="downloadOption admin-report-export" *ngIf="statusDataReport">
+                    <button class="btn btn_form admin-tool-submit" (click)="reportByStatus(1, 0, 0);" type="button">
+                        <i class="fa fa-download" aria-hidden="true"></i> Export report
+                    </button>
+                </div>
+                <form autocomplete="off" class="form-horizontal admin-report-table-wrap">
+                    <table class="table table-striped admin-report-table app-data-table" *ngIf="statusDataReport">
+                        <thead>
+                            <tr>
+                                <th style="width: 10%">
+                                    Customer Name
+                                </th>
+                                <th style="width: 10%">
+                                    PAN Number
+                                </th>
+                                <th style="width: 10%">
+                                    RM Name
+                                </th>
+                                <th style="width: 10%">
+                                    Branch
+                                </th>
+                                <th style="width: 10%">
+                                    Created Date Time
+                                </th>
+                                <th style="width: 10%">
+                                    Status
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr
+                                *ngFor="let reportData of statusDataReport |  paginate: {itemsPerPage: pageSize, id: 'page', currentPage: p, totalItems: pageCount }; let i = index">
+                                <td>{{reportData.CustomerName}}</td>
+                                <td>{{reportData.PanCardNumber}}</td>
+                                <td>{{reportData.RMName}}</td>
+                                <td>{{reportData.BranchName}}</td>
+                                <td>{{reportData.createdat}}</td>
+                                <td>{{reportData.Status}}</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                    <div *ngIf="!statusDataReport" class="w-100 alert alert-danger text-center">Data not found</div>
+                </form>
+                <div class="row m-0 align-items-center admin-report-pagination" *ngIf="statusDataReport">
+                    <div class="col-sm-3 pagination_section">
+                        <form autocomplete="off" class="form-inline m-0">
+                            <label class="my-1 mr-2 text-dark" for="inlineFormCustomSelectPref"> RECORDS: </label>
+                            <select class="custom-select my-1 mr-sm-2 lead-select-options"
+                                id="inlineFormCustomSelectPref" (change)="reportByStatus(0,$event.target.value, 1)">
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </form>
+                    </div>
+                    <div class="pagination_section col-sm-9 text-right">
+                        <pagination-controls (pageChange)="reportByStatus(0,pageSize, $event); p=$event"
+                            id="page"></pagination-controls>
+                    </div>
+                </div>
+            </div>
+
+            <!--Referral Report-->
+            <div class="admin-report-section" *ngIf="tabActive=='referralReport'">
+                <div class="btn_section">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div class="row searchDate">
+                                <div class="col-md-4">
+                                    <label>From Date</label>
+                                    <input type="date" class="form-control" [max]="futureDate" placeholder="Start Date"
+                                        [(ngModel)]="frmDateReferral">
+                                    <!-- <span class="invalid-feedback d-block" *ngIf="!frmDateReferral">Please select From
+                                        date</span> -->
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label>To Date</label>
+                                    <input type="date" [disabled]="!frmDateReferral" [max]="futureDate"
+                                        class="form-control" [min]="frmDateReferral" placeholder="End Date"
+                                        [(ngModel)]="toDateReferral">
+                                    <!-- <span class="invalid-feedback d-block"
+                                        *ngIf="frmDateReferral && !toDateReferral">Please select To date</span> -->
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="d-block">&nbsp;</label>
+                                    <button [disabled]="!frmDateReferral || !toDateReferral"
+                                        (click)="reportByReferral(0,25,1);" class="btn btn_form mr-2">Search
+                                    </button>
+                                    <button [disabled]="!frmDateReferral && !toDateReferral"
+                                        (click)="resetReferralReport();" class="btn btn_form">Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="downloadOption admin-report-export" *ngIf="referralDataReport">
+                    <button class="btn btn_form admin-tool-submit" (click)="reportByReferral(1,0,0);" type="button">
+                        <i class="fa fa-download" aria-hidden="true"></i> Export report
+                    </button>
+                </div>
+
+                <div>
+                    <form autocomplete="off" class="form-horizontal admin-report-table-wrap">
+
+                        <table *ngIf="referralDataReport" class="table table-striped admin-report-table app-data-table" id="reportTable"
+                            [mfData]="searchdataM" #mf="mfDataTable" [mfRowsOnPage]="25">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="ClientCode">Customer Name</mfDefaultSorter>
+                                    </th>
+
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                                    </th>
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="ClientCode">Referral By</mfDefaultSorter>
+                                    </th>
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="ClientCode">Branch</mfDefaultSorter>
+                                    </th>
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="RMName">Created Date Time</mfDefaultSorter>
+                                    </th>
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="Status">Status</mfDefaultSorter>
+                                    </th>
+
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    *ngFor="let reportData of referralDataReport |  paginate: {itemsPerPage: pageSize, id: 'page', currentPage: p, totalItems: pageCount }; let i = index">
+                                    <td>{{reportData.CustomerName}}</td>
+                                    <td>{{reportData.ClientCode}}</td>
+                                    <td>{{reportData.ReferBy_CustomerName}}</td>
+                                    <td>{{reportData.CustomerBranch}}</td>
+                                    <td>{{reportData.CreatedDate}}</td>
+                                    <td>{{reportData.Status}}</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <div *ngIf="!referralDataReport" class="w-100 alert alert-danger text-center">Data not found</div>
+                    </form>
+                </div>
+                <div class="row m-0 align-items-center admin-report-pagination" *ngIf="referralDataReport">
+                    <div class="col-sm-3 pagination_section">
+                        <form autocomplete="off" class="form-inline m-0">
+                            <label class="my-1 mr-2 text-dark" for="inlineFormCustomSelectPref"> RECORDS: </label>
+                            <select class="custom-select my-1 mr-sm-2 lead-select-options"
+                                id="inlineFormCustomSelectPref" (change)="reportByReferral(0,$event.target.value, 1)">
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </form>
+                    </div>
+                    <div class="pagination_section col-sm-9 text-right">
+                        <pagination-controls (pageChange)="reportByReferral(0,pageSize, $event); p=$event"
+                            id="page"></pagination-controls>
+                    </div>
+                </div>
+
+            </div>
+
+            <!--Authorize Report-->
+            <div class="admin-report-section" *ngIf="tabActive=='authorizeReport'">
+                <div class="btn_section">
+                    <div class="row">
+                        <div class="col-md-9">
+                            <div class="row searchDate">
+                                <div class="col-md-4">
+                                    <label>From Date</label>
+                                    <input type="date" class="form-control" [max]="futureDate" placeholder="Start Date"
+                                        [(ngModel)]="frmDateAuthorize">
+                                    <!-- <span class="invalid-feedback d-block" *ngIf="!frmDateAuthorize">Please select From
+                                        date</span> -->
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label>To Date</label>
+                                    <input type="date" [disabled]="!frmDateAuthorize" [max]="futureDate"
+                                        class="form-control" [min]="frmDateAuthorize" placeholder="End Date"
+                                        [(ngModel)]="toDateAuthorize">
+                                    <!-- <span class="invalid-feedback d-block"
+                                        *ngIf="frmDateAuthorize && !toDateAuthorize">Please select To date</span> -->
+                                </div>
+
+                                <div class="col-md-4">
+                                    <label class="d-block">&nbsp;</label>
+                                    <button [disabled]="!frmDateAuthorize || !toDateAuthorize"
+                                        (click)="reportByauthorize(0,25,1);" class="btn btn_form mr-2">Search
+                                    </button>
+                                    <button [disabled]="!frmDateAuthorize && !toDateAuthorize"
+                                        (click)="resetauthorizeReport();" class="btn btn_form">Reset
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="downloadOption admin-report-export" *ngIf="authorizeDataReport">
+                    <button class="btn btn_form admin-tool-submit" (click)="reportByauthorize(1,0,0);" type="button">
+                        <i class="fa fa-download" aria-hidden="true"></i> Export report
+                    </button>
+                </div>
+
+                <div>
+                    <form autocomplete="off" class="form-horizontal admin-report-table-wrap">
+
+                        <table *ngIf="authorizeDataReport" class="table table-striped admin-report-table app-data-table" id="reportTable"
+                            [mfData]="searchdataM" #mf="mfDataTable" [mfRowsOnPage]="25">
+                            <thead>
+                                <tr>
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="ClientCode">Ekyc ID</mfDefaultSorter>
+                                    </th>
+
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                                    </th>
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="ClientCode">Pan Number</mfDefaultSorter>
+                                    </th>
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="ClientCode">Submitted Date</mfDefaultSorter>
+                                    </th>
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="RMName">Authorized Date</mfDefaultSorter>
+                                    </th>
+                                    <th style="width: 10%">
+                                        <mfDefaultSorter by="Status">Application Type</mfDefaultSorter>
+                                    </th>
+
+
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr
+                                    *ngFor="let reportData of authorizeDataReport |  paginate: {itemsPerPage: pageSize, id: 'page', currentPage: p, totalItems: pageCount }; let i = index">
+                                    <td>{{reportData.EkycId}}</td>
+                                    <td>{{reportData.TradingCode}}</td>
+                                    <td>{{reportData.PanNumber}}</td>
+                                    <td>{{reportData.SubmittedDate}}</td>
+                                    <td>{{reportData.AuthorizedDate}}</td>
+                                    <td>{{reportData.ApplicationType}}</td>
+                                </tr>
+
+                            </tbody>
+                        </table>
+                        <div *ngIf="!authorizeDataReport" class="w-100 alert alert-danger text-center">Data not found</div>
+                    </form>
+                </div>
+                <div class="row m-0 align-items-center admin-report-pagination" *ngIf="authorizeDataReport">
+                    <div class="col-sm-3 pagination_section">
+                        <form autocomplete="off" class="form-inline m-0">
+                            <label class="my-1 mr-2 text-dark" for="inlineFormCustomSelectPref"> RECORDS: </label>
+                            <select class="custom-select my-1 mr-sm-2 lead-select-options"
+                                id="inlineFormCustomSelectPref" (change)="reportByauthorize(0,$event.target.value, 1)">
+                                <option value="25">25</option>
+                                <option value="50">50</option>
+                                <option value="100">100</option>
+                            </select>
+                        </form>
+                    </div>
+                    <div class="pagination_section col-sm-9 text-right">
+                        <pagination-controls (pageChange)="reportByauthorize(0,pageSize, $event); p=$event"
+                            id="page"></pagination-controls>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+        <!--report data end-->
+
+        <!--Upload PAN Aadhar Seeding file start-->
+        <div id="tab8" class="tab-slider-body admin-tool-page" *ngSwitchCase="'tab8'">
+            <div class="admin-tool-content">
+                <section class="admin-tool-card seeding-upload-card">
+                    <div class="admin-tool-card-heading">
+                        <span class="admin-tool-card-icon"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>PAN–Aadhaar seeding</h3>
+                            <p>Select a CSV file to upload.</p>
+                        </div>
+                    </div>
+                    <div class="form-group d-block mb-0">
+                        <label class="admin-tool-label" for="seeding-file">SELECT FILE</label>
+                        <input id="seeding-file" type="file" class="form-control" [accept]="'.csv'"
+                            [(ngModel)]="seedingFile" (change)="handleDebitFundFile($event.target.files)">
+                        <span class="admin-tool-hint"><i class="fa fa-info-circle" aria-hidden="true"></i> Only CSV files are allowed.</span>
+                        <button class="btn btn_form admin-tool-submit mt-3" [disabled]="!seedingFile"
+                            (click)="submitSeeding($event, true)">
+                            <i class="fa fa-upload" aria-hidden="true"></i> SUBMIT
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+        <!--Upload PAN Aadhar Seeding file end-->
+
+        <!--Kambala bulk upload start-->
+        <div id="tab9" class="tab-slider-body admin-tool-page" *ngSwitchCase="'tab9'">
+            <div class="admin-tool-content kambala-client-content">
+                <section class="admin-tool-card bulk-client-card">
+                    <div class="admin-tool-card-heading">
+                        <span class="admin-tool-card-icon"><i class="fa fa-cloud-upload" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Bulk upload</h3>
+                            <p>Choose the client file you want to upload.</p>
+                        </div>
+                    </div>
+                    <div class="bulk-upload-dropzone">
+                        <label for="offline_file_uploader" class="bulk-upload-trigger">
+                            <span class="bulk-upload-icon"><i class="fa fa-upload" aria-hidden="true"></i></span>
+                            <span class="bulk-upload-title">Select a file to upload</span>
+                            <span class="bulk-upload-filename">{{offlineUploaderFileName}}</span>
+                        </label>
+                        <input class="hideInput" #offlineUploadFile (click)="offlineUploadFile.value = null"
+                            type="file" id="offline_file_uploader"
+                            (change)="handleOfflineUploaderFile($event.target.files)">
+                        <button class="btn btn_form admin-tool-submit"
+                            *ngIf="offlineUploaderFileName!='Please upload file'"
+                            (click)="offlineUploaderFile()">
+                            <i class="fa fa-upload" aria-hidden="true"></i> Upload file
+                        </button>
+                    </div>
+                </section>
+                <div class="admin-tool-divider admin-tool-divider--vertical"><span>OR</span></div>
+                <section class="admin-tool-card single-client-card">
+                    <div class="admin-tool-card-heading">
+                        <span class="admin-tool-card-icon"><i class="fa fa-user-plus" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Create a single client</h3>
+                            <p>Enter the client's details below.</p>
+                        </div>
+                    </div>
+                    <form>
+                        <div class="form-row admin-client-form">
+                            <div class="form-group col-md-6">
+                                <label for="client_name">CLIENT NAME</label>
+                                <input type="text" class="form-control" id="client_name" name="client_name"
+                                    [(ngModel)]="offlineFileObj.Client_Name" placeholder="Enter client name">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="client_code">CLIENT CODE</label>
+                                <input type="text" class="form-control" id="client_code" name="client_code"
+                                    [(ngModel)]="offlineFileObj.Client_Id" placeholder="Enter client code">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="client_email">CLIENT EMAIL</label>
+                                <input type="email" class="form-control" id="client_email" name="client_email"
+                                    [(ngModel)]="offlineFileObj.Email_Id" placeholder="Enter email address">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="client_mobile">CLIENT MOBILE</label>
+                                <input type="text" class="form-control" id="client_mobile" maxlength="10"
+                                    name="client_mobile"
+                                    onkeypress='return event.charCode >= 48 && event.charCode <= 57'
+                                    [(ngModel)]="offlineFileObj.Mobile_No" placeholder="Enter mobile number">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="sub_branch_code">BRANCH CODE</label>
+                                <input type="text" class="form-control" id="sub_branch_code" name="sub_branch_code"
+                                    [(ngModel)]="offlineFileObj.SUB_BRANCH_CODE" placeholder="Enter branch code">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="poa">POA</label>
+                                <select id="poa" class="form-control" name="poa" [(ngModel)]="offlineFileObj.POA">
+                                    <option value="">Choose status...</option>
+                                    <option value="Y">YES</option>
+                                    <option value="N">NO</option>
+                                </select>
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="DpId">DPID <span class="text-danger small">Minimum 16 characters</span></label>
+                                <input type="text" (keypress)="Helper.omitSpecialChar($event)" class="form-control"
+                                    id="DpId" name="DpId" [(ngModel)]="offlineFileObj.DpId" min="16"
+                                    placeholder="Enter DPID">
+                            </div>
+                            <div class="form-group col-md-6">
+                                <label for="accountType">ACCOUNT TYPE</label>
+                                <select id="accountType" class="form-control" name="accountType"
+                                    [(ngModel)]="offlineFileObj.AccountType">
+                                    <option value="">Choose type...</option>
+                                    <option value="Minor">Minor</option>
+                                </select>
+                            </div>
+                            <div class="col-12 admin-client-submit">
+                                <button type="button" class="btn btn_form admin-tool-submit"
+                                    (click)="insertSingleClient()" [disabled]="checkValidations()">
+                                    <i class="fa fa-user-plus" aria-hidden="true"></i>
+                                    {{offlineFileObj.loading ? 'Loading...' : 'Create client'}}
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </div>
+        <!--Kambala bulk upload end-->
+
+        <!--Pricing pan start-->
+         <div id="tab10" class="tab-slider-body admin-tool-page" *ngSwitchCase="'tab10'">
+            <div class="admin-tool-content pricing-plan-content">
+                <section class="admin-tool-card pricing-form-card">
+                    <div class="admin-tool-card-heading">
+                        <span class="admin-tool-card-icon"><i class="fa fa-sliders" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Plan details</h3>
+                            <p>Enter the client code and plan amount.</p>
+                        </div>
+                    </div>
+                    <form autocomplete="off" [formGroup]="pricingForm">
+                        <div class="form-group d-block">
+                            <label class="admin-tool-label" for="pricing-client-code">CLIENT CODE</label>
+                            <input id="pricing-client-code" type="text" class="form-control"
+                                formControlName="clientCode" placeholder="Enter client code"
+                                [ngClass]="{'is-invalid': PF.clientCode.invalid && (PF.clientCode.dirty || PF.clientCode.touched)}" />
+                            <div *ngIf="PF.clientCode.invalid && (PF.clientCode.dirty || PF.clientCode.touched)"
+                                class="invalid-feedback">
+                                <div *ngIf="PF.clientCode.errors.required">Client code is required</div>
+                            </div>
+                        </div>
+                        <div class="form-group d-block">
+                            <label class="admin-tool-label" for="pricing-amount">AMOUNT</label>
+                            <input id="pricing-amount" type="text" class="form-control" formControlName="ammount"
+                                placeholder="Enter amount"
+                                [ngClass]="{'is-invalid': PF.ammount.invalid && (PF.ammount.dirty || PF.ammount.touched)}"
+                                maxlength="10" />
+                            <div *ngIf="PF.ammount.invalid && (PF.ammount.dirty || PF.ammount.touched)"
+                                class="invalid-feedback">
+                                <div *ngIf="PF.ammount.errors.required">Amount is required</div>
+                                <div *ngIf="PF.ammount.errors.pattern">Please enter a valid amount</div>
+                            </div>
+                        </div>
+                        <button [disabled]="pricingForm.invalid || loading" class="btn btn_form admin-tool-submit"
+                            (click)="submitPlan()">
+                            <i class="fa fa-check" aria-hidden="true"></i> Submit plan
+                            <span *ngIf="loading" class="spinner-border spinner-border-sm detail-spinner" role="status">
+                                <span class="sr-only">Loading...</span>
+                            </span>
+                        </button>
+                    </form>
+                </section>
+
+                <section class="admin-tool-card pricing-result-card" *ngIf="pricngDetails">
+                    <div class="admin-tool-card-heading">
+                        <span class="admin-tool-card-icon"><i class="fa fa-file-text-o" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Plan response</h3>
+                            <p>Latest response from the pricing service.</p>
+                        </div>
+                    </div>
+                    <pre>{{pricngDetails | json}}</pre>
+                </section>
+            </div>
+        </div>
+
+        <!--Pricing plan end-->
+
+        <!--Modification communication start-->
+        <div id="tab11" class="tab-slider-body admin-tool-page" *ngSwitchCase="'tab11'">
+            <div class="admin-tool-content communication-content">
+                <section class="admin-tool-card communication-download-card">
+                    <div class="admin-tool-card-heading">
+                        <span class="admin-tool-card-icon"><i class="fa fa-file-excel-o" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Sample file</h3>
+                            <p>Use the sample template to prepare your communication data.</p>
+                        </div>
+                    </div>
+                    <button class="btn btn_form admin-tool-submit" (click)="downloadSampleFile()">
+                        <i class="fa fa-download" aria-hidden="true"></i>
+                        Download sample
+                        <span *ngIf="loading" class="spinner-border spinner-border-sm detail-spinner text-light"
+                            role="status">
+                            <span class="sr-only">Loading...</span>
+                        </span>
+                    </button>
+                </section>
+
+                <section class="admin-tool-card communication-upload-card">
+                    <div class="admin-tool-card-heading">
+                        <span class="admin-tool-card-icon"><i class="fa fa-cloud-upload" aria-hidden="true"></i></span>
+                        <div>
+                            <h3>Upload communication file</h3>
+                            <p>Select the completed file to begin uploading.</p>
+                        </div>
+                    </div>
+                    <div class="bulk-upload-dropzone communication-dropzone">
+                        <label for="communication_file_uploader" class="bulk-upload-trigger">
+                            <span class="bulk-upload-icon"><i class="fa fa-upload" aria-hidden="true"></i></span>
+                            <span class="bulk-upload-title">Choose a file from your device</span>
+                            <span class="bulk-upload-filename">
+                                {{communicationFile ? communicationFile.name : 'No file selected'}}
+                            </span>
+                        </label>
+                        <input class="hideInput" #communicationUploadFile
+                            (click)="communicationUploadFile.value = null" type="file"
+                            id="communication_file_uploader"
+                            (change)="uploadCommunicatinFile($event.target.files)">
+                    </div>
+                </section>
+            </div>
+        </div>
+        <!--Modification communication ens-->
+    </div>
+</div>
+
+<!--Add branch dialog start-->
+<p-dialog [(visible)]="openClientFeedbackPopup" header="Add Branch Details" [modal]="true" [responsive]="true"
+    [style]="{width: '350px', minWidth: '200px'}" [minY]="70" [maximizable]="true" [baseZIndex]="10000"
+    [draggable]="true" styleClass="user-admin-dialog user-admin-branch-dialog">
+    <div class="user-admin-dialog-body user-admin-branch-body">
+        <div class="user-admin-dialog-intro">
+            <span>BRANCH MANAGEMENT</span>
+            <p>Add branch details and assign it to a regional branch.</p>
+        </div>
+        <form autocomplete="off" class="user-admin-dialog-form" (ngSubmit)="changeBranchName()" #b="ngForm"
+            novalidate>
+            <div class="form-group">
+                <label for="addBranchName">Branch name</label>
+                <input id="addBranchName" name="branchName" [(ngModel)]="branch.branchName"
+                    (keypress)="Helper.omitSpecialChar($event)" #branchName="ngModel" required type="text"
+                    placeholder="Enter branch name" class="form-control">
+                <div *ngIf="branchName.invalid && (branchName.dirty || branchName.touched) || b.submitted"
+                    class="user-admin-dialog-error">
+                    <span *ngIf="branchName.errors?.required">Branch name is required.</span>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="addRegionalBranch">Regional branch</label>
+                <select id="addRegionalBranch" name="regionalBranch" [(ngModel)]="branch.regionalBranch"
+                    #regionalBranch="ngModel" required class="form-control">
+                    <option disabled="true" [ngValue]="null">Select regional branch</option>
+                    <option *ngFor="let item of bindBranch" value="{{item.id}}">{{item.branch_name}}</option>
+                </select>
+                <div *ngIf="regionalBranch.invalid && (regionalBranch.dirty || regionalBranch.touched) || b.submitted"
+                    class="user-admin-dialog-error">
+                    <span *ngIf="regionalBranch.errors?.required">Regional branch is required.</span>
+                </div>
+
+
+            </div>
+
+            <div class="form-group">
+                <label for="addBranchCode">Branch code</label>
+                <input id="addBranchCode" name="branchCode" [(ngModel)]="branch.branchCode"
+                    (keypress)="Helper.omitSpecialChar($event)" #branchCode="ngModel" required type="text"
+                    placeholder="Enter branch code" class="form-control">
+                <div *ngIf="branchCode.invalid && (branchCode.dirty || branchCode.touched) || b.submitted"
+                    class="user-admin-dialog-error">
+                    <span *ngIf="branchCode.errors?.required">Branch code is required.</span>
+                </div>
+            </div>
+            <div class="user-admin-dialog-actions">
+                <button class="btn btn_form" type="submit" [disabled]="b.invalid">Save branch</button>
+            </div>
+        </form>
+
+    </div>
+</p-dialog>
+<!--Add branch dilog end-->
+
+<!--edit branch dialog start-->
+<p-dialog [(visible)]="editbranch" [modal]="true" header="Change Branch Details" [responsive]="true" [style]="{width: '350px', minWidth: '200px'}"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true" styleClass="user-admin-dialog">
+        <div class="modal-body">
+            <div class="customer_info">
+                <div class="formField">
+                    <fieldset class="form-group flex-wrap">
+                        <label class="indicate_text mb-0">Name</label>
+                        <div class="input_feild">
+                            <input type="text" (keypress)="Helper.omitSpecialChar($event)" class="form-control"
+                                [(ngModel)]="branch_name_edit" name="branch_name_edit">
+                        </div>
+                    </fieldset>
+                    <div class="input-md regional-branch form-group flex-wrap">
+                        <label>Regional Branch:</label>
+                        <select name="departmentId" [(ngModel)]="bind_branch_edit_id" required
+                            class="form-control input-lg">
+                            <option *ngFor="let bindBranchName of bindBranch" value="{{bindBranchName.id}}">
+                                {{bindBranchName.branch_name}}</option>
+                        </select>
+                    </div>
+                    <fieldset class="form-group flex-wrap">
+                        <label class="indicate_text mb-0">Branch Code</label>
+                        <div class="input_feild">
+                            <input type="text" (keypress)="Helper.omitSpecialChar($event)" class="form-control"
+                                [(ngModel)]="branch_code_edit" name="branch_code_edit">
+                        </div>
+                    </fieldset>
+                    <div class="client-code-dialog-actions btn_float">
+                        <button class="btn btn_form green_shad" 
+                            (click)="editBranchName(branch_name_edit,bind_branch_edit_id,branch_code_edit)" 
+                            type="submit">Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</p-dialog>
+<!--edit branch dialog end-->
+
+<!--Transfer KYC to Other RM start-->
+<p-dialog [(visible)]="rmtransfer" [modal]="true" header="Transfer KYC to Other RM" [responsive]="true" [style]="{width: '350px', minWidth: '200px'}"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true" styleClass="user-admin-dialog">
+        <div class="modal-body">
+            <div class="customer_info">
+                <div class="formField">
+
+                    <div class="input-md">
+                        <label>Select Branch:</label>
+                        <select name="departmentId" [(ngModel)]="branch_transfer"
+                            (change)="getRmfromBranch($event,branch_transfer)" required class="form-control input-lg">
+                            <option *ngFor="let bindBranchName of bindBranch" [ngValue]="bindBranchName">
+                                {{bindBranchName.branch_name}}</option>
+                        </select>
+                    </div>
+
+                    <div class="input-md" *ngIf="rmdetails?.length>0">
+                        <label>Select RM:</label>
+                        <select name="departmentId" [(ngModel)]="rm_transfer" required class="form-control input-lg">
+                            <option *ngFor="let rmname of rmdetails" value="{{rmname.id}}"> {{rmname.rmname}}</option>
+                        </select>
+                    </div>
+
+                    <div class="client-code-dialog-actions btn_float" *ngIf="rm_transfer!=undefined">
+                        <button class="btn btn_form green_shad" 
+                            (click)="transfertorm(branch_transfer,rm_transfer)"
+                            type="submit">Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</p-dialog>
+<!--Transfer KYC to Other RM end-->
+
+<!--Transfer eKYC to Other KYC person start-->
+<p-dialog [(visible)]="kyctransfer" [modal]="true" header="Transfer KYC to Other RM" [responsive]="true" [style]="{width: '350px', minWidth: '200px'}"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true" styleClass="user-admin-dialog">
+        <div class="modal-body">
+            <div class="customer_info">
+                <div class="formField">
+
+
+                    <div class="input-md">
+                        <label>Select Branch:</label>
+                        <select name="departmentId" [(ngModel)]="kyc_branch_transfer"
+                            (change)="getkycfromBranch('selectedBranch',kyc_branch_transfer)" required
+                            class="form-control input-lg">
+                            <option *ngFor="let bindKycBranchName of ekycBranchData" [ngValue]="bindKycBranchName">
+                                {{bindKycBranchName.KycBranchName}}</option>
+                        </select>
+                    </div>
+
+                    <div class="input-md" *ngIf="kycdetails?.length>0">
+                        <label>Select KYC Person:</label>
+                        <select name="departmentId" [(ngModel)]="kyc_transfer" required class="form-control input-lg">
+                            <option *ngFor="let kycname of kycdetails" value="{{kycname.KycUserId}}">
+                                {{kycname.KycUserName}}</option>
+                        </select>
+                    </div>
+
+                    <div class="client-code-dialog-actions btn_float" *ngIf="kyc_transfer!=undefined">
+                        <button class="btn btn_form green_shad" 
+                            (click)="transfertokyc(kyc_branch_transfer,kyc_transfer)"
+                            type="submit">Save
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+</p-dialog>
+<!--Transfer eKYC to Other KYC person end-->
+
+<!--Delete kyc confirmation start-->
+<p-dialog [(visible)]="deletekyc" header="Delete eKYC?" [modal]="true" [responsive]="true"
+    [style]="{width: '380px', minWidth: '280px'}" styleClass="user-admin-dialog user-admin-client-code-dialog"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+    <div class="client-code-dialog-body">
+        <div class="client-code-dialog-intro delete-kyc-warning">
+            <span class="fa fa-exclamation-triangle delete-kyc-warning-icon" aria-hidden="true"></span>
+            <div>
+                <h3>Delete this eKYC?</h3>
+                <p>This action cannot be undone. Please provide a reason to continue.</p>
+            </div>
+        </div>
+        <form autocomplete="off" class="client-code-dialog-form"
+            (ngSubmit)="b.form.valid && editclientcodenow()" #b="ngForm" novalidate>
+            <div class="form-group">
+                <label for="deleteKycReason">Reason for deletion</label>
+                <div class="input_feild">
+                    <textarea id="deleteKycReason" (keypress)="Helper.omitSpecialChar($event)" class="form-control" rows="3" placeholder="Enter the reason for deleting this eKYC"
+                        [(ngModel)]="delete_reason" name="deleteReason"></textarea>
+                </div>
+            </div>
+
+            <div class="client-code-dialog-actions delete-kyc-actions">
+                <button class="btn delete-kyc-cancel" *ngIf="delete_reason!=''" (click)="deletekyc=false" type="submit">No</button>
+                <button class="btn delete-kyc-confirm" *ngIf="delete_reason && delete_reason.trim()" (click)="deletekycbyadmin(delete_reason)" type="submit">Yes</button>
+            </div>
+        </form>
+
+    </div>
+</p-dialog>
+
+<!--Delete kyc confirmation end-->
+<p-dialog [(visible)]="viewRemark" [modal]="true" [responsive]="true" [style]="{width: '350px', minWidth: '200px'}"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true" styleClass="user-admin-dialog">
+    <table class="table table-bordered table-striped">
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Remark</th>
+            </tr>
+        </thead>
+        <tbody *ngFor="let remark of viewremarks">
+            <tr>
+                <td>{{remark.RemarkDate}}</td>
+                <td>{{remark.Remark}}</td>
+            </tr>
+        </tbody>
+    </table>
+</p-dialog>
+
+<!--Add User form start-->
+<p-dialog [(visible)]="addUser" header="Add User" [modal]="true" [responsive]="true"
+    [style]="{width: '850px', minWidth: '200px'}" styleClass="user-admin-dialog user-admin-add-user-dialog"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+    <div class="user-admin-add-user-body">
+        <form autocomplete="off" class="form-horizontal user-admin-user-form" (ngSubmit)="f.form.valid && onSubmit();" #f="ngForm"
+            novalidate>
+            <fieldset>
+                <div class="user-admin-form-intro">
+                    <span>USER MANAGEMENT</span>
+                    <p>Enter the employee details and account information below.</p>
+                </div>
+                <div class="form-group group-md">
+                    <div class="input-md col-md-4">
+                        <label>Name:</label>
+                        <input name="firstName" [(ngModel)]="model.firstName" #firstName="ngModel" required type="text"
+                            placeholder="First Name " (keypress)="Helper.omitSpecialChar($event)" class="form-control">
+                        <div *ngIf="firstName.invalid && (firstName.dirty || firstName.touched) || f.submitted">
+                            <div *ngIf="firstName.errors?.required" class="text-danger">
+                                First Name is required.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="input-md col-md-4">
+                        <label>Middle Name:</label>
+                        <input name="middleName" [(ngModel)]="model.middleName"
+                            (keypress)="Helper.omitSpecialChar($event)" #middleName="ngModel"
+                            [ngClass]="{ 'is-invalid': f.submitted && middleName.invalid }" type="text"
+                            placeholder="Middle Name" class="form-control">
+                        <!-- <div *ngIf="f.submitted && middleName.invalid" class="invalid-feedback">
+                          <div *ngIf="middleName.errors.required">Middle Name is required</div>
+                        </div> -->
+                    </div>
+
+                    <div class="input-md col-md-4">
+                        <label>Last Name:</label>
+                        <input name="lastName" [(ngModel)]="model.lastName" #lastName="ngModel" required type="text"
+                            placeholder="Last Name " class="form-control" (keypress)="Helper.omitSpecialChar($event)">
+                        <div *ngIf="lastName.invalid && (lastName.dirty || lastName.touched) || f.submitted"
+                            class="text-danger">
+                            <div *ngIf="lastName.errors?.required">
+                                <div *ngIf="lastName.errors.required">
+                                    Last Name is required.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group group-md">
+                    <div class="input-md col-md-6">
+                        <label>Email:</label>
+                        <input name="email" type="email" placeholder="Email Address" class="form-control input-md"
+                            [(ngModel)]="model.email" #email="ngModel" required email>
+                        <div *ngIf="email.invalid && (email.dirty || email.touched) || f.submitted" class="text-danger">
+
+                            <div *ngIf="email.errors?.required">
+                                Email is required.
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <div class="input-md col-md-6">
+                        <label>Mobile:</label>
+                        <input name="mobile" placeholder="Mobile" minlength="10" maxlength="10"
+                            class="form-control input-md" [(ngModel)]="model.mobile" #mobile="ngModel" required mobile>
+                        <div *ngIf="mobile.invalid && (mobile.dirty || mobile.touched) || f.submitted"
+                            class="text-danger">
+
+                            <div *ngIf="mobile.errors?.required">
+                                Mobile is required.
+                            </div>
+                            <div *ngIf="mobile.errors?.minlength">
+                                Mobile must be at least 10 characters long.
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group group-md">
+                    <div class="input-md col-md-6">
+                        <label>DOB:</label>
+                        <input name="dob" type="date" placeholder="DD/MM/YYYY" class="form-control input-md"
+                            [(ngModel)]="model.dob" #dob="ngModel" required dob>
+                        <div *ngIf="dob.invalid && (dob.dirty || dob.touched) || f.submitted" class="text-danger">
+                            <div *ngIf="dob.errors?.required">
+                                DOB is required.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="input-md col-md-6">
+                        <label>Department:</label>
+                        <select name="departmentid" [(ngModel)]="model.departmentid" #departmentid="ngModel" required
+                            class="form-control">
+                            <option *ngFor="let department of departmentMaster" value="{{department.id}}">
+                                {{department.department_name}}</option>
+                        </select>
+                        <div *ngIf="departmentid.touched || f.submitted" class="text-danger">
+
+                            <div *ngIf="departmentid.errors?.required">
+                                Department is required.
+                            </div>
+
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group group-md">
+                    <div class="input-md col-md-6">
+                        <label>Employee Code:</label>
+                        <input placeholder="Emp Code" name="empcode" [(ngModel)]="model.empcode" #empcode="ngModel"
+                            required class="form-control input-md" (keypress)="Helper.omitSpecialChar($event)">
+                        <div *ngIf="empcode.invalid && (empcode.dirty || empcode.touched) || f.submitted"
+                            class="text-danger">
+
+                            <div *ngIf="empcode.errors?.required">
+                                Emp code is required.
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="input-md col-md-6">
+                        <label>Branch:</label>
+                        <select name="branchid" class="form-control" [(ngModel)]="model.branchid" #branchid="ngModel"
+                            required>
+                            <option *ngFor="let branch of branchData" value="{{branch.id}}">{{branch.branch_name}}
+                            </option>
+                        </select>
+                        <div *ngIf="branchid.invalid && (branchid.dirty || branchid.touched) || f.submitted"
+                            class="text-danger">
+
+                            <div *ngIf="branchid.errors?.required">
+                                Branch code is required.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="form-group group-md">
+                    <div class="input-md col-md-6">
+                        <label>Sub Broker:</label>
+                        <select id="isSubBroker" (change)="model.reportTo = ''" name="isSubBroker"
+                            [(ngModel)]="model.isSubBroker" #isSubBroker="ngModel" required placeholder="Sub broker"
+                            class="form-control">
+                            <option value=true>Yes</option>
+                            <option value=false>No</option>
+                        </select>
+                    </div>
+                    <div class="input-md col-md-6" *ngIf="model.isSubBroker && model.isSubBroker == 'true'">
+                        <label>Report To:</label>
+                        <select name="reportTo" class="form-control" [(ngModel)]="model.reportTo" #reportTo="ngModel"
+                            [required]="model.isSubBroker">
+                            <option value="0">Self</option>
+                            <option *ngFor="let item of employeeData" [hidden]="!item.isSubBroker"
+                                [value]="item.userId">{{item.RMFullName}}
+                            </option>
+                        </select>
+                        <div *ngIf="model.isSubBroker && (reportTo.touched || f.submitted)" class="text-danger">
+                            <div *ngIf="reportTo.errors?.required">
+                                Report to is required.
+                            </div>
+                        </div>
+
+                    </div>
+
+
+
+                </div>
+                <div class="form-group group-md">
+
+                    <div class="input-md col-md-6">
+                        <label>Client Code Prefix:</label>
+                        <select name="prefix1" class="form-control" [(ngModel)]="model.prefix1" #prefix1="ngModel"
+                            required>
+                            <option *ngFor="let prefixArray of prefixdata" [value]="prefixArray.PrefixId">
+                                {{prefixArray.Prefix}}
+                            </option>
+                        </select>
+                        <div *ngIf="prefix1.touched || f.submitted" class="text-danger">
+                            <div *ngIf="prefix1.errors?.required">
+                                Client Prefix is required.
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="input-md col-md-6">
+                        <label class="d-block">Client Code Autogenerated:</label>
+                        <mat-slide-toggle name="autogenerated" [(ngModel)]="model.autogenerated"
+                            #autogenerated="ngModel" required>
+                        </mat-slide-toggle>
+                    </div>
+                </div>
+                <div class="form-group group-md">
+                    <div class="input-md col-md-6 showPass">
+                        <label>Password:</label>
+                        <input name="password" onkeypress="return event.charCode != 32"
+                            (keyup)="isPasswordValid($event.target.value)" [(ngModel)]="model.password"
+                            #password="ngModel" required [type]="!currentPass ? 'password' : 'text'"
+                            placeholder="Password" class="form-control input-md" maxlength="20">
+                        <a href="javascript:void(0);" (click)="currentPass = !currentPass">
+                            <i [ngClass]="!currentPass ? 'fa fa-eye' : 'fa fa-eye-slash'" aria-hidden="true"></i>
+                        </a>
+                        <div *ngIf="branchid.touched || f.submitted" class="text-danger">
+                            <div *ngIf="password.errors?.required">
+                                Password code is required.
+                            </div>
+                        </div>
+                        <div *ngIf="invalidPassword" class="text-danger">
+                            {{passwordPolicy}}
+                        </div>
+                    </div>
+                    <div class="input-md col-md-6 showPass">
+                        <label>Confirm Password:</label>
+                        <input name="password" [(ngModel)]="model.resetPassword" #confirmPassword="ngModel" required
+                            [type]="!newPass  ? 'password' : 'text'" placeholder="Confirm Password" maxlength="20"
+                            class="form-control input-md">
+                        <a href="javascript:void(0);" (click)="newPass = ! newPass">
+                            <i [ngClass]="!newPass ? 'fa fa-eye' : 'fa fa-eye-slash'" aria-hidden="true"></i>
+                        </a>
+                        <div *ngIf="confirmPassword.touched || f.submitted" class="text-danger">
+                            <div *ngIf="confirmPassword.errors?.required">
+                                Confirm Password is required.
+                            </div>
+                            <div *ngIf="model.resetPassword != model.password">
+                                <div>Please enter same password</div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="form-group group-md col-sm-12">
+                    <button type="submit"
+                        [disabled]="(model.password && invalidPassword) || (model.resetPassword != model.password)"
+                        class="btn btn_form">Submit</button>
+                </div>
+
+            </fieldset>
+        </form>
+    </div>
+
+</p-dialog>
+<!--Add User form end-->
+
+<!--Edit User form start-->
+<p-dialog [(visible)]="edituserinfo" header="Edit User" [modal]="true" [responsive]="true"
+    [style]="{width: '850px', minWidth: '200px'}" styleClass="user-admin-dialog user-admin-add-user-dialog"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+    <div class="user-admin-add-user-body">
+        <form autocomplete="off" class="form-horizontal user-admin-user-form" (ngSubmit)="e.form.valid && onedit()" #e="ngForm" novalidate>
+            <fieldset>
+                <div class="user-admin-form-intro">
+                    <span>EDIT USER DETAILS</span>
+                    <p>Update the employee details and account information below.</p>
+                </div>
+                <div class="form-group group-md">
+                    <div class="input-md col-md-4">
+                        <label>Name:</label>
+                        <input name="firstName_edit" [(ngModel)]="model_edit.firstName_edit" #firstName_edit="ngModel"
+                            [ngClass]="{ 'is-invalid': e.submitted && firstName_edit.invalid }" required type="text"
+                            placeholder="First Name " class="form-control" (keypress)="Helper.omitSpecialChar($event)">
+                    </div>
+
+                    <div class="input-md col-md-4">
+                        <label>Middle Name:</label>
+                        <input name="middleName_edit" [(ngModel)]="model_edit.middleName_edit"
+                            #middleName_edit="ngModel"
+                            [ngClass]="{ 'is-invalid': e.submitted && middleName_edit.invalid }" type="text"
+                            placeholder="Middle Name " class="form-control" (keypress)="Helper.omitSpecialChar($event)">
+                    </div>
+
+                    <div class="input-md col-md-4">
+                        <label>Last Name:</label>
+                        <input name="lastName_edit" [(ngModel)]="model_edit.lastName_edit" #lastName_edit="ngModel"
+                            [ngClass]="{ 'is-invalid': e.submitted && lastName_edit.invalid }" required type="text"
+                            placeholder="Last Name " class="form-control" (keypress)="Helper.omitSpecialChar($event)">
+                    </div>
+                </div>
+
+                <div class="form-group group-md">
+                    <div class="input-md col-md-6">
+                        <label>Email:</label>
+                        <input name="email_edit" type="email" disabled placeholder="Email Address"
+                            class="form-control input-md" [(ngModel)]="model_edit.email_edit" #email_edit="ngModel"
+                            [ngClass]="{ 'is-invalid': e.submitted && email_edit.invalid }" required email>
+                        <div *ngIf="e.submitted && email_edit.invalid" class="invalid-feedback">
+                            <div *ngIf="email_edit.errors.required">Email is required</div>
+                            <div *ngIf="email_edit.errors.email">Email must be a valid email address</div>
+                        </div>
+                    </div>
+
+                    <div class="input-md col-md-6">
+                        <label>Mobile:</label>
+                        <input name="mobile_edit" placeholder="Mobile" class="form-control input-md"
+                            [(ngModel)]="model_edit.mobile_edit" #mobile_edit="ngModel"
+                            [ngClass]="{ 'is-invalid': e.submitted && mobile_edit.invalid }" required mobile>
+                        <div *ngIf="mobile_edit.invalid && (mobile_edit.dirty || mobile_edit.touched) || e.submitted"
+                            class="text-danger">
+                            <div *ngIf="mobile_edit.errors?.required">Mobile is required.</div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group group-md">
+                    <div class="input-md col-md-6">
+                        <label>DOB:</label>
+                        <input name="dob_edit" type="date" placeholder="DD/MM/YYYY" class="form-control input-md"
+                            [(ngModel)]="model_edit.dob_edit" #dob_edit="ngModel"
+                            [ngClass]="{ 'is-invalid': e.submitted && dob_edit.invalid }" required dob>
+
+                        <div *ngIf="dob_edit.invalid && (dob_edit.dirty || dob_edit.touched) || e.submitted"
+                            class="text-danger">
+                            <div *ngIf="dob_edit.errors?.required">DOB is required.</div>
+
+                        </div>
+
+                    </div>
+                    <div class="input-md col-md-6">
+                        <label>Department:</label>
+                        <select name="departmentId" [(ngModel)]="model_edit.departmentId" #departmentId="ngModel"
+                            [ngClass]="{ 'is-invalid': e.submitted && departmentId.invalid }" required
+                            class="form-control">
+                            <option *ngFor="let department of departmentMaster" value="{{department.id}}">
+                                {{department.department_name}}</option>
+                        </select>
+                    </div>
+                </div>
+
+
+                <div class="form-group group-md">
+                    <div class="input-md col-md-6">
+                        <label>Employee Code:</label>
+                        <input placeholder="Emp Code" name="empcode_edit" [(ngModel)]="model_edit.empcode_edit"
+                            #empcode_edit="ngModel" (keypress)="Helper.omitSpecialChar($event)"
+                            [ngClass]="{ 'is-invalid': e.submitted && empcode_edit.invalid }" required
+                            class="form-control input-md">
+                    </div>
+
+                    <div class="input-md col-md-6">
+                        <label>Branch:</label>
+                        <select name="branchid_edit" class="form-control" [(ngModel)]="model_edit.branchid_edit"
+                            #branchid_edit="ngModel" [ngClass]="{ 'is-invalid': e.submitted && branchid_edit.invalid }"
+                            required>
+                            <option *ngFor="let branch of branchData" value="{{branch.id}}">{{branch.branch_name}}
+                            </option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group group-md">
+                    <div class="input-md col-md-6">
+                        <label>Sub Broker:</label>
+                        <select name="isSubBroker_edit" [(ngModel)]="model_edit.isSubBroker_edit"
+                            #isSubBroker_edit="ngModel"
+                            [ngClass]="{ 'is-invalid': e.submitted && isSubBroker_edit.invalid }" required
+                            placeholder="Sub broker" class="form-control">
+                            <option value=true>Yes</option>
+                            <option value=false>No</option>
+                        </select>
+                    </div>
+
+                    <div class="input-md col-md-6" *ngIf="model.isSubBroker && model.isSubBroker == 'true'">
+                        <label>Report To:</label>
+                        <select name="editReportTo" class="form-control" [(ngModel)]="model_edit.editReportTo"
+                            #editReportTo="ngModel" [required]="model_edit.isSubBroker_edit">
+                            <option value="0">Self</option>
+                            <option *ngFor="let item of employeeData" [hidden]="!item.isSubBroker"
+                                [value]="item.userId">{{item.RMFullName}}
+                            </option>
+                        </select>
+                        <div *ngIf="model_edit.isSubBroker_edit && (editReportTo.touched || e.submitted)"
+                            class="text-danger">
+                            <div *ngIf="editReportTo.errors?.required">
+                                Report to is required.
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+                <div class="form-group group-md">
+                    <div class="input-md col-md-6">
+                        <label>Client Code Prefix:</label>
+                        <select name="digit" [(ngModel)]="model_edit.prefix_edit" #prefix_edit="ngModel" required
+                            placeholder="Sub broker" class="form-control">
+                            <option *ngFor="let prefix of prefixdata" value={{prefix.PrefixId}}>{{prefix.Prefix}}
+                            </option>
+
+                        </select>
+
+                    </div>
+                    <div class="input-md col-md-6">
+                        <label class="d-block">Client Code Autogenerated:</label>
+                        <mat-slide-toggle name="autogenerated" [(ngModel)]="model_edit.autogenerated_edit"
+                            #autogenerated_edit="ngModel" required></mat-slide-toggle>
+                    </div>
+                </div>
+
+                <div class="form-group group-md col-sm-12">
+                    <button class="btn btn_form">Submit</button>
+                </div>
+            </fieldset>
+        </form>
+    </div>
+
+</p-dialog>
+<!--Edit User form end-->
+
+<!--Edit User form end-->
+<p-dialog [(visible)]="resetPasswordForuser" [modal]="true" [responsive]="true"
+    header="Reset Password?" [style]="{width: '390px', minWidth: '280px'}" [minY]="70"
+    [maximizable]="false" [baseZIndex]="10000" [draggable]="false"
+    styleClass="user-admin-dialog user-admin-confirm-dialog">
+    <div class="user-admin-confirm-body">
+        <div class="user-admin-confirm-message">
+            <div>
+                <h6>Do you really want to reset password ?</h6>
+            </div>
+        </div>
+        <div class="user-admin-confirm-actions">
+            <button type="button" class="user-admin-confirm-cancel"
+                (click)="resetPasswordForuser=false">No</button>
+            <button type="button" class="btn btn_form" (click)="resetNow()">Yes</button>
+        </div>
+    </div>
+</p-dialog>
+<!--reset password confirmatio end-->
+
+<!--delete user confirmatio start-->
+<p-dialog [(visible)]="deleteuserbyadmin" [modal]="true" [responsive]="true"
+    [style]="{width: '350px', minWidth: '200px'}" [minY]="70" [maximizable]="true" [baseZIndex]="10000"
+    [draggable]="true" styleClass="user-admin-dialog">
+    <div class="modal_style">
+        <div class="form-group">
+            <button class="btn btn-success" (click)="deleteusernow()">Yes</button>
+            <button class="btn btn-danger" (click)="deleteuserbyadmin=false">No</button>
+        </div>
+    </div>
+</p-dialog>
+
+<p-dialog [(visible)]="deleteuserbyadmin" [modal]="true" [responsive]="true"
+    header="Delete user?" [style]="{width: '390px', minWidth: '280px'}" [minY]="70"
+    [maximizable]="false" [baseZIndex]="10000" [draggable]="false"
+    styleClass="user-admin-dialog user-admin-confirm-dialog">
+    <div class="user-admin-confirm-body">
+        <div class="user-admin-confirm-message">
+            <span class="user-admin-delete-icon" aria-hidden="true">
+                <i class="fa fa-times"></i>
+            </span>
+            <div>
+                <h6>Do you really want to Delete user ?</h6>
+            </div>
+        </div>
+        <div class="user-admin-confirm-actions">
+            <button type="button" class="user-admin-confirm-cancel"
+                (click)="deleteuserbyadmin=false">Cancel</button>
+            <button type="button" class="btn btn_form" (click)="deleteusernow()">Delete user</button>
+        </div>
+    </div>
+</p-dialog>
+
+<!--delete user confirmatio end-->
+
+<!--Active user confirmatio start-->
+<p-dialog [(visible)]="activeuserbyadmin" [modal]="true" [responsive]="true"
+    header="Activate user?" [style]="{width: '390px', minWidth: '280px'}" [minY]="70"
+    [maximizable]="false" [baseZIndex]="10000" [draggable]="false"
+    styleClass="user-admin-dialog user-admin-confirm-dialog">
+    <div class="user-admin-confirm-body">
+        <div class="user-admin-confirm-message">
+            <span class="user-admin-confirm-icon" aria-hidden="true">
+                <i class="fa fa-check"></i>
+            </span>
+            <div>
+                <h6>Are you sure you want to activate this user?</h6>
+                <p>Activating this user will restore their access to the application.</p>
+            </div>
+        </div>
+        <div class="user-admin-confirm-actions">
+            <button type="button" class="user-admin-confirm-cancel"
+                (click)="activeuserbyadmin=false">Cancel</button>
+            <button type="button" class="btn btn_form" (click)="activeusernow()">Activate user</button>
+        </div>
+    </div>
+</p-dialog>
+<!--Active user confirmatio end-->
+
+<!--Add Client Code start-->
+<p-dialog [(visible)]="addclientcodemodal" header="Add Client Code" [modal]="true" [responsive]="true"
+    [style]="{width: '380px', minWidth: '280px'}" styleClass="user-admin-dialog user-admin-client-code-dialog"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+    <div class="client-code-dialog-body">
+        <div class="client-code-dialog-intro">
+            <span>CLIENT CODE MANAGEMENT</span>
+            <p>Set the prefix and digit length for the new client code.</p>
+        </div>
+        <form autocomplete="off" class="client-code-dialog-form"
+            (ngSubmit)="canCreateClientCode && addclientcodedata()" #b="ngForm"
+            novalidate>
+            <div class="form-group">
+                <label for="addClientCodePrefix">Client code prefix</label>
+                <input id="addClientCodePrefix" name="branchName" maxlength="5" minlength="2"
+                    [(ngModel)]="addclientcode.prefix" #prefix="ngModel" required type="text"
+                    placeholder="Enter client code prefix" class="form-control"
+                    (keypress)="Helper.omitSpecialChar($event)">
+                <div *ngIf="prefix.invalid && (prefix.dirty || prefix.touched) || b.submitted"
+                    class="client-code-dialog-error">
+                    <span *ngIf="prefix.errors?.required">Client code prefix is required.</span>
+                    <span *ngIf="prefix.errors?.minlength">Prefix must be at least 2 characters.</span>
+                    <span *ngIf="prefix.errors?.maxlength">Prefix cannot exceed 5 characters.</span>
+                </div>
+            </div>
+            <div class="form-group client-code-digit-field">
+                <label for="addClientCodeDigit">Client code digit</label>
+                <select id="addClientCodeDigit" name="digit" [(ngModel)]="addclientcode.digit" #digit="ngModel"
+                    required class="form-control">
+                    <option disabled="true" [ngValue]="null">--please select--</option>
+                    <option *ngFor="let item of clientcodedigit" value="{{item}}">{{item}}</option>
+                </select>
+                <!-- <div *ngIf="digit.invalid && (digit.dirty || digit.touched) || b.submitted"
+                    class="client-code-dialog-error">
+                    <span *ngIf="digit.errors?.required">Client code digit is required.</span>
+                </div> -->
+            </div>
+            <div class="client-code-dialog-actions">
+                <button class="btn btn_form" type="submit" [disabled]="!canCreateClientCode">
+                    Create client code
+                </button>
+            </div>
+        </form>
+    </div>
+</p-dialog>
+<!--Add Client Code end-->
+
+<!--edit Client Code start-->
+<p-dialog [(visible)]="editclientcodemodal" header="Edit Client Code" [modal]="true" [responsive]="true"
+    [style]="{width: '380px', minWidth: '280px'}" styleClass="user-admin-dialog user-admin-client-code-dialog"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+    <div class="client-code-dialog-body">
+        <div class="client-code-dialog-intro">
+            <span>CLIENT CODE MANAGEMENT</span>
+            <p>Update the prefix for this client code.</p>
+        </div>
+        <form autocomplete="off" class="client-code-dialog-form"
+            (ngSubmit)="b.form.valid && editclientcodenow()" #b="ngForm" novalidate>
+            <div class="form-group">
+                <label for="editClientCodePrefix">Client code prefix</label>
+                <input id="editClientCodePrefix" name="branchName" maxlength="5" minlength="2"
+                    [(ngModel)]="editclientcode.prefix" #prefix="ngModel" required type="text"
+                    (keypress)="Helper.omitSpecialChar($event)" placeholder="Enter client code prefix"
+                    class="form-control">
+                <div *ngIf="prefix.invalid && (prefix.dirty || prefix.touched) || b.submitted"
+                    class="client-code-dialog-error">
+                    <span *ngIf="prefix.errors?.required">Client code prefix is required.</span>
+                    <span *ngIf="prefix.errors?.minlength">Prefix must be at least 2 characters.</span>
+                    <span *ngIf="prefix.errors?.maxlength">Prefix cannot exceed 5 characters.</span>
+                </div>
+            </div>
+
+            <div class="client-code-dialog-actions">
+                <button class="btn btn_form" type="submit">Save changes</button>
+            </div>
+        </form>
+
+    </div>
+</p-dialog>
+<!--edit Client Code end-->
+
+<!--delete client code confirmation start-->
+<p-dialog [(visible)]="deleteclientcodedata" [modal]="true" [responsive]="true"
+    [style]="{width: '350px', minWidth: '200px'}" [minY]="70" [maximizable]="true" [baseZIndex]="10000"
+    [draggable]="true" styleClass="user-admin-dialog">
+    <div class="modal_style">
+        <div class="modal-header ">
+            <h6>Do you really want to delete this client code ?</h6>
+        </div>
+        <div class="form-group">
+            <button class="btn btn-success reset" (click)="deleteclientcodenow()">Yes</button>
+            <button class="btn btn-danger" (click)="deleteclientcodedata=false">No</button>
+        </div>
+    </div>
+</p-dialog>
+<!--delete client code confirmation end-->
+<!-- bulk kra pdf -->
+
+<p-dialog [(visible)]="modalKraPDF" header="Generate KRA Bulk PDF" [modal]="true" [responsive]="true"
+    [style]="{width: '420px', minWidth: '280px'}" [minY]="70" [maximizable]="true" [baseZIndex]="10000"
+    [draggable]="false" styleClass="user-admin-dialog user-admin-generation-dialog">
+    <div class="user-admin-generation-body">
+        <div class="user-admin-dialog-intro">
+            <span>BULK DOCUMENT GENERATION</span>
+            <p>Enter one or more PAN numbers to generate KRA PDFs.</p>
+        </div>
+        <form autocomplete="off" class="user-admin-generation-form" [formGroup]="kraForm"
+            (ngSubmit)="submitKraForm()">
+            <div class="form-group">
+                <label for="kraPanNumbers">PAN number(s)</label>
+                <input id="kraPanNumbers" (keyup)="replaceSpace($event.target.value)" type="text"
+                    (keypress)="Helper.omitSpecialChar($event)" class="form-control"
+                    [ngClass]="{'is-invalid': kraForm.controls.pan.invalid && (kraForm.controls.pan.dirty || kraForm.controls.pan.touched)}"
+                    formControlName="pan" />
+                <div class="invalid-feedback"
+                    *ngIf="kraForm.controls.pan.invalid && (kraForm.controls.pan.dirty || kraForm.controls.pan.touched)">
+                    Please enter valid PAN number(s).
+                </div>
+                <small class="user-admin-generation-note">Enter comma-separated PAN numbers (e.g. ABCDE1234F,GHIJK5678L).</small>
+            </div>
+            <div class="user-admin-generation-actions">
+                <button type="submit" class="btn btn_form" *ngIf="!kraForm.value.loading"
+                    [disabled]="kraForm.invalid">Generate PDF</button>
+                <button type="button" class="btn btn_form" *ngIf="kraForm.value.loading" [disabled]="true">
+                    Generating...
+                </button>
+                <a (click)="downloadAccountDoc(kraPDFUrl, 'ADMIN',0)" href="javascript:void(0)"
+                    class="btn btn_form user-admin-generation-download"
+                    *ngIf="kraPDFData.ResponseStatus && kraPDFUrl !==''">Download generated PDF</a>
+            </div>
+        </form>
+    </div>
+</p-dialog>
+
+<!-- <ngx-ui-loader></ngx-ui-loader> -->
+<!--Aadhar xml-->
+<p-dialog [(visible)]="modalAdharXml" header="Generate Aadhaar XML" [modal]="true" [responsive]="true"
+    [style]="{width: '420px', minWidth: '280px'}" [minY]="70" [maximizable]="true" [baseZIndex]="10000"
+    [draggable]="false" styleClass="user-admin-dialog user-admin-generation-dialog">
+    <div class="user-admin-generation-body">
+        <div class="user-admin-dialog-intro">
+            <span>BULK DOCUMENT GENERATION</span>
+            <p>Enter one or more PAN numbers to generate Aadhaar XML.</p>
+        </div>
+        <form autocomplete="off" class="user-admin-generation-form" [formGroup]="aadharForm"
+            (ngSubmit)="submitAadharForm()">
+            <div class="form-group">
+                <label for="aadhaarPanNumbers">PAN number(s)</label>
+                <input id="aadhaarPanNumbers" (keyup)="replaceSpace($event.target.value)" type="text"
+                    (keypress)="Helper.omitSpecialChar($event)" class="form-control"
+                    [ngClass]="{'is-invalid': aadharForm.controls.pan.invalid && (aadharForm.controls.pan.dirty || aadharForm.controls.pan.touched)}"
+                    formControlName="pan" />
+                <div class="invalid-feedback"
+                    *ngIf="aadharForm.controls.pan.invalid && (aadharForm.controls.pan.dirty || aadharForm.controls.pan.touched)">
+                    Please enter valid PAN number(s).
+                </div>
+
+                <small class="user-admin-generation-note">Enter comma-separated PAN numbers (e.g. ABCDE1234F,GHIJK5678L).</small>
+            </div>
+            <div class="user-admin-generation-actions">
+                <button type="submit" class="btn btn_form"
+                    [disabled]="aadharForm.invalid || aadharForm.value.loading">
+                    Generate XML
+                    <span *ngIf="aadharForm.value.loading"
+                        class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+                        <span class="sr-only">Loading...</span>
+                    </span>
+                </button>
+                <a (click)="downloadAccountDoc(aadharpdf, 'ADMIN',0)" href="javascript:void(0)"
+                    class="btn btn_form user-admin-generation-download"
+                    *ngIf="aadharxmlData.ResponseStatus && aadharpdf !==''">Download generated XML</a>
+            </div>
+        </form>
+    </div>
+</p-dialog>
+
+<!-- Modal -->
+<p-dialog [(visible)]="uploaderResModal" [style]="{width: '350px', minWidth: '200px'}"
+    styleClass="user-admin-dialog">
+    <table class="table table-striped app-data-table">
+        <thead>
+            <tr>
+                <th scope="col">#</th>
+                <th scope="col">Client Id</th>
+                <th scope="col">Status</th>
+                <th scope="col">Remark</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr *ngFor="let item of uploaderResponse; let i=index">
+                <th scope="row">{{i + 1}}</th>
+                <td>{{item.ClientId}}</td>
+                <td>{{item.IsSuccess ? 'Success' : 'Rejected'}}</td>
+                <td>{{item.Reason}}</td>
+            </tr>
+        </tbody>
+    </table>
+</p-dialog>
+
+<!--transfer lead one RM to another RM-->
+    <p-dialog [(visible)]="transferAllRMLead" header="Lead Transfer to KYC" [modal]="true" [responsive]="true"
+        [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true"
+        [style]="{width: '550px', minWidth: '280px'}" styleClass="user-admin-dialog user-admin-lead-transfer-dialog">
+    <div class="user-admin-lead-transfer-body">
+        <div class="user-admin-dialog-intro">
+            <span>LEAD ASSIGNMENT</span>
+            <p>Choose the KYC team members to transfer leads between.</p>
+        </div>
+        <form autocomplete="off" class="user-admin-lead-transfer-form" [formGroup]="transferForm"
+            (ngSubmit)="transferLead()">
+            <div class="row">
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="transferLeadFrom">Transfer from</label>
+                        <select id="transferLeadFrom" formControlName="transferFrom" class="form-control">
+                            <option *ngFor="let kycname of KYCPersionList"
+                                [hidden]="transferForm.value.transferTo == kycname.KycUserId"
+                                value="{{kycname.KycUserId}}">{{kycname.KycUserName}}</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="col-sm-6">
+                    <div class="form-group">
+                        <label for="transferLeadTo">Transfer to</label>
+                        <select id="transferLeadTo" formControlName="transferTo" class="form-control">
+                            <option *ngFor="let kycname of KYCPersionList"
+                                [hidden]="transferForm.value.transferFrom == kycname.KycUserId"
+                                value="{{kycname.KycUserId}}">{{kycname.KycUserName}}</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            <div class="user-admin-dialog-actions">
+                <button [disabled]="transferForm.invalid" class="btn btn_form" type="submit">Transfer leads</button>
+            </div>
+        </form>
+
+    </div>
+</p-dialog>

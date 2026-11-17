@@ -1,0 +1,347 @@
+<div class="helpdesk-page">
+  <header class="w-100">
+    <mat-toolbar class="fix-nav">
+      <a class="nav_content" [ngClass]="{'active':isActive=='newApplication'}"
+        (click)="OnStatusClick('newApplication')">New Account</a>
+      <a class="nav_content" [ngClass]="{'active':isActive=='modification'}"
+        (click)="OnStatusClick('modification')">Modification</a>
+    </mat-toolbar>
+  </header>
+
+  <div class="helpdesk-content">
+    <!--New application Start-->
+    <div class="helpdesk-section" *ngIf="isActive == 'newApplication'">
+      <div class="tab-slider-nav helpdesk-status-tabs d-flex justify-content-between align-items-center">
+        <ul class="tab-slider-tabs" *ngIf="!searchlength">
+          <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 2"
+            (click)="getStatusData(2,pageSize,1)">In-Process</li>
+          <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 5"
+            (click)="getStatusData(5,pageSize,1)">Pending Authorization</li>
+          <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 4"
+            (click)="getStatusData(4,pageSize,1)">Rejected</li>
+          <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 7"
+            (click)="getStatusData(7,pageSize,1)">Review</li>
+          <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 6"
+            (click)="getStatusData(6,pageSize,1)">Authorized</li>
+          <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 8"
+            (click)="getStatusData(8,pageSize,1)">Pending eSign</li>
+        </ul>
+        <div class="custom-search-form app-search-toggle">
+          <button type="button" class="app-search-toggle__button" *ngIf="!applicationSearchOpen"
+            (click)="applicationSearchOpen = true" aria-label="Open application search">
+            <i class="fa fa-search" aria-hidden="true"></i>
+          </button>
+          <div class="app-search-toggle__fields" *ngIf="applicationSearchOpen">
+            <input id="applicationSearch" (keypress)="Helper.omitSpecialChar($event)"
+              [(ngModel)]="searchTextForkyc" type="text" placeholder="Search"
+              (keyup.enter)="onSearchChange($event.target.value)">
+            <span class="fa fa-search form-control-feedback" (click)="onSearchChange(searchTextForkyc)"
+              aria-label="Search applications"></span>
+            <button type="button" class="app-search-toggle__button" (click)="applicationSearchOpen = false"
+              aria-label="Close application search">
+              <i class="fa fa-times" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+
+      <div>
+          <div id="subtab1" class="tab-slider-body-new app-data-table-scroll">
+            <form autocomplete="off"  class="form-horizontal">
+              <table class="table table-striped app-data-table">
+                <thead>
+                  <tr>
+                    <th style="width: 10%">Client Code</th>
+                    <th style="width: 10%">
+                      Customer Name
+                    </th>
+                    <th style="width: 10%">
+                      PAN Number
+                    </th>
+                    <th style="width: 10%">
+                      RM Name
+                    </th>
+                    <th style="width: 10%">
+                      KYC
+                    </th>
+                    <th style="width: 10%">
+                     Created Date
+                    </th>
+                    <th style="width: 10%" *ngIf="searchlength || (subViewMode != 8 && subViewMode != 2)">
+                      Rejected Date
+                     </th>
+                     <th style="width: 10%" *ngIf="searchlength || (subViewMode != 8 && subViewMode != 2)">
+                      Esign Date
+                     </th>
+                     <th style="width: 10%" *ngIf="subViewMode == 6 || searchlength">
+                      Authorized Date
+                     </th>
+                    <th style="width: 10%">
+                      Branch
+                    </th>
+                    <th *ngIf="searchlength" style="width: 10%">
+                      Staus
+                    </th>
+                    <th *ngIf="subViewMode == 4 || searchlength" style="width: 10%">
+                      Remark
+                    </th>
+
+                  </tr>
+                </thead>
+                <tbody>
+                  
+                  <tr 
+                    *ngFor="let item_employee of ekycData | paginate: {itemsPerPage: pageSize, id: 'page', currentPage: p, totalItems: pageCount };let i = index">
+                    <!-- <td>{{i + 1}}</td> -->
+                    <td>{{item_employee.ClientCode}}</td>
+                    <td>{{item_employee.CustomerName}}</td>
+                    <td>{{item_employee.PanNumber}}</td>
+                    <td>{{item_employee.RMName}}</td>
+                    <td>{{item_employee.KYCName}}</td>
+                    <td>{{item_employee.CreateDate | date : 'dd/MM/yyyy h:mm a'}}</td>
+                    <td *ngIf="searchlength || (subViewMode != 8 && subViewMode != 2)"><span *ngIf="item_employee.RejectedDate != '0001-01-01T00:00:00' && item_employee.RejectedDate != '1900-01-01T00:00:00'">{{item_employee.RejectedDate | date : 'dd/MM/yyyy h:mm a'}}</span></td>
+                    <td *ngIf="searchlength || (subViewMode != 8 && subViewMode != 2)"><span *ngIf="item_employee.ESignedDate != '0001-01-01T00:00:00' && item_employee.RejectedDate != '1900-01-01T00:00:00'">{{item_employee.ESignedDate | date : 'dd/MM/yyyy h:mm a'}}</span></td>
+                    <td *ngIf="subViewMode == 6 || searchlength"><span *ngIf="item_employee.AuthorizeDate != '0001-01-01T00:00:00' && item_employee.AuthorizeDate != '1900-01-01T00:00:00'">{{item_employee.AuthorizeDate | date : 'dd/MM/yyyy h:mm a'}}</span></td>
+                    <td>{{item_employee.BranchName}}</td>
+                    <td *ngIf="searchlength"
+                    [ngClass]="{'text-success': item_employee.StatusId == 6, 'text-warning': item_employee.StatusId == 2, 'text-danger': item_employee.StatusId == 4, 'text-primary': item_employee.StatusId == 5}">
+                    {{item_employee.StatusName}}</td>
+                    <td *ngIf="subViewMode == 4 || searchlength"><a *ngIf="item_employee.StatusName=='Rejected'" (click)="getRemark(item_employee.eKycApplicationId)"><i class="fa fa-comments" aria-hidden="true"></i></a></td>
+
+                  </tr>
+
+                  <tr *ngIf="!ekycData.length">
+                    <td colspan="8">
+                      <div  class="alert alert-danger text-center">Data not found</div>
+                    </td>
+                  </tr>
+                </tbody>
+
+              </table>
+            </form>
+          </div>
+
+
+          <div class="row m-0 align-items-center bg-white helpdesk-pagination" *ngIf="!searchlength && ekycData && ekycData.length > 0">
+            <div class="col-sm-3 pagination_section">
+              <form autocomplete="off" class="form-inline m-0 text-13">
+                <label class="my-1 mr-2 text-dark text-13" for="helpdeskApplicationPageSize">RECORDS:</label>
+                <select class="custom-select my-1 mr-sm-2 lead-select-options text-13"
+                  id="helpdeskApplicationPageSize" (change)="getStatusData(subViewMode, $event.target.value, 1)">
+                  <option class="text-13" value="25">25</option>
+                  <option class="text-13" value="50">50</option>
+                  <option class="text-13" value="100">100</option>
+                </select>
+              </form>
+            </div>
+            <div class="pagination_section col-sm-9 text-right text-13 mb-2">
+              <pagination-controls (pageChange)="getStatusData(subViewMode, pageSize, $event); p=$event"
+                id="page"></pagination-controls>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    <!--New application End-->
+
+    <div class="helpdesk-section" *ngIf="isActive == 'modification'">
+      <div class="tab-slider-nav helpdesk-status-tabs d-flex justify-content-between align-items-center">
+        <ul class="tab-slider-tabs" *ngIf="!searchlengthM">
+          <li class="sub-tab-slider-trigger" [ngClass]="{'active':isModificationActive=='Open'}"
+            (click)="getmodificationData('Open',pageSize,1)">Open</li>
+          <li class="sub-tab-slider-trigger" [ngClass]="{'active':isModificationActive=='Reject'}"
+            (click)="getmodificationData('Reject',pageSize,1)">Rejected</li>
+          <li class="sub-tab-slider-trigger" [ngClass]="{'active':isModificationActive=='ReOpen'}"
+            (click)="getmodificationData('ReOpen',pageSize,1)">Re-open</li>
+          <li class="sub-tab-slider-trigger" [ngClass]="{'active':isModificationActive=='Complete'}"
+            (click)="getmodificationData('Complete',pageSize,1)">Completed</li>
+        </ul>
+        <div class="custom-search-form app-search-toggle">
+          <button type="button" class="app-search-toggle__button" *ngIf="!modificationSearchOpen"
+            (click)="modificationSearchOpen = true" aria-label="Open modification search">
+            <i class="fa fa-search" aria-hidden="true"></i>
+          </button>
+          <div class="app-search-toggle__fields" *ngIf="modificationSearchOpen">
+            <input id="modificationSearch" (keypress)="Helper.omitSpecialChar($event)"
+              [(ngModel)]="searchKey" type="text" placeholder="Search"
+              (keyup.enter)="search($event.target.value,25,1)">
+            <span class="fa fa-search form-control-feedback" (click)="search(searchKey,25,1)"
+              aria-label="Search modification requests"></span>
+            <button type="button" class="app-search-toggle__button" (click)="modificationSearchOpen = false"
+              aria-label="Close modification search">
+              <i class="fa fa-times" aria-hidden="true"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+      <div>
+          <div class="app-data-table-scroll">
+          <table class="table table-striped app-data-table" [mfData]=" modifyData" #mf="mfDataTable" [mfRowsOnPage]="15">
+            <thead>
+              <tr>
+
+                <th style="width: 10%">
+                  <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                </th>
+
+                <th style="width: 10%">
+                  <mfDefaultSorter by="ClientCode">Branch</mfDefaultSorter>
+                </th>
+
+                <th style="width: 10%">
+                  <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                </th>
+                <th style="width: 15%">
+                  <mfDefaultSorter by="RMName"> Modification Type</mfDefaultSorter>
+                </th>
+
+                <th style="width: 15%">
+                  <mfDefaultSorter by="RMName">Date Time</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                  <mfDefaultSorter by="RMName">Timer <button class="rfreshTimer border-0 bg-transparent" title="Update time" (click)="refreshData()"><i class="fa fa-refresh" aria-hidden="true"></i></button></mfDefaultSorter>
+                </th>
+
+                <th style="width: 10%">
+                  <mfDefaultSorter by="RMName">Status</mfDefaultSorter>
+                </th>
+
+                <th style="width: 10%" *ngIf="isModificationActive=='Reject' || searchlengthM">
+                  <mfDefaultSorter by="RMName">Remark</mfDefaultSorter>
+                </th>
+
+
+              </tr>
+            </thead>
+            <tbody>
+              <tr
+                *ngFor="let data of modificationData | paginate: {itemsPerPage: pageSize, id: 'page', currentPage: p, totalItems: mdpageCount };  let i = index ">
+                <td>{{data.ClientCode}}</td>
+                <td>{{data.RMBranch}}</td>
+                <td>{{data.RMFullName}}</td>
+                <td>{{data.RequestTypeName}}</td>
+                <td>{{data.RequestDate}}</td>
+                <td><p class="mb-0" [ngClass]="data.class">{{data.timer}}</p></td>
+                <td>
+                  <span
+                    [ngClass]="{'text-warning': data.Status == 'Pending', 'text-success': data.Status == 'Complete', 'text-primary': data.Status == 'Open', 'text-danger': data.Status == 'Reject' }">
+                    {{data.Status}}  </span> 
+                </td>
+                <td *ngIf="isModificationActive=='Reject' || searchlengthM">
+                  <a *ngIf="data.Status == 'Reject'" (click)="rejectRemark(data.RequestId)"><i class="fa fa-comments" aria-hidden="true"></i></a>
+                </td>
+              </tr>
+              <tr>
+                <td colspan="8" *ngIf="!modificationData">
+                  <div class="alert alert-danger text-center">No Data Found</div>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+          </div>
+          <div class="row m-0 align-items-center bg-white helpdesk-pagination" *ngIf="modificationData">
+            <div class="col-sm-3 pagination_section">
+              <form autocomplete="off" class="form-inline m-0 text-13">
+                <label class="my-1 mr-2 text-dark text-13" for="helpdeskModificationPageSize">RECORDS:</label>
+                <select class="custom-select my-1 mr-sm-2 lead-select-options text-13"
+                  id="helpdeskModificationPageSize"
+                  (change)="searchlengthM ? search(searchKey, $event.target.value, 1) : getmodificationData(isModificationActive, $event.target.value, 1)">
+                  <option class="text-13" value="25">25</option>
+                  <option class="text-13" value="50">50</option>
+                  <option class="text-13" value="100">100</option>
+                </select>
+              </form>
+            </div>
+            <div class="pagination_section col-sm-9 text-right text-13 mb-2">
+              <pagination-controls
+                (pageChange)="searchlengthM ? search(searchKey, pageSize, $event) : getmodificationData(isModificationActive, pageSize, $event); p=$event"
+                id="page"></pagination-controls>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+    </div>
+
+  </div>
+
+<div class="modal" tabindex="-1" role="dialog" id="rejectRemark" aria-labelledby="rejectRemarkTitle">
+  <div class="modal-dialog modal-dialog-centered helpdesk-remark-dialog" role="document">
+    <div class="modal-content helpdesk-dialog-content">
+      <div class="modal-header helpdesk-dialog-header">
+        <div>
+          <span class="helpdesk-dialog-eyebrow">APPLICATION REVIEW</span>
+          <h5 class="modal-title" id="rejectRemarkTitle">Rejected remark</h5>
+          <p>Review the reason provided for this application.</p>
+        </div>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body remarkModal">
+        <ul>
+          <li  class="rmMessage">
+            <div class="dateBox">
+              <span class="userName">KYC</span>
+              <span class="date">{{remarkDateTime}}</span>
+            </div>
+            <div class="remarkBox">
+              {{remarkData}}
+            </div>
+
+          </li>
+        </ul>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal" tabindex="-1" role="dialog" id="processRemark" aria-labelledby="processRemarkTitle">
+  <div class="modal-dialog modal-dialog-centered helpdesk-remark-dialog" role="document">
+    <div class="modal-content helpdesk-dialog-content">
+      <div class="modal-header helpdesk-dialog-header">
+        <div>
+          <span class="helpdesk-dialog-eyebrow">APPLICATION REVIEW</span>
+          <h5 class="modal-title" id="processRemarkTitle">Request remarks</h5>
+          <p>Review the conversation about this application.</p>
+        </div>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body remarkModal">
+        <div class="form-group helpdesk-remark-filter">
+          <label for="helpdeskRemarkFilter">Filter remarks</label>
+          <select id="helpdeskRemarkFilter" class="form-control"
+            (change)="remarkList(applicationID,$event.target.value)">
+            <option *ngFor="let feildList of remark_feild_list" [value]="feildList.remark_field">
+              {{feildList.remark_field_name}}
+            </option>
+          </select>
+        </div>
+        <div class="spinner-border spinner-border-sm mx-auto d-block mb-2" *ngIf="loading" role="status">
+          <span class="sr-only">Loading...</span>
+        </div>
+        <ul *ngIf="!loading">
+          <li *ngFor="let data of remarks; let i = index" class="d-flex"
+            [ngClass]="{'kycMessage':data.department_name=='KYC','rmMessage' : data.department_name=='SALES'}">
+            <div class="dateBox">
+              <span class="userName" *ngIf="data.department_name=='KYC'">KYC</span>
+              <span class="userName" *ngIf="data.department_name=='SALES'">RM</span>
+              <span class="date">{{data.remark_date}}</span>
+            </div>
+            <div class="remarkBox">{{data.remarks}}</div>
+          </li>
+        </ul>
+        <div class="helpdesk-remarks-empty" *ngIf="!loading && (!remarks || !remarks.length)">
+          No remarks available.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<ngx-ui-loader [loaderId]="'loaderFeefteen'"></ngx-ui-loader>

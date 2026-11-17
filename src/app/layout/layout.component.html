@@ -1,0 +1,40 @@
+<!-- <app-nav></app-nav> -->
+
+<!-- <app-topnav></app-topnav> -->
+<div class="bgColor">
+
+    <!-- <app-sidebar [hidden]="userDept=='KYCPayment' || userDept=='CompanyAdmin' || userDept=='RBH' || userDept=='BM' || userDept=='RM/Subbroker' || userDept=='HelpDesk'|| userDept=='Modification' || userDept=='Administrator' || userDept=='HR'|| userDept=='Auditor' || this.user.IsResetPassword==true || userDept == 'TSBackOffice'"></app-sidebar> -->
+    <app-sidebar [hidden]="userDept=='TSBackOffice'"></app-sidebar>
+
+    <div class="main-container" [ngClass]="{
+        'w-100': userDept!='Auditor',
+        'fullWIdth': userDept=='HelpDesk' || userDept=='RBH' || userDept=='BM',
+        'auditor-layout': userDept=='Auditor'
+    }" *ngIf="userDept=='Auditor' || userDept=='TSBackOffice' || userDept=='HelpDesk' || userDept=='RBH' || userDept=='BM'">
+        <router-outlet></router-outlet>
+    </div>
+    <div class="main-container" *ngIf="userDept=='KYC' || userDept=='Modification' || userDept=='SALES'">
+        <router-outlet></router-outlet>
+    </div>
+
+    <div
+        class="main-container fullWIdth" *ngIf="userDept=='Administrator' || userDept=='Compliance' || userDept=='CompanyAdmin' || userDept=='HR' || userDept=='KYCPayment'">
+        <router-outlet></router-outlet>
+    </div>
+
+    <!-- <div [ngClass]="{
+        'main-container w-100': userDept=='Auditor' || userDept=='TSBackOffice' || userDept=='HelpDesk',
+        'main-container': userDept=='KYC' || userDept=='Modification',
+        'full-width': userDept=='RBH' || userDept=='BM' || userDept=='RM/Subbroker',
+        'main-container-admin': userDept=='Administrator' || userDept=='CompanyAdmin' || userDept=='HR' || userDept=='KYCPayment'
+    }">
+    <router-outlet></router-outlet>
+</div> -->
+
+    <div class="right_side"
+        *ngIf="userDept!='KYCPayment' || userDept!='CompanyAdmin' || userDept!='RBH' || userDept!=='BM' || userDept!='Administrator' || userDept!='HR' || userDept!='HelpDesk' || userDept!='Modification' || userDept=='RM/Subbroker'" [hidden]="userDept=='KYCPayment' || userDept=='CompanyAdmin' || userDept=='RBH' || userDept=='BM' || userDept=='HelpDesk' || userDept=='HR' || userDept=='Administrator' || userDept=='Auditor' || userDept == 'TSBackOffice' || userDept=='RM/Subbroker' || userDept=='Compliance'">
+        <app-leads></app-leads>
+    </div>
+
+</div>
+<ngx-ui-loader></ngx-ui-loader>

@@ -1,0 +1,98 @@
+
+<section class="review-card review-card--mono" aria-labelledby="guardian-pan-review-title">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">IDENTITY VERIFICATION</span>
+      <h2 id="guardian-pan-review-title">Guardian PAN details</h2>
+      <p>Review the guardian's PAN information and date of birth.</p>
+    </div>
+  </div>
+
+  <div class="review-card__fields">
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label for="guardian-pan-number" class="indicate_text">PAN NUMBER</label>
+        <div class="review-card__actions" aria-label="PAN number actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for PAN number"
+            (click)="openRemark('86', false, 'PAN NUMBER')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(86)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *appAccessPermission="commonInfo.statusId"
+            aria-label="Reject PAN number"
+            (click)="openRemark('86', true, 'PAN NUMBER')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(86)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="commonInfo.statusId"
+            aria-label="Mark PAN number as accepted"
+            (click)="CRMS.resolveRemark(86, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(86)" aria-hidden="true"></i>
+          </button>
+          <a class="review-card__document"
+            (click)="CRS.getKycDocumentsNew(pan_image, 'KYC', commonInfo.eKycId)"
+            href="javascript:void(0)" aria-label="View PAN document" title="View PAN document">
+            <img *ngIf="pan_image && !adrsBackPDF"
+              src="/assets/images/image-thumbnil.svg" alt="" width="28">
+            <img *ngIf="adrsBackPDF" src="/assets/images/pdf.png" alt="PDF" width="24">
+          </a>
+        </div>
+      </div>
+      <input id="guardian-pan-number" type="text" class="form-control review-card__value"
+        readonly [value]="guardianPanDetail?.guardianPan" aria-readonly="true">
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">DATE OF BIRTH</label>
+        <div class="review-card__actions" aria-label="Date of birth actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for date of birth"
+            (click)="openRemark('81', false, 'DATE OF BIRTH')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(81)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *ngIf="commonInfo.statusId == 5 || commonInfo.statusId == 7"
+            aria-label="Reject date of birth"
+            (click)="openRemark('81', true, 'DATE OF BIRTH')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(81)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="commonInfo.statusId"
+            aria-label="Mark date of birth as accepted"
+            (click)="CRMS.resolveRemark(81, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(81)" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="review-card__date-fields" role="group" aria-label="Date of birth">
+        <input type="text" name="birthday_day" readonly [value]="customerDOB[0]"
+          class="form-control" id="birthday_day" size="2" maxlength="2" aria-label="Birth day">
+        <input type="text" name="birthday_month" readonly [value]="customerDOB[1]"
+          class="form-control" id="birthday_month" size="2" maxlength="2" aria-label="Birth month">
+        <input type="text" name="birthday_year" readonly [value]="customerDOB[2]"
+          class="form-control" id="birthday_year" size="4" maxlength="4" aria-label="Birth year">
+      </div>
+    </section>
+  </div>
+
+  <div class="review-card__footer review-card__footer--bordered" *ngIf="commonInfo.statusId == 5 || commonInfo.statusId ==7">
+    <button type="button" [disabled]="loader" (click)="checked(14)" class="btn btn_form checked-btn">
+      Checked
+      <span *ngIf="loader" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+        <span class="sr-only">Loading...</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<!-- Remark Popup-->
+<app-remark #remarkModal></app-remark>
+
+
+<p-dialog [(visible)]="newdisplay" *ngIf="!adrsBackPDF" [modal]="true"   [style]="{width: '850px', minWidth: '400px'}"
+  [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+
+  <ngx-imageviewer [src]="panImagePrev"></ngx-imageviewer>
+</p-dialog>

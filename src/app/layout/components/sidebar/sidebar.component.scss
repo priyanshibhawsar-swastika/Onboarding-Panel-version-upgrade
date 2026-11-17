@@ -1,0 +1,146 @@
+@import '../../../layout/payments/scss/variables/variables';
+
+// *{
+//     background-color: white;
+// }
+#sidebar {
+    width: 250px;
+    position: fixed;
+    top: 0px;
+    bottom: 0;
+    background: $background-theme-color;
+    box-shadow: 3px 0 6px rgba(0, 0, 0, 0.24);
+    z-index: 999;
+    transition: 0.25s;
+    -ms-overflow-y: auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    .mat-nav-list {
+        width: 100%; position: relative; padding-bottom: 120px;
+        a {
+            .mat-icon {
+                margin-right: 15px;
+            }
+            display: block;
+        }
+        padding-top: 0px;
+    }
+    .mat-nav-list a.mat-list-item:hover {
+        background-color: $background-theme-hover;
+    }
+}
+.mat-list-item{
+    font-family: $font-family;
+    font-size: font-size(12);
+}
+.nested-menu {
+    .nested {
+        list-style-type: none;
+    }
+    .submenu {
+        display: none;
+        height: 0;
+    }
+    & .expand {
+        &.submenu {
+            display: block;
+            list-style-type: none;
+            height: auto;
+            margin: 0;
+            li {
+                a {
+                    padding: 10px;
+                    display: block;
+                }
+            }
+        }
+    }
+}
+@media screen and (max-width: 992px) {
+    #sidebar {
+        left: -250px;
+    }
+}
+.back_white{
+    background-color: white
+}
+.sidebar-header{
+    background-color: white;
+    height: 70px;
+}
+.width_150{
+    width: 150%;
+}
+.width_100{
+    width: 80%;
+    margin-top: 30%;
+}
+.marg_top_15{
+    margin-top: 5%;
+}
+.color_blue{
+    background-color: $background-theme-hover;
+   
+}
+.height_69{
+    height: 55px !important;
+}
+.center{
+    vertical-align: 0%;
+}
+.font_color{
+    color: white;
+}
+.marg_bottom{
+    margin-bottom: 10em;
+}
+.nav_menu{
+    margin-left: 15px;
+}
+#sidebar .mat-nav-list a .mat-icon{
+    margin-left: 3px;
+}
+.icon_img_box_lg,
+.icon_img_box{
+    display: inline-block;
+    vertical-align: top;
+    position: relative;
+    overflow: hidden;
+    width: 40px;
+    height: 40px;
+    border-radius: border(50);
+    margin-top: 15px;
+}
+.mat-icon i{
+    color: $white;
+}
+.icon_img_box_lg img,
+.icon_img_box img{
+    border-radius: 0px;
+    width: 100%;
+}
+.icon_img_box_lg{
+    float: left;
+    margin-left: 10px;
+}
+.sidebar-header{
+    background-color: white;
+    height: 70px;
+    display: inline-block;
+    width: 100%;
+    vertical-align: top;
+    overflow: hidden;
+}
+.name_title{
+    margin-top: 15px;
+    float: left;
+    margin-left: 10px;
+    line-height: 40px;
+}
+.bottom_menu{
+    position: absolute;
+    display: inline-block;
+    bottom: 5px;
+    width: 100%;
+    left: 0px;
+}

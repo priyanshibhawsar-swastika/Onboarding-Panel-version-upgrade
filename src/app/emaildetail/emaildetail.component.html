@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<title>Welcome</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css?family=Montserrat:100i,200,200i,300,300i,400,400i,500,500i,600,600i,700,700i,800,800i,900,900i" rel="stylesheet">
+</head>
+<body style="font-family:'Montserrat', sans-serif;" >
+	<div class="wrapper" style="max-width: 900px; width: 100%; margin: 15px auto" >
+		<table widt="100%" cellpadding="0" cellspacing="0" align="center" style="margin:30px 0px;">
+			<tr style="text-align: left; margin-bottom: 20px; padding-bottom: 30px;">
+				<th><img src="https://www.swastika.co.in/images/swastika-logo.svg" alt="Swastika"></th>
+			</tr>
+			<tr>
+				<td><h4 style="font-size: .9em; color: #666; margin: 30px 0px 10px;">Here are your details registered with us. If you wish to alter them, kindly contact your relationship manager.</h4></td>
+			</tr>
+		</table>
+
+		<table widt="100%" cellpadding="0" cellspacing="0" id="content" widt="100%" align="center" style="font-size: .9em;  text-align:center; margin: 0px; width:100%; box-shadow: 1px 2px 5px 1px #ccc;">
+			<tr>
+				<th style="border: 1px solid #ccc; padding:12px 7px; width: 30%; ">Client Code/User ID</th>
+				<td style="border: 1px solid #ccc; padding:12px 7px; width: 70%;">{{clientDetails.ClientCode}}  </td>
+			</tr>
+			<tr>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Name</th>
+				<td style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.ClientName}}</td>
+			</tr>
+
+
+			<tr>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Correspondence address</th>
+				<td style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.Address1}} {{clientDetails.Address2}} {{clientDetails.Address2}}</td>
+			</tr>
+			<tr>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">City, State, Pin Code</th>
+				<td style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.City}} {{clientDetails.State}} {{clientDetails.PinCode}}</td>
+			</tr>
+			<tr>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Mobile Num</th>
+				<td style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.ClientMobile}}</td>
+			</tr>
+			<tr>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Email Addr</th>
+				<td style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.ClientEmail}}</td>
+			</tr>
+			<tr>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Pan Number</th>
+				<td style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.PanNumber}}</td>
+			</tr>
+			<tr>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Segments Activated</th>
+				<td style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.SegmentsActivated}}</td>
+			</tr>
+
+		</table>
+		<h4 style="color: #666; margin-top:50px;">Your Registered Bank Account Details</h4>
+
+		
+		<table widt="100%" cellpadding="0" cellspacing="0"  widt="100%" align="center" style="font-size: .9em;  text-align:center; margin: 0px; width:100%; box-shadow: 1px 2px 5px 1px #ccc;">
+			<tr style="background: #ccc;">
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Bank Name</th>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Branch Name</th>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Account Type</th>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Account Number</th>
+			</tr>
+			<tr>
+				<td  style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.BankName}}</td>
+				<td  style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.BankBranch}}</td>
+				<td  style="border: 1px solid #ccc; padding:12px 7px;">Savings</td>
+				<td  style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.AccountNumber}}</td>
+			</tr>
+
+		</table>
+
+		<h4 style="color: #666; margin-top:50px;">Your Relationship Manager Details</h4>
+
+		
+		<table widt="100%" cellpadding="0" cellspacing="0"  widt="100%" align="center" style="font-size: .9em;  text-align:center; margin: 0px; width:100%; box-shadow: 1px 2px 5px 1px #ccc;">
+			<tr style="background: #ccc;">
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Name</th>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Branch</th>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Contact Numbe</th>
+				<th style="border: 1px solid #ccc; padding:12px 7px;">Email Address</th>
+			</tr>
+			<tr>
+				<td  style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.RmName}}</td>
+				<td  style="border: 1px solid #ccc; padding:12px 7px;">{{clientDetails.RmBranchName}}</td>
+				<td  style="border: 1px solid #ccc; padding:12px 7px;"><a href="tel:{{clientDetails.RmMobile}}">{{clientDetails.RmMobile}}</a></td>
+				<td  style="border: 1px solid #ccc; padding:12px 7px;"><a href="mailto:{{clientDetails.RmEmail}}">{{clientDetails.RmEmail}}</a></td>
+			</tr>
+			<tr>
+				<td colspan="4" style="text-align: right;"><a href="#" style="display: inline-block; padding: 7px 15px; background:#4C7AEC; color:#fff; margin: 10px; border-radius: 20px; text-decoration: none;">Download PDF</a></td>
+			</tr>
+
+		</table>
+	</div>
+</body>
+</html>
+<!-- <router-outlet></router-outlet> -->

@@ -1,0 +1,377 @@
+<!-- Header-->
+<header id="header">
+   <div class="logo">
+      <a href="javascript:void(0);">
+         <img src="assets/images/logo.png" alt="logo" class="img-fluid dasktop-logo">
+         <img src="assets/images/logo-icon.png" alt="logo" class="img-fluid mobile-logo">
+      </a>
+   </div>
+   <nav class="navbar justify-content-between">
+      <a href="javascript:void(0);" class="toggle-icon">
+         <span></span>
+         <span></span>
+         <span></span>
+      </a>
+      <div class="header-heading">PAYMENT GATEWAY TRANSACTIONS</div>
+      <ul class="nav right_nav d-flex align-items-center">
+         <li class="nav-item user-avtar" ngbDropdown>
+            <a href="javascript:void(0);" class="nav-link dropdown-toggle" d="dropdownMenuLink" data-toggle="dropdown"
+               aria-haspopup="true" aria-expanded="false" ngbDropdownToggle>
+               <img src="assets/images/user1.png" class="rounded-circle">
+            </a>
+            <div ngbDropdownMenu aria-labelledby="dropdownBasic1" class="border-0">
+               <!-- <span ngbDropdownItem> Salmaan Hussain </span> -->
+               <button ngbDropdownItem (click)='onLoggedout();'> Logout </button>
+            </div>
+         </li>
+      </ul>
+   </nav>
+</header>
+<!-- Sidebar Sections-->
+<aside class="sidemenu" id="sidemenu">
+   <div class="sidebar-wrapper mCustomScrollbar">
+      <ul id="sideSubMenu" class="nav flex-column sidenav">
+         <li *ngFor="let data of typeData; let i = index;">
+            <a href="javascript:void(0);" (click)="getAllTrnx(data.TransactionTypeId)"><i
+                  class="icon-dashboard"></i><span>
+                  {{data.TransactionTypeName}} </span></a>
+         </li>
+         <!-- <li>
+            <a href="javascript:void(0);"  routerLinkActive="active"><i class="icon-new-calls"></i> <span>SUCCESSFUL TRXNS </span></a>
+         </li>
+         <li>
+            <a href="javascript:void(0);"><i class="icon-phone-call"></i> <span>FAILED TRXNS </span></a>
+         </li>
+         <li>
+            <a href="javascript:void(0);"><i class="icon-calls"></i><span>BO NOT UPDATED TRXNS </span></a> 
+         </li>
+         <li>
+            <a href="javascript:void(0);"><i class="icon-perfomance"></i><span>WEBSITE TRXNS </span></a>
+         </li>
+         <li>
+            <a href="javascript:void(0);"><i class="icon-perfomance"></i><span>JUSTRADE TRXNS </span></a>
+         </li>
+         <li>
+            <a href="javascript:void(0);"><i class="icon-perfomance"></i><span>EKYC TRXNS </span></a>
+         </li> -->
+      </ul>
+   </div>
+</aside>
+<!-- Main Sections-->
+<main class="main-content dashboard-page add-page">
+   <div class="container-fluid">
+      <div class="card">
+         <div class="card-body">
+            <!-- page title section -->
+            <div class="page-title-row align-items-center">
+               <div class="left-side">
+                  <h2 class="page-title text-capitalize mb-0 text-uppercase">
+                     <span *ngIf="trnxID == 1">ALL TRANSACTION </span>
+                     <span *ngIf="trnxID == 2">SUCCESS TRANSACTION </span>
+                     <span *ngIf="trnxID == 3">FAILED TRANSACTION </span>
+                     <span *ngIf="trnxID == 4">BO TRANSACTION </span>
+                     <span *ngIf="trnxID == 5">WEBSITE TRANSACTION </span>
+                     <span *ngIf="trnxID == 6">JUSTRADE TRANSACTION </span>
+                     <span *ngIf="trnxID == 7">EKYC TRANSACTION </span>
+                  </h2>
+               </div>
+            </div>
+            <!-- form -->
+            <form autocomplete="off"  class="dashboardFilter mb-3" [formGroup]="filterForm">
+               <div class="row align-items-center">
+                  <div class="col-md-3">
+                     <div class="row align-items-center">
+                        <div class="col-3"> <label for="email" class="mr-sm-2">From</label></div>
+
+                        <!-- <div  class="col-md-9">
+                           <input type="date" required class="form-control" formControlName="fromDate" [(ngModel)]="fromDate"  placeholder="DD" id="date">
+                           
+                         
+                        </div> -->
+
+
+                        <div class="col-md-9 dateInput">
+                           <input type="text" formControlName="DD"  class="form-control  mr-sm-2"
+                              placeholder="DD" id="dd" size="2" inputmode="numeric" (keypress)="keyPress($event,3)"
+                              (keyup)="keytab($event, 2)" onKeyUp="if(this.value>31){this.value='31';}" maxlength="2">
+                              <input type="text" formControlName="MM" 
+                              class="form-control  mr-sm-2" placeholder="MM" id="mm" size="2" inputmode="numeric"
+                              (keypress)="keyPress($event,3)" (keyup)="keytab($event, 2)"
+                              onKeyUp="if(this.value>12){this.value='12';}" maxlength="2">
+                              <input type="text" formControlName="YY" 
+                              class="form-control  mr-sm-2" placeholder="YYYY" id="yy" size="4" inputmode="numeric"
+                              (keypress)="keyPress($event,3)" (keyup)="keytab($event, 2)"
+                              onKeyUp="if(this.value>2020){this.value='2020';}" maxlength="4" max="2020">
+
+                              
+                        </div>
+                        
+                     </div>
+                  </div>
+
+                  <div class="col-md-3">
+                     <div class="row align-items-center">
+                        <div class="col-3"> <label for="email" class="mr-sm-2 d-block text-right">To</label></div>
+                        <!-- <div  class="col-md-9">
+                           <input type="date" required class="form-control " formControlName="toDate" [(ngModel)]="toDate" placeholder="DD" id="date">
+                        </div> -->
+                        <div class="col-md-9 dateInput">
+                           <input type="text" formControlName="toDD" 
+                              class="form-control  mr-sm-2" placeholder="DD" id="toDD" size="2" inputmode="numeric"
+                              (keypress)="keyPress($event,3)" (keyup)="keytab($event, 2)"
+                              onKeyUp="if(this.value>31){this.value='31';}" maxlength="2">
+                              <input type="text" formControlName="toMM" 
+                              class="form-control  mr-sm-2" placeholder="MM" id="toMM" size="2" inputmode="numeric"
+                              (keypress)="keyPress($event,3)" (keyup)="keytab($event, 2)"
+                              onKeyUp="if(this.value>12){this.value='12';}" maxlength="2">
+                              <input type="text" formControlName="toYY" 
+                              class="form-control  mr-sm-2" placeholder="YYYY" id="toYY" size="4"
+                              inputmode="numeric" (keypress)="keyPress($event,3)" (keyup)="keytab($event, 2)"
+                              onKeyUp="if(this.value>2020){this.value='2020';}" maxlength="4" max="2020">
+                        </div>
+                       
+                     </div>
+                  </div>
+                  <div class="col-md-2">
+                     <button [disabled]="filterForm.invalid" class="btn btn-sm btn-primary btn-small"
+                        (click)="filterDate()">
+                        Go
+                     </button>
+                  </div>
+
+                  <div class="col-md-2">
+                     <div class="search-icon icon app-search-toggle">
+                        <button type="button" class="app-search-toggle__button" *ngIf="!searchOpen"
+                           (click)="searchOpen = true" aria-label="Open payment search">
+                           <i class="fa fa-search" aria-hidden="true"></i>
+                        </button>
+                        <div class="app-search-toggle__fields" *ngIf="searchOpen">
+                           <input id="search" class="form-control" [(ngModel)]="searchKey" type="text" placeholder="Search"
+                              (keyup)="search($event.target.value)" (blur)="$event.target.value">
+                           <button type="button" class="app-search-toggle__button"
+                              (click)="searchOpen = false; searchKey = ''; search('')" aria-label="Close payment search">
+                              <i class="fa fa-times" aria-hidden="true"></i>
+                           </button>
+                        </div>
+                     </div>
+                  </div>
+                  <div class="col-md-2">
+                     <div class="xls">
+                        <a [href]="file" (click)="downloadXLS()" title="">
+                           <img src="assets/images/xls.svg" alt="Error"
+                              class="img-fluid table-icon"> xls </a>
+                     </div>
+                  </div>
+               </div>
+            </form>
+
+
+
+
+            <!-- table section -->
+            <div [hidden]="searchlength==0">
+               <div class="common-table  table-responsive srchData">
+                  <table class="table app-data-table">
+                     <thead>
+                        <tr>
+                           <th>Client Code </th>
+                           <th>Amount </th>
+                           <th>Bank </th>
+                           <th>Reference No. </th>
+                           <th>Medium </th>
+                           <th>PG </th>
+                           <th>Date </th>
+                           <th>Time</th>
+                           <th>Status</th>
+                           <th>Product </th>
+                           <th>BO Update </th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr *ngFor="let data of searchData">
+
+                           <td>{{data.ClientCode}}</td>
+                           <td>&#x20B9; {{data.Amount}}</td>
+                           <td>{{data.BankName}}</td>
+                           <td>{{data.ReferenceNo}}</td>
+                           <td>{{data.Medium}}</td>
+                           <td>{{data.PG}}</td>
+                           <td>{{data.Date}}</td>
+                           <td>{{data.Time}}</td>
+                           <td
+                              [ngClass]="{'text-success': data.Status == 'Successful', 'text-danger': data.Status == 'Failed'}">
+                              {{data.Status}}</td>
+                           <td>{{data.Product}} </td>
+                           <td *ngIf="data.Status == 'Successful'"><a href="javascript:void(0);" title=""><img
+                                    src="assets/images/check.svg" alt="Error" class="img-fluid table-icon"
+                                    placement="top" ngbTooltip="BO Update"></a></td>
+                           <td *ngIf="data.Status == 'Failed'">
+                              <!-- <a href="javascript:void(0);" title="">
+                                 <img src="assets/images/error.svg" alt="Error" class="img-fluid table-icon"
+                                    placement="top" ngbTooltip="Try Again"> </a> <a class="try-again"
+                                 href="javascript:void(0);">Try Again </a> -->
+                           </td>
+                        </tr>
+                        <!-- <tr>
+                     <td>2</td>
+                     <td>1100</td>
+                     <td>&#x20B9; 1,00,000</td>
+                     <td>HDFC-4427</td>
+                     <td>285557</td>
+                     <td>Justrade</td>
+                     <td>HDFC</td>
+                     <td>24/03/20</td>
+                     <td>17:08</td>
+                     <td id="" class="failed">Failed</td>
+                     <td>Commodity</td>
+                     <td><a href="javascript:void(0);" title=""><img src="assets/images/error.svg" alt="Error"class="img-fluid table-icon" placement="top" ngbTooltip="BO Update"></a></td>
+                  </tr> -->
+
+                     </tbody>
+                  </table>
+
+               </div>
+            </div>
+            <div [hidden]="searchlength>0 || searchDateData">
+               <div class="common-table table-responsive dfltData">
+                  <table class="table app-data-table">
+                     <thead>
+                        <tr>
+                           <th>Client Code </th>
+                           <th>Amount </th>
+                           <th>Bank </th>
+                           <th>Reference No. </th>
+                           <th>Medium </th>
+                           <th>PG </th>
+                           <th>Date </th>
+                           <th>Time</th>
+                           <th>Status</th>
+                           <th>Product </th>
+                           <th>BO Update </th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr
+                           *ngFor="let data of AllData | paginate: { itemsPerPage: 10, currentPage: p };  let i = index; ">
+
+                           <td>{{data.ClientCode}}</td>
+                           <td>&#x20B9; {{data.Amount}}</td>
+                           <td>{{data.BankName}}</td>
+                           <td>{{data.ReferenceNo}}</td>
+                           <td>{{data.Medium}}</td>
+                           <td>{{data.PG}}</td>
+                           <td>{{data.Date}}</td>
+                           <td>{{data.Time}}</td>
+                           <td
+                              [ngClass]="{'text-success': data.Status == 'Successful', 'text-danger': data.Status == 'Failed'}">
+                              {{data.Status}}</td>
+                           <td>{{data.Product}} </td>
+                           <td *ngIf="data.Status == 'Successful'"><a href="javascript:void(0);" title=""><img
+                                    src="assets/images/check.svg" alt="Error" class="img-fluid table-icon"
+                                    placement="top" ngbTooltip="BO Update"></a></td>
+                           <td *ngIf="data.Status == 'Failed'">
+                              <!-- <a href="javascript:void(0);" title="">
+                                 <img src="assets/images/error.svg" alt="Error" class="img-fluid table-icon"
+                                    placement="top" ngbTooltip="Try Again"> </a> <a class="try-again"
+                                 href="javascript:void(0);">Try Again </a> -->
+                           </td>
+                        </tr>
+                        <tr [hidden]="noTrnxData == false">
+                           <td colspan="11">
+                              <div class="alert alert-danger">Data not found</div>
+                           </td>
+                        </tr>
+                        <!-- <tr>
+                     <td>2</td>
+                     <td>1100</td>
+                     <td>&#x20B9; 1,00,000</td>
+                     <td>HDFC-4427</td>
+                     <td>285557</td>
+                     <td>Justrade</td>
+                     <td>HDFC</td>
+                     <td>24/03/20</td>
+                     <td>17:08</td>
+                     <td id="" class="failed">Failed</td>
+                     <td>Commodity</td>
+                     <td><a href="javascript:void(0);" title=""><img src="assets/images/error.svg" alt="Error"class="img-fluid table-icon" placement="top" ngbTooltip="BO Update"></a></td>
+                  </tr> -->
+
+                     </tbody>
+                  </table>
+                  <div class="my-pagination">
+                     <pagination-controls (pageChange)="p = $event" responsive="true" class="pl-0">
+                     </pagination-controls>
+                  </div>
+               </div>
+            </div>
+
+
+            <div *ngIf="searchDateData">
+               <div class="common-table  table-responsive srchDateData">
+                  <table class="table app-data-table">
+                     <thead>
+                        <tr>
+                           <th>Client Code </th>
+                           <th>Amount </th>
+                           <th>Bank </th>
+                           <th>Reference No. </th>
+                           <th>Medium </th>
+                           <th>PG </th>
+                           <th>Date </th>
+                           <th>Time</th>
+                           <th>Status</th>
+                           <th>Product </th>
+                           <th>BO Update </th>
+                        </tr>
+                     </thead>
+                     <tbody>
+                        <tr *ngFor="let data of byDateData">
+
+                           <td>{{data.ClientCode}}</td>
+                           <td>&#x20B9; {{data.Amount}}</td>
+                           <td>{{data.BankName}}</td>
+                           <td>{{data.ReferenceNo}}</td>
+                           <td>{{data.Medium}}</td>
+                           <td>{{data.PG}}</td>
+                           <td>{{data.Date}}</td>
+                           <td>{{data.Time}}</td>
+                           <td
+                              [ngClass]="{'text-success': data.Status == 'Successful', 'text-danger': data.Status == 'Failed'}">
+                              {{data.Status}}</td>
+                           <td>{{data.Product}} </td>
+                           <td *ngIf="data.Status == 'Successful'"><a href="javascript:void(0);" title=""><img
+                                    src="assets/images/check.svg" alt="Error" class="img-fluid table-icon"
+                                    placement="top" ngbTooltip="BO Update"></a></td>
+                           <td *ngIf="data.Status == 'Failed'">
+                              <!-- <a href="javascript:void(0);" title="">
+                                 <img src="assets/images/error.svg" alt="Error" class="img-fluid table-icon"
+                                    placement="top" ngbTooltip="Try Again"> </a> <a class="try-again"
+                                 href="javascript:void(0);">Try Again </a> -->
+                           </td>
+                        </tr>
+                        <!-- <tr>
+                     <td>2</td>
+                     <td>1100</td>
+                     <td>&#x20B9; 1,00,000</td>
+                     <td>HDFC-4427</td>
+                     <td>285557</td>
+                     <td>Justrade</td>
+                     <td>HDFC</td>
+                     <td>24/03/20</td>
+                     <td>17:08</td>
+                     <td id="" class="failed">Failed</td>
+                     <td>Commodity</td>
+                     <td><a href="javascript:void(0);" title=""><img src="assets/images/error.svg" alt="Error"class="img-fluid table-icon" placement="top" ngbTooltip="BO Update"></a></td>
+                  </tr> -->
+
+                     </tbody>
+                  </table>
+
+               </div>
+            </div>
+
+            <!-- End table -->
+         </div>
+      </div>
+   </div>
+</main>

@@ -1,0 +1,233 @@
+#header{
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 999;
+    padding: 15px 30px 15px 230px; height: 70px; 
+    @include transition (all, 0.3s);
+    background-image: linear-gradient(120deg, #1de9b6, #1dc4e9);
+    //box-shadow: 0 0 20px rgba($black, 0.2);
+    &.auth-header{
+        background-color: $white; 
+        //position: sticky;
+        .logo{
+            background-color: transparent;
+        }
+    }
+    .toggle-icon{
+        width: 25px;
+        span{
+            background-color: $white; display: block;
+            height: 3px; width: 100%;@include transition (all, 0.1s);
+            &:nth-child(2){
+                margin:4px 0;
+                width: 70%;
+            }
+        }
+        &:hover{
+            span{
+                width: 70%;
+                &:nth-child(2){
+                    width: 100%;
+                }
+            }
+        }
+    }
+    .logo {
+        padding:20px;width: 220px; height: 70px;position: fixed;left: 0;top: 0;display: flex;align-items: center;justify-content: center;@include transition (all, 0.3s);
+        background:$white;
+        img{ @include transition (all, 0.5s);}
+        .mobile-logo{
+            display: none;
+           
+        }
+        .dasktop-logo{
+            display: block;
+        }
+    }
+    .navbar{
+        padding: 0;  @include transition (all, 0.5s);  position: static;
+        .right_nav{
+            li{
+                a{padding:3px 0;}
+                &:not(:last-child){
+                    margin-right: 20px;
+                }
+                &.search-icon{
+                    margin-top: 4px;
+                    a{
+                        font-size: font-size(20); color: #474A5C;
+                        &:hover{
+                            color: $theme-color;
+                        }
+                    }
+                }
+                &.user-avtar{
+                    .dropdown-toggle{
+                        &:after{
+                            display:none;
+                        }
+                        img{
+                            height: 35px;width: 35px;
+                        }
+                    }
+                   .dropdown-menu{
+                       left:auto !important;right:-10px;min-width:160px;padding:0px;
+                       @include box-shadow(0, 0, 15px, rgba($black, 0.15));margin-top:26px;
+                       &.show {
+                        display: block !important;
+                        opacity: 1 !important;
+
+
+                       }
+                       &:before{
+                        content: "";position: absolute;top: -8px;right: 15px;
+                        border-left: 8px solid transparent;border-right: 8px solid transparent;border-bottom: 8px solid $white;
+                       }
+                       .dropdown-item{
+                           font-size:14px;padding:8px 15px;
+                           &:hover,&:focus{
+                               background-color:$theme-color;color:$white;
+                           }
+                           &:first-child{
+                               border-radius:.25rem .25rem 0 0;
+                           }
+                           &:last-child{
+                            border-radius:0 0 .25rem .25rem;
+                        }
+                           &:not(:last-child){
+                             border-bottom:1px solid rgba($grey, 0.2);
+                           }
+                       }
+                   }
+                }
+                
+            }
+        }
+    }
+    @media(max-width:1440px){
+        height:61px;padding:10px 30px 10px 230px;
+        .logo{
+            padding:15px 15px;height: 61px;
+        }
+        .navbar{
+            .right_nav{
+                li{
+                    &:not(:last-child){
+                        margin-right: 25px;
+                    }
+                }
+            }
+        }    
+    }
+    @include media-breakpoint-down (lg){
+        height:60px; padding:10px 15px 11px 150px;
+
+        .logo{
+            width:70px; padding: 10px 15px; height: auto;
+            .dasktop-logo{
+                max-width:80px;
+                display: none;
+            }
+
+            .mobile-logo{
+                display: block;
+                max-width: 40px;
+            }
+            
+        }
+        .navbar{
+            .page-title{
+                font-size:18px;
+            }
+            .right_nav{
+                li{
+                    &:not(:last-child){
+                        margin-right: 15px;
+                    }
+                   &.user-avtar{
+                    .dropdown-menu{
+                        right:0px;margin-top:20px;
+                        .dropdown-item{
+                            font-size:13px;padding:7px 15px;
+                        }
+                    }
+                   }
+                  
+                    &.search-icon{
+                        margin-top: 0;
+                        a{font-size: font-size(18);}
+                    }
+                }
+            }
+        }
+    }
+    @include media-breakpoint-down(sm){
+        height:47px; padding:8px 15px 8px 102px;
+
+        .logo{
+            width:70px; padding:4px 10px;
+            .dasktop-logo{
+                max-width:65px;
+            }
+        }
+        .navbar{
+            .right_nav{
+                margin-left: auto;
+                 li{
+                    &.user-avtar{
+                        .dropdown-toggle{
+                           img{height:28px;width:28px;}
+                        }
+                        .dropdown-menu{
+                          min-width:100px;margin-top:15px;
+                          &:before{
+                              top:-5px;right:9px;
+                          }
+                          .dropdown-item{
+                              font-size:12px;padding:6px 12px;
+                          }
+                        }
+                    }
+                }
+            }
+        }
+        .toggle-icon{
+            width:22px;
+        }
+    }
+    @include media-breakpoint-down (xs){
+        .navbar{margin-top: 0px;}
+
+        .navbar{
+            .right_nav{ 
+                width:100%;justify-content:flex-end;
+                li{
+                    &:not(:last-child){
+                        margin-right: 10px;
+                    }
+                    &.search-icon{
+                       a{font-size: font-size(18);}
+                    }
+                }
+            }
+        }
+       .toggle-icon {
+            position: absolute;left:100px;top: 50%;transform: translate(0,-50%);
+        }
+    }
+}
+.close-menu{
+    #header{
+        padding-left: 100px;
+        .logo{
+            width: 80px; padding:15px;  @include transition(all 0.3s);
+            .mobile-logo{
+                display: block;  @include transition(all 0.3s);width: 35px;
+            }
+            .dasktop-logo{
+                display: none;  @include transition(all 0.3s);
+            }
+        }
+    } 
+}

@@ -1,0 +1,358 @@
+<div class="above_header"></div>
+<header>
+    <!--  -->
+    <mat-toolbar class="fix-nav position-relative" *ngIf="userDept=='KYC'">
+        <button type="button" mat-icon-button class="visible-md">
+            <!-- (click)="toggleSidebar()" -->
+            <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+        </button>
+        <div class="main-heading">Forms</div>
+        <span class="nav-spacer"></span>
+        <ng-container *ngIf="!filter">
+            <a class="nav_content" *ngFor="let status of statusLinks, let i = index"
+                [ngClass]="{'active':isActive == status.statusId}"
+                (click)="OnStatusClick(status.statusId)">{{status.statusName}}</a>
+        </ng-container>
+        <div class="custom-search-form nav_content">
+                <div class="filter-icon text-right position-relative">
+                <a href="javascript:void(0)" title="Filter Data" (click)="openFilter()">
+                    <i class="fa fa-search" *ngIf="!filter"></i>
+                </a>
+            </div>
+        </div>
+
+        <!--search option start-->
+        <div class="kycSearchBar">
+            <div class="searchFilter" *ngIf="filter">
+                <div class="search-filter-fields">
+                    <div class="search-filter-field">
+                        <select id="kyc-search-key" class="form-control" aria-label="Search by"
+                            [(ngModel)]="searchKey">
+                            <option value="">Select Key</option>
+                            <option value="Name">Name</option>
+                            <option value="Email">Email</option>
+                            <option value="Mobile">Mobile</option>
+                            <option value="PAN">PAN</option>
+                            <option value="ClientCode">Client Code</option>
+                        </select>
+                    </div>
+                    <div class="search-filter-field">
+                        <input id="kyc-search-value" [(ngModel)]="searchValue" #searchInput
+                            (keyup.enter)="searchKey && searchValue ? onSearchChange() : ''"
+                            (keypress)="Helper.omitSpecialChar($event)" type="text" class="form-control"
+                            placeholder="Search" aria-label="Search term">
+                    </div>
+                    <div class="search-filter-actions">
+                        <button type="button" class="search-filter-submit" [disabled]="!searchKey || !searchValue"
+                            (click)="onSearchChange()">
+                            <i class="fa fa-search search-icon" aria-hidden="true"></i>
+                            Search</button>
+                        <button type="button" class="search-filter-reset" [disabled]="!searchKey && !searchValue"
+                            title="Reset filter" (click)="removeFillter()">
+                            <i class="fa fa-refresh" aria-hidden="true"></i> Reset
+                        </button>
+                        <a href="javascript:void(0)" (click)="searchlength ? removeFillter() : ''; filter=false">
+                            <i class="fa fa-times fa-search" *ngIf="filter"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </mat-toolbar>
+
+    <mat-toolbar class="fix-nav" *ngIf="userDept=='HelpDesk'">
+        <button type="button" mat-icon-button class="visible-md">
+            <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+        </button>
+        <div>Forms</div>
+        <span class="nav-spacer"></span>
+        <div class="custom-search-form nav_content">
+            <input id="search" [(ngModel)]="searchValue" (keypress)="Helper.omitSpecialChar($event)" type="text"
+                placeholder="Search">
+            <span class="fa fa-search form-control-feedback"></span>
+        </div>
+        <div class="col-md-3 text-right">
+            <button class="btn btn_form" (click)="CRS.onLoggedout()">Logout</button>
+        </div>
+    </mat-toolbar>
+
+    <mat-toolbar class="fix_filter panel-heading">
+        <button type="button" mat-icon-button class="visible-md">
+            <!-- (click)="toggleSidebar()" -->
+            <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+        </button>
+        <div class="filter_nav">
+            <div *ngIf="userDept=='KYC' || userDept=='HelpDesk'">
+                <div class="row">
+                    <div class="col-md-2">
+                        <a class="filter_content_kyc" (click)="sort('firstname')">CUSTOMER
+                            <i class="fa"
+                                [ngClass]="{'fa-sort': column != 'firstname', 'fa-sort-asc': (column == 'firstname' && !isDesc), 'fa-sort-desc': (column == 'firstname' && isDesc) }"
+                                aria-hidden="true"> </i>
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a class="filter_content_kyc" (click)="sort('updatedAt')">SUBMITTED ON
+                            <i class="fa"
+                                [ngClass]="{'fa-sort': column != 'updatedAt', 'fa-sort-asc': (column == 'updatedAt' && !isDesc), 'fa-sort-desc': (column == 'updatedAt' && isDesc) }"
+                                aria-hidden="true"> </i>
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a class="filter_content_kyc" (click)="sort('RMName')">RM NAME
+                            <i class="fa"
+                                [ngClass]="{'fa-sort': column != 'RMName', 'fa-sort-asc': (column == 'RMName' && !isDesc), 'fa-sort-desc': (column == 'RMName' && isDesc) }"
+                                aria-hidden="true"> </i>
+                        </a>
+                    </div>
+                    <div class="col-md-1">
+                        <a class="filter_content_kyc" (click)="sort('Initiator')">INITIATOR
+
+                        </a>
+                    </div>
+                    <div class="col-md-1">
+                        <a class="filter_content_kyc" (click)="sort('Branch')">Branch
+                            <i class="fa"
+                                [ngClass]="{'fa-sort': column != 'Branch', 'fa-sort-asc': (column == 'Branch' && !isDesc), 'fa-sort-desc': (column == 'Branch' && isDesc) }"
+                                aria-hidden="true"> </i>
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a class="filter_content_kyc" (click)="sort('FormType')">FORM TYPE
+                            <i class="fa"
+                                [ngClass]="{'fa-sort': column != 'FormType', 'fa-sort-asc': (column == 'FormType' && !isDesc), 'fa-sort-desc': (column == 'FormType' && isDesc) }"
+                                aria-hidden="true"> </i>
+                        </a>
+                    </div>
+                    <div class="col-md-2">
+                        <a class="filter_content_kyc" (click)="sort('action')">ACTION REQUIRED
+                            <i class="fa"
+                                [ngClass]="{'fa-sort': column != 'action', 'fa-sort-asc': (column == 'action' && !isDesc), 'fa-sort-desc': (column == 'action' && isDesc) }"
+                                aria-hidden="true"> </i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </mat-toolbar>
+</header>
+
+<div class="content_container">
+    <div *ngIf="!dashboardData || dashboardData.length === 0"
+        class="alert alert-danger text-center">
+        Data not found
+    </div>
+    <div class="dashboard-list-scroll">
+        <div class="bg-white expandContainer"
+            *ngFor="let data of dashboardData | paginate: {itemsPerPage: pageSize, id: 'page', currentPage: p, totalItems: pageCount } | search : {firstname: searchText,stage: searchText} | orderBy: {property: column, direction: direction};let i = index;">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-sm-12 detial_row" *ngIf="userDept=='SALES'">
+                    <div class="block col-sm-2">
+                        {{data.firstname}} {{data.lastname}}
+                    </div>
+                    <div class="block_l col-sm-3">
+                        <span class="light_small">68%</span>
+                        {{data.stage}}
+                    </div>
+                    <div class="block_l col-sm-1">
+                        Customer
+                    </div>
+                    <div class="block_l col-sm-1">
+                        <img src="assets/images/call.png">
+                    </div>
+                    <div class="block_l col-sm-1">
+                        <img src="assets/images/mail.png">
+                    </div>
+                    <div class="block_l col-sm-2">
+                        <span class="status_color"><b>.</b></span>
+                        Paused
+                    </div>
+                    <div class="block_l col-sm-2 row center-align" *ngIf="layoutId == i">
+                        <span class="margin_20">
+                            <img src="assets/images/add_rm.png" (click)="open(content,data.firstname)">
+                        </span>
+                        <span class="margin_20">
+                            <img src="assets/images/expand.png">
+                        </span>
+                        <span class="margin_20" (click)="layoutId = -1;removeStorage(data.ekycApplicationId)">
+                            <img src="assets/images/cancel.png">
+                        </span>
+                    </div>
+                    <div class="block_l col-sm-2">
+                        <a class="btn button_css" *ngIf="layoutId != i"
+                            (click)="data.openLayout=true;openForm(data.ekycApplicationId,i,data.FormType,data)">verify
+                            <P>Details</P>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="001 col-sm-12 detial_row" *ngIf="userDept=='KYC' || userDept=='HelpDesk'">
+                    <div class="block col-sm-2">
+                        <P
+                            [ngClass]="{'addFontWeight': data.IsRead == false && layoutId != i,'removeFontWeight': data.IsRead == true && layoutId == i}">
+                            {{data.customerName || data.fullName || ''}}</P>
+                    </div>
+                    <div class="block_l col-sm-2"
+                        [ngClass]="{'addFontWeight': data.IsRead == false && layoutId != i,'removeFontWeight': data.IsRead == true && layoutId == i}">
+                        {{ (data.eKycUpdatedat || data.updatedAt) }}
+                    </div>
+                    <div class="block_l col-sm-2"
+                        [ngClass]="{'addFontWeight': data.IsRead == false && layoutId != i,'removeFontWeight': data.IsRead == true && layoutId == i}">
+                        <h6 *ngIf="data.isReKra" class="reKyc">RE-KRA</h6>
+                        <h6 *ngIf="data.isReEkyc && !data.isDormant" class="reKyc">RE-KYC</h6>
+                        <h6 *ngIf="data.isReEkyc && data.isDormant" class="reKyc">Dormant</h6>
+                         <h6 *ngIf="data.AccountType=='MINOR'" class="reKyc">MINOR</h6>
+                        <P>{{data.RMName || data.rmName}}</P>
+                        <p class="emp_id">{{data.EmployeeCode || data.employeeCode}}</p>
+                    </div>
+                    <div class="block_l col-sm-1"
+                        [ngClass]="{'addFontWeight': data.IsRead == false && layoutId != i,'removeFontWeight': data.IsRead == true && layoutId == i}">
+                        <button class="border-0 p-0 bg-transparent" (click)="phoneNumber(data.RMName || data.rmName,data.RMmobile || data.mobile)"> {{data.Initiator}}</button>
+                    </div>
+
+                    <div class="block_l col-sm-1"
+                        [ngClass]="{'addFontWeight': data.IsRead == false && layoutId != i,'removeFontWeight': data.IsRead == true && layoutId == i}">
+                        <P>{{data.BranchName || data.companyName}}</P>
+                    </div>
+                    <div class="block_l col-sm-2"
+                        [ngClass]="{'addFontWeight': data.IsRead == false && layoutId != i,'removeFontWeight': data.IsRead == true && layoutId == i}">
+                        <P>{{data.FormType || data.formType}}</P>
+                        <p class="emp_id">{{data.status}}</p>
+                    </div>
+
+                    <div class="sideIcon block_l col-sm-2 row center-align" *ngIf="layoutId == i">
+                        <!-- <span class="margin_20">
+                            <i class="fa fa-user-plus" aria-hidden="true" (click)="open(content,data.firstname)"></i>
+                        </span> -->
+                        <span class="margin_20 expand_btn">
+                            <i class="fa fa-expand" (click)="openForm_expand()" aria-hidden="true"></i>
+                        </span>
+                        <span class="margin_20" (click)="layoutId = -1;removeStorage(data.ekycApplicationId)">
+                            <i class="fa fa-times" aria-hidden="true"></i>
+                        </span>
+                    </div>
+
+                    <div class="block_l col-sm-2">
+                        <button [disabled]="detailsLoader" class="btn button_css" *ngIf="layoutId != i"
+                            (click)="data.openLayout=true;openForm(data.ekycApplicationId || data.eKycApplicationId || data.customerId,i,data.FormType || data.formType,data)">
+
+                            <p
+                                [ngClass]="{'addFontWeight button_color_black': data.IsRead == false && layoutId != i,'removeFontWeight': data.IsRead == true && layoutId == i}">
+                                Verify Details
+                                <span *ngIf="detailsLoader && detailsIndex == i"
+                                    class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+                                    <span class="sr-only">Loading...</span>
+                                </span>
+                            </p>
+
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="bg-loader kyc" [ngStyle]="{'width':data.KycPercentage + '%'}" *ngIf="layoutId != i"></div>
+        <div *ngIf="layoutId == i">
+            <div *ngIf="openLayoutComponent==true">
+                <app-form-layout></app-form-layout>
+            </div>
+        </div>
+        </div>
+    </div>
+
+    <div class="row m-0 align-items-center dashboard-list-footer"
+        *ngIf="(userDept=='KYC' || userDept=='HelpDesk')
+        && searchlength==0
+        && dashboardData
+        && dashboardData.length > 0">
+        <div class="col-sm-3 pagination_section">
+            <form autocomplete="off" class="form-inline m-0 text-13">
+                <label class="my-1 mr-2 text-dark" for="inlineFormCustomSelectPref"> RECORDS: </label>
+                <select class="custom-select my-1 mr-sm-2 lead-select-options text-13" id="inlineFormCustomSelectPref"
+                    (change)="getPagesizeData($event.target.value)">
+                    <option value="25" class="text-13">25</option>
+                    <option value="50" class="text-13">50</option>
+                    <option value="100" class="text-13">100</option>
+                </select>
+            </form>
+        </div>
+        <div class="pagination_section col-sm-9 text-right text-13">
+            <pagination-controls (pageChange)="getPageNumData($event); p=$event" id="page"></pagination-controls>
+        </div>
+    </div>
+
+
+
+
+</div>
+
+<ng-template #content let-modal>
+    <form class="dashboard-assign-form" autocomplete="off" (ngSubmit)="assignment(transferLeadForm)" [formGroup]="transferLeadForm">
+        <div class="modal_style dashboard-assign-modal">
+            <div class="modal-header dashboard-assign-header">
+                <div>
+                    <span class="dashboard-dialog-eyebrow">LEAD MANAGEMENT</span>
+                    <h6 class="modal-title" id="modal-basic-title">Transfer application</h6>
+                    <p>Assign {{name}}’s application to another relationship manager.</p>
+                </div>
+                <button type="button" class="close dashboard-dialog-close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+
+            <div class="row dashboard-assign-fields">
+                <div class="col-sm-6">
+                    <fieldset class="form-group dashboard-assign-field">
+                        <label class="indicate_text" for="transfer-branch">BRANCH</label>
+                        <select id="transfer-branch" class="form-control select2" (change)="getRm($event.target.value)">
+                            <option *ngFor="let branch of branchName123" [value]="branch.branchName">
+                                {{branch.branchName}}</option>
+                        </select>
+                    </fieldset>
+                </div>
+
+                <div class="col-sm-6">
+                    <fieldset class="form-group dashboard-assign-field">
+                        <label class="indicate_text" for="transfer-rm">RM NAME</label>
+                        <select id="transfer-rm" class="form-control select2" formControlName="rmName">
+                            <option *ngFor="let rm of RmName" [value]="rm.id">{{rm.rmname}}</option>
+                        </select>
+                    </fieldset>
+                </div>
+                <div class="col-12">
+                    <div class="dashboard-assign-notice">
+                        <i class="fa fa-info-circle" aria-hidden="true"></i>
+                        This lead will be transferred and will no longer appear on your dashboard.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="dashboard-assign-actions">
+            <button type="button" class="btn dashboard-cancel-btn" (click)="modal.dismiss('Cancel click')">Cancel</button>
+            <button type="submit" class="btn btn_form dashboard-transfer-btn" [disabled]="transferLeadForm.invalid">
+                <i class="fa fa-exchange" aria-hidden="true"></i>
+                TRANSFER
+            </button>
+        </div>
+    </form>
+</ng-template>
+
+<p-dialog [(visible)]="phone" header="Relationship manager" [modal]="true"
+    [style]="{width: '380px', minWidth: '280px'}"
+    [minY]="70" [maximizable]="false" [baseZIndex]="10000" [draggable]="false"
+    styleClass="dashboard-contact-dialog">
+    <div class="dashboard-contact-content">
+        <span class="dashboard-contact-avatar"><i class="fa fa-user" aria-hidden="true"></i></span>
+        <div class="dashboard-contact-info">
+            <strong>{{f_name}}</strong>
+            <a [href]="'tel:' + mobile" *ngIf="mobile">
+                <i class="fa fa-phone" aria-hidden="true"></i>
+                {{mobile}}
+            </a>
+            <span class="dashboard-contact-unavailable" *ngIf="!mobile">Phone number unavailable</span>
+        </div>
+    </div>
+</p-dialog>
+<ngx-ui-loader [loaderId]="'loaderThree'"></ngx-ui-loader>

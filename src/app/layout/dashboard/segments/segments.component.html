@@ -1,0 +1,68 @@
+<section class="review-card" aria-labelledby="review-card-title">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">SEGMENT DETAILS</span>
+      <h2 id="review-card-title">Segments &amp; plan details</h2>
+      <p>Review the customer's selected plan and trading segments.</p>
+    </div>
+  </div>
+
+  <div class="review-card__fields">
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">SELECTED PLAN</label>
+        <div class="review-card__actions" aria-label="Selected plan actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for selected plan"
+            (click)="openRemark( '20',false, 'SELECTED PLAN')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(20)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *appAccessPermission="appDetails.statusId"
+            aria-label="Reject selected plan"
+            (click)="openRemark('20',true, 'SELECTED PLAN')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(20)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="appDetails.statusId"
+            aria-label="Mark selected plan as accepted"
+            (click)="CRMS.resolveRemark(20, appDetails.eKycId)">
+            <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(20)" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <input type="text" class="form-control review-card__value" readonly [value]="plan_selected">
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">SELECTED SEGMENTS</label>
+      </div>
+      <div class="review-card__segment-lines">
+        <input type="text" class="form-control" readonly [value]="stock">
+        <input type="text" class="form-control" readonly [value]="commodities">
+        <input type="text" class="form-control" readonly [value]="equity">
+      </div>
+    </section>
+  </div>
+
+  <div class="review-card__meta">
+    <span class="review-card__meta-item">DDPI:
+      <strong [class.text-success]="segmentData.isDDPI" [class.text-danger]="!segmentData.isDDPI">
+        {{ segmentData.isDDPI ? 'Yes' : 'No' }}
+      </strong>
+    </span>
+  </div>
+
+  <div class="review-card__footer" *ngIf="appDetails.statusId == 5 || appDetails.statusId ==7">
+    <button type="button" [disabled]="loader" (click)="checked(6)" class="btn btn_form checked-btn">
+      Checked
+      <span *ngIf="loader" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+        <span class="sr-only">Loading...</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<!-- Remark Popup-->
+<app-remark #remarkModal></app-remark>

@@ -1,0 +1,113 @@
+<section class="authScreen d-flex align-items-center justify-content-center">
+    <div class="authScreen_bg d-flex align-items-center justify-content-center">
+        <div class="brandDetail d-flex flex-column align-items-center justify-content-center">
+            <img src="assets/images/swastika-white-logo.svg" alt="swastika" />
+            <h1 class="mb-0">Welcome to <br> Swastika Onboarding</h1>
+        </div>
+    </div>
+    <div class="authScreen_form d-flex align-items-center justify-content-center">
+        <div class="card rounded">
+            <div class="box">
+                <!-- <h2 class="otpHeading">{{verifyMsg}}</h2> -->
+                <h2 class="otpHeading">OTP Verification</h2>
+                <form [formGroup]="verifyOTPForm" (submit)="verifyOTP()" autocomplete="off">
+              <div class="form-group">
+                  <label>{{useAuthenticatorOtp ? 'Enter authenticator Code' : 'Enter Email or Mobile OTP'}}</label>
+                  <div class="otpField">
+                      <input type="text" class="form-control"
+                          id="digit_1"
+                          name="digit-1"
+                          data-next="digit-2"
+                          (paste)="onPaste($event, 1)"
+                          (click)="selectField($event)"
+                          maxlength="1"
+                          onkeypress='return event.charCode >= 48 && event.charCode <= 57'
+                          (keyup)="keytab($event,1,'First')"
+                          formControlName="digit_1" />
+          
+                      <input type="text"
+                          class="form-control"
+                          id="digit_2"
+                          name="digit-2"
+                          (click)="selectField($event)"
+                          (paste)="onPaste($event, 2)"
+                          data-next="digit-3"
+                          data-previous="digit-1"
+                          maxlength="1" (keyup)="keytab($event,1,'')"
+                          onkeypress='return event.charCode >= 48 && event.charCode <= 57'
+                          formControlName="digit_2"/>
+                      <input type="text"
+                          class="form-control"
+                          id="digit_3"
+                          name="digit-3"
+                          (click)="selectField($event)"
+                          (paste)="onPaste($event, 3)"
+                          data-next="digit-4"
+                          data-previous="digit-2"
+                          maxlength="1"
+                          (keyup)="keytab($event,1,'')"
+                          onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_3"/>
+                      <input type="text"
+                          class="form-control"
+                          id="digit_4"
+                          name="digit-4"
+                          (click)="selectField($event)"
+                          (paste)="onPaste($event, 4)"
+                          data-next="digit-5"
+                          data-previous="digit-3"
+                          maxlength="1"
+                          (keyup)="keytab($event,1,'')"
+                          onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_4"/>
+                      <input type="text"
+                          class="form-control"
+                          id="digit_5"
+                          (click)="selectField($event)"
+                          name="digit-5"
+                          (paste)="onPaste($event, 5)"
+                          data-next="digit-6"
+                          data-previous="digit-4"
+                          maxlength="1"
+                          (keyup)="keytab($event,1,'')"
+                          onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_5"/>
+                      <input type="text"
+                          class="form-control"
+                          (click)="selectField($event)"
+                          id="digit_6" name="digit-6"
+                          (paste)="onPaste($event, 6)"
+                          data-previous="digit-5"
+                          maxlength="1"
+                          (keyup)="keytab($event,1,'')"
+                          onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_6"
+                          (keyup.enter)="verifyOTP()"/>
+          
+                  </div>
+                </div>
+                <small class="mb-3 font-regular d-block resendOtp" *ngIf="!useAuthenticatorOtp">
+                    <a href="javascript:void(0);" *ngIf="!countDown && !resendLoad" (click)="resendOTP()" class="text-uppercase">Resend OTP</a>
+                    <span *ngIf="resendLoad">
+                        Resend OTP 
+                        <span class="spinner-border spinner-border-sm detail-spinner text-primary" role="status">
+                            <span class="sr-only">Loading...</span>
+                        </span>
+                    </span>
+                    <span *ngIf="countDown">Resend OTP In {{countDown}} seconds.</span>
+                </small>
+              <div class="form-group">
+                  <button [disabled]="verifyOTPForm.invalid || loading" class="btn btn_form btn-sm btn-3 btn-block text-white"> Continue 
+                      <span *ngIf="loading"  class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+                          <span class="sr-only">Loading...</span>
+                      </span>
+                  </button>
+                   <p class="text-center mt-3" *ngIf="!useAuthenticatorOtp && isTotpEnabled">
+                        <a (click)="selectAuthenticatorOtp()"  href="javascript:void(0)">Use Google Authenticator Code</a>
+                    </p>
+                    <p class="text-center mt-3">
+                        <a *ngIf="useAuthenticatorOtp" (click)="selectAuthenticatorOtp()" href="javascript:void(0)">Use Email OTP</a>
+                    </p>
+              </div>
+                </form>
+                <h6 class="mb-0 mt-3 text-center">Version 2.0.0</h6>
+            </div>
+        </div>
+      </div>
+</section>

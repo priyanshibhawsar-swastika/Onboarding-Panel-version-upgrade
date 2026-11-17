@@ -1,0 +1,145 @@
+<section class="review-card" aria-labelledby="review-card-title">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">ADDRESS VERIFICATION</span>
+      <h2 id="review-card-title">Guardian address details</h2>
+      <p>Review the guardian's registered address and verification status.</p>
+    </div>
+  </div>
+
+  <div class="review-card__fields">
+    <section class="review-card__field review-card__field--full">
+      <div class="review-card__field-heading">
+        <label for="address1" class="indicate_text">CUSTOMER'S ADDRESS</label>
+        <div class="review-card__actions"
+          *ngIf="!addressDetails.isKRA || (addressDetails.isKRA && getSidebarClassRejected(88) && addressDetails.statusId==7)"
+          [hidden]="addressDetails.statusId==2" aria-label="Customer address actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for customer address"
+            (click)="openRemark('88',false, 'CUSTOMER ADDRESS')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(88)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *appAccessPermission="addressDetails.statusId"
+            aria-label="Reject customer address"
+            (click)="openRemark('88',true, 'CUSTOMER ADDRESS')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(88)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="addressDetails.statusId"
+            aria-label="Mark customer address as accepted"
+            (click)="CRMS.resolveRemark(88, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(88)" aria-hidden="true"></i>
+          </button>
+
+          <a class="review-card__document" (click)="CRS.getKycDocumentsNew(adrsFrontImage, 'KYC',commonInfo.eKycId)"
+            href="javascript:void:(0)" aria-label="View front document" title="View front document">
+            <img *ngIf="adrsFrontImage && !adrsFrontPDF" src="/assets/images/image-thumbnil.svg" alt="" width="28">
+            <img *ngIf="adrsFrontPDF" src="/assets/images/pdf.png" alt="PDF" width="24">
+          </a>
+
+          <a class="review-card__document" (click)="CRS.getKycDocumentsNew(adrsBackImage, 'KYC',commonInfo.eKycId)"
+            href="javascript:void:(0)" aria-label="View back document" title="View back document">
+            <img *ngIf="adrsBackImage && !adrsBackPDF" src="/assets/images/image-thumbnil.svg" alt="" width="28">
+            <img *ngIf="adrsBackPDF" src="/assets/images/pdf.png" alt="PDF" width="24">
+          </a>
+
+          <a class="review-card__document" (click)="CRS.getKycDocumentsNew(digiAadhar, 'KYC',commonInfo.eKycId)"
+            href="javascript:void:(0)" *ngIf="digiAadhar" aria-label="View DigiLocker document" title="View DigiLocker document">
+            <img src="/assets/images/pdf.png" alt="PDF" width="24">
+          </a>
+        </div>
+      </div>
+      <div class="review-card__address-lines">
+        <input type="text" class="form-control" id="address1" readonly name="address1" [value]="addressDetails.address1">
+        <input type="text" class="form-control" id="address2" readonly name="address2" [value]="addressDetails.address2">
+        <input type="text" class="form-control" id="address3" readonly name="address3" [value]="addressDetails.address3">
+      </div>
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label for="city" class="indicate_text">CITY</label>
+      </div>
+      <input type="text" class="form-control review-card__value" id="city" readonly name="city" [value]="addressDetails.city">
+      <p class="review-card__hint">
+        City is exist in back office :
+        <strong *ngIf="addressDetails.isCityDiifFromBO" class="text-danger">No</strong>
+        <strong *ngIf="!addressDetails.isCityDiifFromBO" class="text-success">Yes</strong>
+      </p>
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label for="state" class="indicate_text">STATE</label>
+      </div>
+      <input type="text" class="form-control review-card__value" id="state" readonly name="state" [value]="addressDetails.statename">
+      <p class="review-card__hint">
+        State is exist in back office :
+        <strong *ngIf="addressDetails.isStateDiffFromBO" class="text-danger">No</strong>
+        <strong *ngIf="!addressDetails.isStateDiffFromBO" class="text-success">Yes</strong>
+      </p>
+    </section>
+
+    <section class="review-card__field review-card__field--full">
+      <div class="review-card__field-heading">
+        <label for="pincode" class="indicate_text">PIN CODE</label>
+        <div class="review-card__actions" *ngIf="!addressDetails.isKRA" aria-label="Pin code actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for pin code"
+            (click)="openRemark('93',false, 'PIN CODE')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(93)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *appAccessPermission="addressDetails.statusId"
+            aria-label="Reject pin code"
+            (click)="openRemark('93',true, 'PIN CODE')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(93)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="addressDetails.statusId"
+            aria-label="Mark pin code as accepted"
+            (click)="CRMS.resolveRemark(93, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(93)" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <input type="text" class="form-control review-card__value" id="pincode" readonly name="pincode" [value]="addressDetails.pincode">
+      <p class="review-card__hint">
+        Pincode is exist in back office :
+        <strong [class.text-success]="addressDetails.isPinCodeDiifFromBO" [class.text-danger]="!addressDetails.isPinCodeDiifFromBO">
+          {{ addressDetails.isPinCodeDiifFromBO ? 'Yes' : 'No' }}
+        </strong>
+      </p>
+    </section>
+  </div>
+
+  <div class="review-card__meta">
+    <span class="review-card__meta-item">KRA:
+      <strong [class.text-success]="addressDetails.isKRA" [class.text-danger]="!addressDetails.isKRA">
+        {{ addressDetails.isKRA ? 'Yes' : 'No' }}
+      </strong>
+    </span>
+    <span class="review-card__meta-item">DigiLocker:
+      <strong [class.text-success]="addressDetails.isDigiLockerStatus" [class.text-danger]="!addressDetails.isDigiLockerStatus">
+        {{ addressDetails.isDigiLockerStatus ? 'Yes' : 'No' }}
+      </strong>
+    </span>
+  </div>
+
+  <div class="review-card__footer" *ngIf="addressDetails.statusId == 5 || addressDetails.statusId ==7">
+    <button type="button" [disabled]="loader" (click)="checked(16)" class="btn btn_form checked-btn">
+      Checked
+      <span *ngIf="loader" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+        <span class="sr-only">Loading...</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<p-dialog [(visible)]="address_verify" [modal]="true" [style]="{width: '850px', minWidth: '300px'}"
+  [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+  <ngx-imageviewer [src]="address_image"></ngx-imageviewer>
+  <p-footer></p-footer>
+</p-dialog>
+<app-remark #remarkModal></app-remark>

@@ -1,0 +1,102 @@
+<section class="authScreen d-flex align-items-center justify-content-center">
+    <div class="authScreen_bg d-flex align-items-center justify-content-center">
+        <div class="brandDetail d-flex flex-column align-items-center justify-content-center">
+            <img src="assets/images/swastika-white-logo.svg" alt="swastika" />
+            <h1 class="mb-0">Welcome to <br> Swastika Onboarding</h1>
+        </div>
+    </div>
+
+    <div class="authScreen_form d-flex align-items-center justify-content-center">
+        <div class="card rounded">
+            <div class="box">
+                <h2 class="otpHeading">Verify MPIN</h2>
+                <form [formGroup]="verifyPinForm" (submit)="verifyMpin()" autocomplete="off">
+                <div class="form-group">
+                    <label class="email-label">Enter your MPIN</label>
+                    <div class="otpField">
+                        <div class="d-flex mr-3">
+                            <input [type]="shaowpin ? 'text' : 'password'" class="form-control"
+                              id="digit_1"
+                              name="digit-1"
+                              data-next="digit-2"
+                              maxlength="1" (click)="selectField($event)"
+                              onkeypress='return event.charCode >= 48 && event.charCode <= 57'
+                              (keyup)="keytab($event,1,'First')"
+                              formControlName="digit_1"/>
+              
+                            <input [type]="shaowpin ? 'text' : 'password'"
+                              class="form-control"
+                              id="digit_2"
+                              name="digit-2"
+                              data-next="digit-3"
+                              data-previous="digit-1"
+                              maxlength="1" (click)="selectField($event)" (keyup)="keytab($event,1,'')"
+                              onkeypress='return event.charCode >= 48 && event.charCode <= 57'
+                              formControlName="digit_2"/>
+                            <input [type]="shaowpin ? 'text' : 'password'"
+                              class="form-control"
+                              id="digit_3"
+                              name="digit-3"
+                              data-next="digit-4"
+                              data-previous="digit-2"
+                              maxlength="1" (click)="selectField($event)"
+                              (keyup)="keytab($event,1,'')"
+                              onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_3"/>
+                            <input [type]="shaowpin ? 'text' : 'password'"
+                              class="form-control"
+                              id="digit_4"
+                              name="digit-4"
+                              data-previous="digit-3"
+                              maxlength="1" (click)="selectField($event)"
+                              (keyup)="keytab($event,1,'')"
+                              onkeypress='return event.charCode >= 48 && event.charCode <= 57' formControlName="digit_4"
+                              (keyup.enter)="verifyMpin()" />
+                        </div>
+                        <a href="javascript:void(0);" (click)="shaowpin = !shaowpin">
+                            <i [ngClass]="!shaowpin ? 'icon-eye-off' : 'icon-eye'" aria-hidden="true"></i>
+                        </a>
+                          
+                    </div>
+                </div>
+                <small class="mb-3 font-regular d-block resendOtp">
+                  <a href="javascript:void(0);" (click)="forgotPin()" class="text-uppercase">RESET MPIN</a>
+                </small>
+              <div class="form-group">
+                  <button [disabled]="verifyPinForm.invalid || loading" class="btn btn-sm btn-3 btn_form btn-block text-white"> Continue 
+                      <span *ngIf="loading"  class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+                          <span class="sr-only">Loading...</span>
+                      </span>
+                  </button>
+              </div>
+                </form>
+                <h6 class="mb-0 mt-3 text-center">Version 2.0.0</h6>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- 
+    *****************MULTIROLE SELECTION MODAL*****************
+ -->
+<p-dialog [(visible)]="roleModal" [modal]="true" [responsive]="true" width="300" 
+  [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+  <div class="selectRole">
+      <form autocomplete="off"  [formGroup]="selectRoleForm" (ngSubmit)="checkDepartment(selectRoleForm.value.role)">
+        <div class="form-group">
+            <label>Select Role</label>
+
+            <select class="form-control" title="Select Role" formControlName="role" [ngClass]="{ 'is-invalid': submittedRole && r.role.errors }">
+                <option *ngFor="let role of multiRoleRes.roleList" value="{{role.DepartmentName}}">
+                    {{role.DepartmentName}}
+                </option>
+            </select>       
+            
+            <div *ngIf="submittedRole && r.role.errors" class="invalid-feedback">
+                <div *ngIf="r.role.errors.required">Select role is required</div>
+            </div>
+        </div>
+        <div class="form-group">
+            <button [disabled]="!selectRoleForm.valid" class="btn btn-sm btn-3 btn-block text-white">Continue</button>
+        </div>
+    </form>
+  </div>
+</p-dialog>

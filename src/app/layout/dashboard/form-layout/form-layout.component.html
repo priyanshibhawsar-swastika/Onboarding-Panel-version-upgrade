@@ -1,0 +1,40 @@
+<!--sidebar-->
+<div class="row">
+  <div class="col-sm-3">
+    <div class="border-5">
+      <ng-container *ngFor="let stage of stageList; let i = index">
+        <div class="index-layout" *ngIf="stage.isActive" [ngClass]="{
+        'disableDiv': globalArray.getStageArrayEnabled(stage.StageId) == false,
+        'active': globalArray.getStageArrayHighlight(stage.StageId) == true || focusLink == stage.StageName
+      }">
+          <p class="font-type" [ngClass]="getSidebarClass(stage.StageId)" (click)="showForm(stage.StageName)">
+            <span class="padd_align" [ngClass]="{
+            'checked': globalArray.getStageArrayHide(stage.StageId) == true || messageChecked == stage.messageKey + 'Checked',
+            'rejected': stage.isRejected
+          }">{{ i + 1 }}</span>
+            {{ stage.StageName }}
+          </p>
+        </div>
+      </ng-container>
+    </div>
+  </div>
+
+
+  <!--sidebar-->
+  <!--content-->
+    <div class="col-sm-8">
+    <app-contact-details *ngIf="activeStage=='Contact_Details'"></app-contact-details>
+    <app-pan *ngIf="activeStage=='PAN'"></app-pan>
+    <app-basic-details *ngIf="activeStage=='Basic Details'"></app-basic-details>
+    <app-address *ngIf="activeStage=='Address'"></app-address>
+    <app-guardian-pan *ngIf="activeStage=='Guardian PAN'"></app-guardian-pan>
+    <app-guardian-details *ngIf="activeStage=='Guardian Details'"></app-guardian-details>
+    <app-guardian-address *ngIf="activeStage=='Guardian Address'"></app-guardian-address>
+    <app-regulatory *ngIf="activeStage=='Regulatory Info'"></app-regulatory>
+    <app-segments *ngIf="activeStage=='Segments'"></app-segments>
+    <app-brokrage *ngIf="activeStage=='Brokerage'"></app-brokrage>
+    <app-additional-detail *ngIf="activeStage=='Additional Details'"></app-additional-detail>
+    <app-upload-doc *ngIf="activeStage=='Document Upload'"></app-upload-doc>
+    <app-review *ngIf="activeStage=='Review'"></app-review>
+  </div>
+</div>

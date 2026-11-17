@@ -1,0 +1,156 @@
+.modal-backdrop.show {
+    opacity: 0.65;
+}
+.modal-effect {
+  display: block !important;
+  visibility: hidden;
+  @include backface-visibility(hidden);
+  @include transition(all 0.3s);
+  .modal-content {
+    @include scale(0.7);
+    opacity: 0;
+    @include transition(all 0.3s);
+  }
+  &.show {
+     visibility:visible;
+    .modal-content {
+      @include scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+.modal { 
+    .modal-header {
+        padding:22px 30px; background: $orange;
+        border: 0px;border-radius: 3px 3px 0 0;
+        .modal-title{
+            color: $white; font-size: font-size(20);font-family: $font-semi;
+        }
+        .back-modal-btn{
+            color: $white; font-size: font-size(14); font-family: $font-semi; padding: 0; border: 0; background:transparent;
+            i{
+                 color: #ED7C14; margin-right: 5px; position: relative;top: 2px; font-size: font-size(16);
+            }
+        }
+        .close {
+            z-index: 5; padding: 0; color: $white; font-size: font-size(20);text-shadow: none; margin: 0;opacity: 1;
+        }
+        @include media-breakpoint-down(md) {
+            padding: 20px;
+             .close {
+                font-size: font-size(17);
+             }
+        }
+        @include media-breakpoint-down(sm) {
+            padding:15px 20px;
+             .close {
+                font-size: font-size(15);
+             }
+              .modal-title{
+                font-size: font-size(16);
+                }
+             .back-modal-btn{
+                font-size: 0;
+             }
+        }
+        @include media-breakpoint-down(xs) {
+            padding:15px;
+             .close {
+                font-size: font-size(14);
+             }
+             .back-modal-btn{
+                i{
+                    font-size: font-size(14);
+                }
+             }
+        }
+    }
+    .modal-lg {
+        @include media-breakpoint-up(xl) {
+            max-width: 1350px;
+        }
+        @media(min-width:1281px)and(max-width:1366px) {
+            max-width: 1250px;
+        }
+        @media(min-width:1200px)and(max-width:1280px) {
+            max-width: 1200px;
+        }
+        @include media-breakpoint-only(lg) {
+            max-width: 950px;
+        }
+    }
+
+    .modal-md {
+        max-width:1000px;  
+        @include media-breakpoint-only(md) {
+            max-width: 750px;
+        }
+
+        @include media-breakpoint-only(sm) {
+            max-width: 550px;
+        }
+    }
+
+    .modal-sm {
+        max-width: 550px;
+    }
+    .modal-xs {
+        max-width: 410px;
+    }
+     .modal-content{
+      border:0;
+        .modal-body{
+            padding: 30px;
+            &.field-padd{
+            padding-right:50px;padding-left:50px;
+            }
+           @include media-breakpoint-down (sm){
+            padding: 20px;
+            &.field-padd{
+             padding-right:30px;padding-left:30px;
+            }
+           }
+            @include media-breakpoint-down (xs){
+            padding: 20px 14px;
+             &.field-padd{
+             padding-right:20px;padding-left:20px;
+            }
+           }
+           .common-table{
+            .table{
+              thead{
+                tr{
+                  th{padding:12px 15px;}
+                }
+              }
+              tbody{
+                tr{
+                  td{
+                    padding:8px 15px;
+                  }
+                }
+              }
+            }
+           }
+        }
+        .modal-footer{
+          border-top-color:$grey;padding:30px;
+        }
+    }
+    &.delete-popup{
+        .modal-body{
+            .font-reg{
+                font-family: $font-reg;
+            }
+            .btn_row
+              .btn{
+                  min-width: 80px;
+                  &:not(:last-child){
+                    margin-right: 10px;
+                  }
+              }
+        }
+    }
+}
+@import 'order-view';

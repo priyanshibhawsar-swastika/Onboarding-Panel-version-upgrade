@@ -1,0 +1,139 @@
+<section class="review-card" aria-labelledby="brokerage-review-title">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">BROKERAGE PLAN</span>
+      <h2 id="brokerage-review-title">Brokerage details</h2>
+      <p>Review the customer's brokerage plan across segments.</p>
+    </div>
+    <div class="review-card__actions" aria-label="Brokerage actions">
+      <button type="button" class="review-card__icon-button comment_icon"
+        aria-label="Add a remark for brokerage"
+        (click)="openRemark( '41',false, 'BROKERAGE')">
+        <i class="fa fa-comment-o" [ngClass]="getSidebarClass(41)" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="review-card__icon-button close_icon"
+        [hidden]="brokerge_Details.statusId==2 || brokerge_Details.status=='Authorized' || brokerge_Details.status=='ReadyToDispatch' || brokerge_Details.status=='Dispatched'"
+        aria-label="Reject brokerage"
+        (click)="openRemark('41',true, 'BROKERAGE')">
+        <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(41)" aria-hidden="true"></i>
+      </button>
+      <button type="button" class="review-card__icon-button"
+        [hidden]="brokerge_Details.statusId==2 || brokerge_Details.status=='Authorized' || brokerge_Details.status=='ReadyToDispatch' || brokerge_Details.status=='Dispatched'"
+        aria-label="Mark brokerage as accepted"
+        (click)="CRMS.resolveRemark(41, brokerge_Details.eKycId)">
+        <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(41)" aria-hidden="true"></i>
+      </button>
+      <a class="review-card__document" *ngIf="brokerage_image"
+        (click)="CRS.getKycDocumentsNew(brokerage_image, 'KYC',brokerge_Details.eKycId)"
+        href="javascript:void(0)" aria-label="View brokerage document" title="View brokerage document">
+        <img src="/assets/images/image-thumbnil.svg" alt="" width="28">
+      </a>
+    </div>
+  </div>
+
+  <p class="review-card__hint" *ngIf="description">{{description}} <a class="change" *ngIf="user=='SALES'">change</a></p>
+
+  <form autocomplete="off" [formGroup]="brokerage">
+    <div class="review-card__fields singalField">
+      <section class="review-card__field">
+        <div class="review-card__field-heading">
+          <label class="indicate_text">STOCK</label>
+        </div>
+        <div class="review-card__detail-row">
+          <span>Delivery</span>
+          <strong>{{stock_delivery}} {{stock_delivery_slot}}</strong>
+        </div>
+        <div class="review-card__detail-row">
+          <span>Intraday</span>
+          <strong>{{stock_intraday}} {{stock_intraday_slot}}</strong>
+        </div>
+      </section>
+
+      <section class="review-card__field">
+        <div class="review-card__field-heading">
+          <label class="indicate_text">DERIVATIVES</label>
+        </div>
+        <div class="review-card__detail-row">
+          <span>Futures</span>
+          <strong>{{brokerage_future}} {{brokerage_future_slot}}</strong>
+        </div>
+        <div class="review-card__detail-row">
+          <span>Options</span>
+          <strong>Rs. {{brokerage_option}} {{brokerage_option_slot}}</strong>
+        </div>
+      </section>
+
+      <section class="review-card__field">
+        <div class="review-card__field-heading">
+          <label class="indicate_text">CURRENCY DERIVATIVES</label>
+        </div>
+        <div class="review-card__detail-row">
+          <span>Futures</span>
+          <strong>{{currency_future}} {{currency_future_slot}}</strong>
+        </div>
+        <div class="review-card__detail-row">
+          <span>Options</span>
+          <strong>Rs. {{currency_option}} {{currency_option_slot}}</strong>
+        </div>
+      </section>
+
+      <section class="review-card__field">
+        <div class="review-card__field-heading">
+          <label class="indicate_text">COMMODITY DERIVATIVES</label>
+        </div>
+        <div class="review-card__detail-row">
+          <span>Futures</span>
+          <strong>{{commodities_future}} {{commodities_future_slot}}</strong>
+        </div>
+        <div class="review-card__detail-row">
+          <span>Options</span>
+          <strong>Rs. {{commodities_option}} {{commodities_option_slot}}</strong>
+        </div>
+      </section>
+    </div>
+
+    <section class="review-card__field review-card__field--full" *ngIf="user=='SALES'">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">UPLOAD PROOF (IN CASE OF LOW BROKERAGE)</label>
+      </div>
+      <div class="upload">
+        <div class="center_image">
+          <div class="image-upload">
+            <label for="file-input">
+              <img *ngIf="!url1==true" src="/assets/images/upload.png">
+              <img [src]="url1" height="60">
+            </label>
+            <input id="file-input" type="file" (change)="onSelectFileFront($event)" formControlName="contract_note" />
+          </div>
+          <h6 *ngIf="!url1==true" class="font_u">
+            UPLOAD OLD CONTRACT NOTE</h6>
+          <br>
+        </div>
+        <label class="indicate_text" for="last_name">TURNOVER COMMITMENT (IN LACS)</label>
+        <fieldset class="form-group">
+          <input type="text" class="form-control" id="last_name" name="last_name" formControlName="turn_over">
+        </fieldset>
+      </div>
+    </section>
+  </form>
+
+  <div class="review-card__footer review-card__footer--bordered">
+    <button type="button" [disabled]="loader" (click)="checked(8)"
+      [hidden]="brokerge_Details.statusId==2 || brokerge_Details.status=='ReadyToDispatch' || brokerge_Details.status=='Dispatched'"
+      class="btn btn_form checked-btn">Checked
+      <span *ngIf="loader" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+        <span class="sr-only">Loading...</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<app-remark #remarkModal></app-remark>
+
+<p-dialog [(visible)]="newdisplay" [modal]="true"   [style]="{width: '850px', minWidth: '200px'}" [minY]="70"
+        [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+       <ngx-imageviewer [src]="brokerageDoc"></ngx-imageviewer>
+        <p-footer>
+
+        </p-footer>
+</p-dialog>

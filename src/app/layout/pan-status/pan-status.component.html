@@ -1,0 +1,111 @@
+<div class="pan_content">
+    <div class="pan-page">
+        <div class="pan-page-header">
+        <div>
+            <span class="pan-eyebrow">VERIFICATION TOOLS</span>
+            <h1>PAN Status</h1>
+            <p>Verify PAN details and check the current status against the provided information.</p>
+        </div>
+        </div>
+    </div>
+
+    <div class="panStatusContent">
+        <section class="panStatusBox panStatusFormBox" aria-labelledby="panStatusFormTitle">
+            <div class="panStatusSectionHeading">
+                <span class="panStatusIcon"><i class="fa fa-id-card-o" aria-hidden="true"></i></span>
+                <div>
+                    <h2 id="panStatusFormTitle">Enter PAN details</h2>
+                    <p>Provide the details exactly as they appear on the PAN record.</p>
+                </div>
+            </div>
+
+            <form autocomplete="off" [formGroup]="panForm" (ngSubmit)="getPANStatus()">
+                <div class="form-group">
+                    <label for="pan-number" class="indicate_text">PAN NUMBER</label>
+                    <input id="pan-number" type="text" class="form-control text-uppercase"
+                        formControlName="pan" maxlength="10" placeholder="e.g. ABCDE1234F"
+                        [ngClass]="{'is-invalid': PF.pan.invalid && (PF.pan.dirty || PF.pan.touched)}" />
+                    <div *ngIf="PF.pan.invalid && (PF.pan.dirty || PF.pan.touched)" class="invalid-feedback">
+                        <div *ngIf="PF.pan.errors.required">PAN is required</div>
+                        <div *ngIf="PF.pan.errors.pattern">Please enter a valid PAN</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="pan-name" class="indicate_text">NAME AS PER PAN</label>
+                    <input id="pan-name" type="text" class="form-control text-uppercase"
+                        formControlName="indentityName" placeholder="Enter name as per PAN"
+                        [ngClass]="{'is-invalid': PF.indentityName.invalid && (PF.indentityName.dirty || PF.indentityName.touched)}" />
+                    <div *ngIf="PF.indentityName.invalid && (PF.indentityName.dirty || PF.indentityName.touched)"
+                        class="invalid-feedback">
+                        <div *ngIf="PF.indentityName.errors.required">Name is required</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="pan-dob" class="indicate_text">DATE OF BIRTH</label>
+                    <input id="pan-dob" type="date" [max]="Helper.disabledFutureDate()"
+                        formControlName="dob" class="form-control"
+                        [ngClass]="{'is-invalid': PF.dob.invalid && (PF.dob.dirty || PF.dob.touched)}" />
+                    <div *ngIf="PF.dob.invalid && (PF.dob.dirty || PF.dob.touched)" class="invalid-feedback">
+                        <div *ngIf="PF.dob.errors.required">Date of birth is required</div>
+                    </div>
+                </div>
+
+                <button type="submit" [disabled]="panForm.invalid || loading" class="btn btn_form panStatusSubmit">
+                    <span *ngIf="!loading">Check PAN status</span>
+                    <span *ngIf="loading">Checking...</span>
+                    <span *ngIf="loading" class="spinner-border spinner-border-sm detail-spinner text-light"
+                        role="status">
+                        <span class="sr-only">Loading...</span>
+                    </span>
+                </button>
+            </form>
+        </section>
+
+        <section class="panStatusBox panStatusResultBox" *ngIf="panStatusDetail"
+            aria-labelledby="panStatusResultTitle" aria-live="polite">
+            <div class="panStatusSectionHeading">
+                <span class="panStatusIcon panStatusIconResult">
+                    <i class="fa fa-shield" aria-hidden="true"></i>
+                </span>
+                <div>
+                    <h2 id="panStatusResultTitle">Verification result</h2>
+                    <p>Result returned for the submitted PAN details.</p>
+                </div>
+            </div>
+
+            <div class="panStatusResultGrid">
+                <div class="panStatusResultItem">
+                    <span class="panStatusResultLabel">PAN</span>
+                    <strong>{{panStatusDetail.pan || panForm.value.pan || '—'}}</strong>
+                </div>
+                <div class="panStatusResultItem">
+                    <span class="panStatusResultLabel">Name</span>
+                    <strong>{{panStatusDetail.name || '—'}}</strong>
+                </div>
+                <div class="panStatusResultItem">
+                    <span class="panStatusResultLabel">Date of birth</span>
+                    <strong>{{panStatusDetail.dob || '—'}}</strong>
+                </div>
+                <div class="panStatusResultItem">
+                    <span class="panStatusResultLabel">PAN status</span>
+                    <strong [ngClass]="{'panStatusPositive': panStatusDetail.pan_status == 'E'}">
+                        {{panStatusDetail.pan_status == 'E' ? 'Active' : (panStatusDetail.pan_status || '—')}}
+                    </strong>
+                </div>
+                <div class="panStatusResultItem">
+                    <span class="panStatusResultLabel">Aadhaar seeding</span>
+                    <strong>{{panStatusDetail.seeding_status == 'Y' ? 'Yes' : (panStatusDetail.seeding_status || '—')}}</strong>
+                </div>
+                <div class="panStatusResultItem">
+                    <span class="panStatusResultLabel">Name matched</span>
+                    <strong>{{panStatusDetail.name_matched == 'Y' ? 'Yes' : (panStatusDetail.name_matched || '—')}}</strong>
+                </div>
+                <div class="panStatusResultItem">
+                    <span class="panStatusResultLabel">Date of birth matched</span>
+                    <strong>{{panStatusDetail.dob_matched == 'Y' ? 'Yes' : (panStatusDetail.dob_matched || '—')}}</strong>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>

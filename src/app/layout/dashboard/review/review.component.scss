@@ -1,0 +1,535 @@
+@import '../../../layout/payments/scss/variables/variables';
+.list-group li:nth-child(1){
+    border: 0 none;
+  }
+.list-group-item{
+    border: none;
+    font-size: font-size(13);
+    font-family: "Fira Sans";
+    color: #454545;
+    font-weight: font-weight(300);
+}
+.image_size{
+    width:45px;
+}
+.text-body{
+    font-size: font-size(20);
+    text-decoration: underline;
+    font-family: "Fira Sans"
+  }
+.check {
+    display: block;
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 12px;
+    padding-right: 15px;
+    cursor: pointer;
+    font-size: font-size(18);
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+/* Hide the browser's default checkbox */
+/* The radio */
+.radio {
+ 
+    display: block;
+   position: relative;
+   padding-left: 30px;
+   margin-bottom: 12px;
+   cursor: pointer;
+   font-size: font-size(20);
+   -webkit-user-select: none;
+   -moz-user-select: none;
+   -ms-user-select: none;
+   user-select: none
+}
+/* Hide the browser's default radio button */
+.radio input {
+   position: absolute;
+   opacity: 0;
+   cursor: pointer;
+}
+/* Create a custom radio button */
+.checkround {
+   position: absolute;
+   top: 6px;
+   left: 0;
+   height: 20px;
+   width: 20px;
+   background-color: $white;
+   border-color:#f8204f;
+   border-style:solid;
+   border-width:2px;
+    border-radius: border(50);
+}
+/* When the radio button is checked, add a blue background */
+.radio input:checked ~ .checkround {
+   background-color: $white;
+}
+/* Create the indicator (the dot/circle - hidden when not checked) */
+.checkround:after {
+   content: "";
+   position: absolute;
+   display: none;
+}
+/* Show the indicator (dot/circle) when checked */
+/* The check */
+.check {
+   display: block;
+   position: relative;
+   padding-left: 25px;
+   margin-bottom: 12px;
+   padding-right: 15px;
+   cursor: pointer;
+   font-size: font-size(18);
+   -webkit-user-select: none;
+   -moz-user-select: none;
+   -ms-user-select: none;
+   user-select: none;
+}
+/* Hide the browser's default checkbox */
+.check input {
+   position: absolute;
+   opacity: 0;
+   cursor: pointer;
+}
+/* Create a custom checkbox */
+.checkmark {
+   position: absolute;
+   top: 3px;
+   left: 0;
+   height: 18px;
+   width: 18px;
+   background-color: $white;
+   border-color:#f8204f;
+   border-style:solid;
+   border-width:2px;
+}
+/* When the checkbox is checked, add a blue background */
+.check input:checked ~ .checkmark {
+   background-color: $white;
+}
+
+/* Create the checkmark/indicator (hidden when not checked) */
+.checkmark:after {
+   content: "";
+   position: absolute;
+   display: none;
+}
+/* Show the checkmark when checked */
+.check input:checked ~ .checkmark:after {
+   display: block;
+}
+/* Style the checkmark/indicator */
+.check .checkmark:after {
+   left: 5px;
+   top: 1px;
+   width: 5px;
+   height: 10px;
+   border: solid ;
+   border-color:#f8204f;
+   border-width: 0 3px 3px 0;
+   -webkit-transform: rotate(45deg);
+   -ms-transform: rotate(45deg);
+   transform: rotate(45deg);
+}
+.aadhar_linked{
+    font-family: "Fira Sans";
+    font-size: font-size(20);
+    font-weight: font-weight(300);
+}
+.assist{
+    font-family: "Fira Sans";
+    font-size: font-size(14);
+    font-weight: font-weight(300);
+}
+.rect_list{
+    width: 220px;
+    height: 130px;
+    background-image: linear-gradient(239deg, #1de9b6, #1dc4e9);
+    margin-top: 5%;
+    margin-right: -3%;
+}
+.review_list{
+    width: 100%;
+    background-color: #f9f9f9;
+    margin-top: 5px;
+    padding: 20px 15px;
+}
+.step{
+    font-size: font-size(12);
+    color: $white;
+    text-align: center;
+    font-family: "Fira Sans";
+    margin-top:10px
+}
+.download_text{
+    font-family: "Fira Sans";
+    font-size: font-size(16);
+    font-weight: font-weight(500);
+    font-style: italic;
+    line-height: 1.38;
+    color: $white;
+    margin-top: 10%;
+    margin-left: 37%;
+}
+.print_text{
+    font-family: "Fira Sans";
+    font-size: 30px;
+    font-weight: font-weight(500);
+    font-style: italic;
+    line-height: 1.38;
+    color: $white;
+    margin-top: 10%;
+    margin-left: 37%;
+}
+.upload_review{
+    height: 94px;
+    width: 220px;
+    border: solid 1px $border-color;
+    margin-left: 4%;
+}
+.marg_top{
+    margin-top: 7%
+}
+.title{
+    font-family: 'Fira Sans'
+}
+.marg_top_2{
+    margin-top: 2%
+}
+.bottom{
+    font-family: 'Fira Sans';
+    margin-left: 5%;
+    margin-top: 2%;
+    font-weight: font-weight(300);
+}
+.btn2{
+    width: 250px;
+    height: 42px;
+    object-fit: contain;
+    background-image: linear-gradient(259deg, #1ec7e8, #19e9b5);
+    border-radius: 0px;
+    margin-top:50px;
+    margin-left: 5%;
+    font-family: "fira sans";
+    font-size: font-size(16);
+    font-weight: bold;
+    text-align: left;
+    color: $white;
+    text-align: center;
+    font-weight: font-weight(300);
+}
+.dw_btn{
+    border: 1px solid $border-color;
+    padding: 10px;
+    display: inline-block;
+    vertical-align: top;
+    margin-bottom: 10px;
+    font-size: font-size(11);
+    color: #454545;
+    min-width: auto;
+    text-align: center;
+    border-radius: 3px;
+    text-decoration: none;
+    margin-top: 10%;
+	text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+.dw_btn i{
+    color: #D9DADE;
+    transition: all 0.2s ease-in-out;
+	font-size: font-size(17);
+    vertical-align: inherit;
+ 
+}
+.dw_btn:hover i{
+    color: $white;
+}
+.dw_btn:hover{
+    background-image: $button-theme-gradient;
+    color: $white !important;
+
+}
+.modal-content{
+    box-shadow: none;
+    padding: 15px;
+}
+.btn{
+    border-radius: 2px;
+    padding: 10px 30px;
+    display: inline-block;
+    float: none;
+}
+.grn_bor_btn{
+    border: 1px solid $light-green;
+    color: $white !important;
+}
+.red_btn{
+    border: 1px solid $light-red;
+    background: $red;
+    color: $white !important;
+}
+.modal-footer{
+    width: 100%;
+    display: inline-block;
+}
+
+.reject-confirmation {
+    padding: 22px;
+    color: #263b50;
+    font-family: "Fira Sans", sans-serif;
+
+    &__header {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    &__icon {
+        display: inline-flex;
+        flex: 0 0 38px;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: #fde9e7;
+        color: $red;
+        font-size: 19px;
+    }
+
+    &__heading {
+        flex: 1;
+        padding-top: 1px;
+
+        h2 {
+            margin: 0;
+            color: #173754;
+            font-size: 16px;
+            font-weight: font-weight(600);
+            line-height: 1.4;
+        }
+
+        p {
+            margin: 4px 0 0;
+            color: #71849a;
+            font-size: 12px;
+            line-height: 1.5;
+        }
+    }
+
+    &__close {
+        flex: 0 0 28px;
+        width: 28px;
+        height: 28px;
+        margin: -4px -6px 0 0;
+        padding: 0;
+        border: 0;
+        border-radius: 50%;
+        background: transparent;
+        color: #71849a;
+        font-size: 23px;
+        line-height: 1;
+        cursor: pointer;
+
+        &:hover {
+            background: #f0f4f7;
+            color: #173754;
+        }
+
+        &:focus {
+            outline: 2px solid rgba(64, 102, 143, 0.35);
+            outline-offset: 1px;
+        }
+    }
+
+    &__message {
+        margin-top: 18px;
+        padding: 13px 14px;
+        border: 1px solid #dce5ed;
+        border-radius: 7px;
+        background: #f5f8fb;
+
+        p {
+            margin: 0;
+            color: #536d85;
+            font-size: 12px;
+            line-height: 1.55;
+        }
+    }
+
+    &__actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 20px;
+        padding-top: 15px;
+        border-top: 1px solid #e3eaf1;
+
+        button {
+            min-width: 105px;
+            height: 38px;
+            padding: 0 14px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: font-weight(600);
+            text-transform: uppercase;
+            transition: background-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+        }
+    }
+
+    &__cancel {
+        border: 1px solid #cbd6e0;
+        background: $white;
+        color: #536d85;
+
+        &:hover {
+            border-color: #b7c5d2;
+            background: #f5f8fb;
+        }
+    }
+
+    &__submit {
+        border: 1px solid #bd3b36;
+        background: #c9443d;
+        color: $white;
+        box-shadow: 0 3px 8px rgba(173, 49, 44, 0.18);
+
+        &:hover:not(:disabled) {
+            background: #ad342f;
+            box-shadow: 0 5px 12px rgba(173, 49, 44, 0.25);
+            transform: translateY(-1px);
+        }
+
+        &:disabled {
+            opacity: 0.65;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
+
+        .detail-spinner {
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+    }
+}
+
+@media (max-width: 400px) {
+    .reject-confirmation {
+        padding: 18px;
+
+        &__actions {
+            gap: 8px;
+
+            button {
+                min-width: 0;
+                flex: 1;
+            }
+        }
+    }
+}
+.download_field, .customerID{
+    display: inline-block;
+    vertical-align: top;
+}
+.customerID{
+    float: right;
+    font-weight: font-weight(600);
+    
+}
+.cus_id{
+    color: #666;
+}
+
+.modal-xl .modal-lg {
+    height: 50%;
+}
+.modal-xl .ng-star-inserted{
+    width: 45%;
+}
+
+.modal-xl .ng-star-inserted .image-cropper{
+
+}
+
+.child_div_1{
+    float:left;
+    margin-right:5px;
+    width:50%
+}
+.child_div_2{
+    float: right;
+    width:49%;
+}
+.child_div_2 slideshow{
+    width:100%;
+}
+.image-cropper[_ngcontent-c25] img[_ngcontent-c25]{
+    width: 50%;
+}
+.vMalign, .vMalign.image_feild{
+    display: inline-block;
+    vertical-align: middle;
+}
+.vMalign.image_feild{
+    margin-top: 0px;
+}
+.customerID{
+    margin-top: 55px;
+    &--mt40{margin-top: 40px;}
+}
+.customerID.top7 {
+    margin-top: 5px;
+}
+
+
+.btn_form_REJECTED{
+    box-shadow: 0 2px 8px 0 rgba(0, 0, 0, 0.2) !important;
+    background-image: linear-gradient(259deg, #1de9b6, #1dc4e9);
+    padding: 14px 30px;
+	font-size: font-size(12);
+    letter-spacing: 1.4px;
+    color: $white;
+    border-radius: .2rem;
+}
+
+.btn_form_REJECTED:hover{
+    background-image: linear-gradient(259deg, #1dc4e9, #1de9b6);
+}
+
+.sectionList {
+    margin: 0;
+}
+
+.grayDisable{
+    font-weight: bold;
+    &:disabled{
+      background-image: none !important;background-color: #bdbdbd;color: $black;
+    }
+  }
+.reviewData{
+    ul{
+        li{display:flex; padding: 0; align-items:center;
+            &:after,&:before{display: none;}
+            span{width: 50%; color:#263c52; font-family:$font-family; font-weight: font-weight(500);
+                &.title{color:#536b83; font-size:10px; font-weight: font-weight(600); text-transform:uppercase;}
+            }
+            &:not(:last-child){margin-bottom: 15px;}
+            ol{margin: 0; padding: 0; list-style-type: decimal; padding-left: 15px;
+                li{list-style-type: decimal; display:list-item;
+                    &:not(:last-child){margin-bottom: 5px;}
+                    &:marker{color: #263c52;}
+                }
+                li:marker{color: #263c52;}
+            }
+        }
+    }
+}
+.rect{width: 100%;}
+.details{
+    margin-top: 10px; display: flex; justify-content:space-between; align-items:center;
+    .marg_152{font-size:14px; margin-bottom: 0; margin-bottom: 0;}
+}

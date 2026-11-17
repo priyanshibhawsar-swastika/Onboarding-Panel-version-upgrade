@@ -1,0 +1,210 @@
+<div class="contentContainer">
+
+  <header class="adminHeader">
+    <div class="logout-btn logoutMargin">
+      <div class="brand">
+        <a class="new-brand" >
+          <img class="defaultLogo" src="assets/images/swastika-logo.svg" alt="Swastika">
+        </a>
+        <div class="right-btn"><button class="btn btn_form" (click)="onLoggedout()">Logout</button></div>
+      </div>
+    </div>
+    <!-- <mat-toolbar class="fix-nav">
+      <span class="nav-spacer"></span>
+      <a class="nav_content" [ngClass]="{'active':isActive=='RBH'}" (click)="OnStatusClick('RBH')">New Application</a>
+      <a class="nav_content" [ngClass]="{'active':isActive=='modification'}"
+        (click)="OnStatusClick('modification')">Modification</a>
+    </mat-toolbar> -->
+  </header>
+
+
+  <!-- <div class="tab-slider-container m-80"> -->
+    <!-- <div class="tab-slider-body" *ngIf="isActive == 'RBH'"> -->
+      <div class="btn_section">
+
+        <div class="filter-form mb_clstop filter_cls_dashboard">
+          <div class="row" *ngIf="!filter">
+             <div class="col-sm-6 app-search-toggle">
+                <button type="button" class="app-search-toggle__button" *ngIf="!searchOpen"
+                  (click)="searchOpen = true" aria-label="Open user search">
+                  <i class="fa fa-search" aria-hidden="true"></i>
+                </button>
+                <div class="app-search-toggle__fields" *ngIf="searchOpen">
+                <input class="form-control" (keyup)="getKycList(shortColumn, PageNumber, PageSize, sortOrder, statusId)" [(ngModel)]="search" placeholder="Search (Name, PAN, Client Code, Phone number, Email ID)">
+                  <button type="button" class="app-search-toggle__button"
+                    (click)="searchOpen = false; search = ''; getKycList(shortColumn, PageNumber, PageSize, sortOrder, statusId)"
+                    aria-label="Close user search">
+                    <i class="fa fa-times" aria-hidden="true"></i>
+                  </button>
+                </div>
+             </div>
+          </div>
+          <form autocomplete="off"  [formGroup]="filterForm">
+             <div class="row" *ngIf="filter">
+                <div class="col-sm-2" >
+                   <input class="form-control" formControlName="fromDate" type="text" placeholder="From Date" onfocus="(this.type='date')" (change)="getKycList(shortColumn, 1, PageSize, sortOrder, statusId); p = 1">
+                </div>
+                <div class="col-sm-2">
+                   <input class="form-control" formControlName="toDate" type="text" placeholder="To Date" onfocus="(this.type='date')" (change)="getKycList(shortColumn, 1, PageSize, sortOrder, statusId); p = 1">
+                   <div class="invalid-feedback d-block" *ngIf="this.filterForm.value.toDate && !this.filterForm.value.fromDate">
+                    Please select from date
+                </div>
+                </div>
+                
+                <div class="col-sm-2">
+                   <a href="javascript:void(0)" class="btn btn_form ml-3"  title="Reset filter" (click)="resetFilter(1)">
+                      <i class="fa fa-refresh" [ngClass]="{'fa-spin': !sendEmail && resetLoading}"></i> Reset
+                   </a>
+                   <!-- <button class="btn btn-primary ml-3" (click)="getKycList(shortColumn, PageNumber, PageSize)">Submit</button> -->
+                </div>
+             </div>
+             <div class="filter-icon text-right">      
+                <!-- <a [href]="exportData.FilePath" download="Associate_partner_Data" class="mr-3"  title="Export Data">
+                   
+                   <i class="fa fa-external-link" aria-hidden="true"></i>
+                </a> -->
+                <a href="javascript:void(0)" title="Filter Data" (click)="filter = true; search = null; resetFilter(2)">
+                   <i class="fa fa-filter" *ngIf="!filter"></i>
+                </a>
+                <a href="javascript:void(0)" (click)="filter = false; search = null; resetFilter(1)">
+                   <i class="fa fa-times" *ngIf="filter"></i>
+                </a>
+             </div>
+          </form>
+       </div>
+
+      </div>
+
+      <div class="downloadOption">
+        <button [disabled]="sendEmail && loading" type="button" class="btn btn_form m-0"
+          (click)="sendEmail = true; getKycList(this.shortColumn, this.PageNumber, this.PageSize, this.sortOrder, this.statusId);">send report to email
+          <div class="spinner-border text-primary spinner-border-sm" role="status" *ngIf="sendEmail && loading">
+            <span class="sr-only">Loading...</span>
+         </div>
+        </button>
+      </div>   
+
+      <!-- Load By default -->
+      <div>
+        <div class="tab-slider-nav">
+          <ul class="tab-slider-tabs">
+            <li class="sub-tab-slider-trigger" [ngClass]="{'active': subViewMode == 'subtab1'}"
+              (click)="subViewMode ='subtab1';getKycList(shortColumn, 1, PageSize, sortOrder, 2); p=1">
+              In-Process</li>
+            <li class="sub-tab-slider-trigger" [ngClass]="{'active': subViewMode == 'subtab2'}" 
+              (click)="subViewMode ='subtab2';getKycList(shortColumn, 1, PageSize, sortOrder, 5); p=1">
+              Pending Authorization</li>
+            <li class="sub-tab-slider-trigger" [ngClass]="{'active': subViewMode == 'subtab3'}" 
+              (click)="subViewMode ='subtab3';getKycList(shortColumn, 1, PageSize, sortOrder, 4); p=1">
+              Rejected</li>
+            <li class="sub-tab-slider-trigger" [ngClass]="{'active': subViewMode == 'subtab4'}" 
+              (click)="subViewMode ='subtab4';getKycList(shortColumn, 1, PageSize, sortOrder, 7); p=1">
+              Review</li>
+            <li class="sub-tab-slider-trigger" [ngClass]="{'active': subViewMode == 'subtab7'}"
+              (click)="subViewMode ='subtab7';getKycList(shortColumn, 1, PageSize, sortOrder, 8); p=1">
+              Pending eSign</li>
+            <li class="sub-tab-slider-trigger" [ngClass]="{'active': subViewMode == 'subtab8'}"
+              (click)="subViewMode ='subtab8';getKycList(shortColumn, 1, PageSize, sortOrder, 9);p=1">
+              Ready to dispatch</li>
+            <li class="sub-tab-slider-trigger" [ngClass]="{'active': subViewMode == 'subtab5'}"
+              (click)="subViewMode ='subtab5';getKycList(shortColumn, 1, PageSize, sortOrder, 10); p=1">
+              Dispatched</li>
+            <li class="sub-tab-slider-trigger" [ngClass]="{'active': subViewMode == 'subtab6'}"
+              (click)="subViewMode ='subtab6';getKycList(shortColumn, 1, PageSize, sortOrder, 6); p=1">
+              Authorized</li>
+          </ul>
+        </div>
+
+        <div class="form-horizontal table-responsive">
+          <table class="table table-striped app-data-table">
+            <thead>
+              <tr>
+                <!-- <th style="width: 2%">
+                  #
+                </th> -->
+                <th style="width: 10%">
+                  Customer Name
+                </th>
+                <th style="width: 10%">
+                  Client Code
+                </th>
+                <!-- <th style="width: 10%" *ngIf="statusId !== 6">
+                  Mobile
+                </th>
+                <th style="width: 10%" *ngIf="statusId !== 6">
+                  Email
+                </th> -->
+                <th style="width: 10%">
+                  PAN Number
+                </th>
+                <th style="width: 10%">
+                 RM Name
+                </th>
+                <th style="width: 10%">
+                 KYC
+                </th>
+                <th style="width: 10%">
+                 Branch
+                </th>
+                <th style="width: 10%">
+                  Date/Time
+                </th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngIf="loading && !sendEmail" class="text-center">
+                <td colspan="11" >
+                   <div class="spinner-grow text-primary && !" role="status">
+                      <span class="sr-only">Loading...</span>
+                   </div>
+                </td>
+             </tr>
+              <tr *ngFor="let item_employee of KYClist| paginate: {itemsPerPage: PageSize, id: 'page', currentPage: p, totalItems: pageCount }; let i = index">
+                <td>{{item_employee.CustomerName}}</td>
+                <td>{{item_employee.ClientCode}}</td>
+                <!-- <td *ngIf="statusId !== 6">{{item_employee.custMobile}}</td> -->
+                <!-- <td *ngIf="statusId !== 6">{{item_employee.CustomerEmail}}</td> -->
+                <td>{{item_employee.PanNumber}}</td>
+                <td>{{item_employee.RMName}}</td>
+                <td>{{item_employee.KYCName}}</td>
+                <td>{{item_employee.BranchName}}</td>
+                <td>{{item_employee.CustomerCreatedDate | date: 'dd/MM/yyyy'}}, {{item_employee.CustomerCreatedDate | date: 'shortTime'}}</td>
+              </tr>
+              <tr class="text-center">
+                <td colspan="11" *ngIf="loading && pagination">
+                   <div class="spinner-grow text-primary" role="status">
+                      <span class="sr-only">Loading...</span>
+                   </div>
+                </td>
+                <td colspan="11" *ngIf="!KYClist.length && !loading">
+                   <div class="alert alert-danger" role="alert">
+                      Data not found
+                   </div>
+                </td>                        
+             </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="pagination_section border-0" colspan="4">
+                   <form autocomplete="off"  class="form-inline">
+                      <label class="my-1 mr-2 text-dark" for="inlineFormCustomSelectPref"> RECORDS: </label>
+                      <select class="custom-select my-1 mr-sm-2 lead-select-options" id="inlineFormCustomSelectPref"
+                      (change)="getKycList(shortColumn, PageNumber, $event.target.value, sortOrder, statusId); pagination = true">
+                      <option value="10">10</option>
+                      <option value="20">20</option>
+                      <option value="30">30</option>
+                      </select>
+                   </form>
+                </td>
+                <td class="pagination_section border-0" colspan="7" align="right">
+                   <pagination-controls (pageChange)="getKycList(shortColumn, $event, PageSize, sortOrder, statusId); pagination = true; p=$event" id="page"></pagination-controls>
+                </td>
+                </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    <!-- </div> -->
+    
+  <!-- </div> -->
+</div>

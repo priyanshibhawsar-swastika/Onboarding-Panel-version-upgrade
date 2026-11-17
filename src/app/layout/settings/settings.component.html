@@ -1,0 +1,83 @@
+<div class="setting_content">
+    <div class="settings-page">
+        <div class="settings-page-header">
+            <div>
+                <span class="settings-eyebrow">ACCOUNT</span>
+                <h1>Settings</h1>
+                <p>View your account details and branch information.</p>
+            </div>
+        </div>
+
+        <section class="settings-profile-card" aria-label="Profile information">
+            <div class="user_icon" aria-hidden="true">{{ userInitial }}</div>
+            <div class="user_detail">
+                <span class="userName">{{userDetails.userName}}</span>
+                <span class="userId">{{userDetails.emailId}}</span>
+            </div>
+            <span class="settings-profile-badge">
+                <i class="fa fa-user-circle" aria-hidden="true"></i>
+                Account profile
+            </span>
+        </section>
+
+        <div class="settings-info-grid">
+            <section class="info_container">
+                <div class="settings-section-heading">
+                    <span class="settings-section-icon"><i class="fa fa-address-card" aria-hidden="true"></i></span>
+                    <div>
+                        <h2>Contact information</h2>
+                        <p>Your registered contact details.</p>
+                    </div>
+                </div>
+                <div class="info-cnt">
+                    <div class="info_icon"><i class="fa fa-phone" aria-hidden="true"></i></div>
+                    <div class="info_detail">
+                        <span class="detail_tag">Mobile number</span>
+                        <span class="detail_info">{{userDetails.mobileNumber}}</span>
+                    </div>
+                </div>
+                <div class="info-cnt">
+                    <div class="info_icon"><i class="fa fa-envelope" aria-hidden="true"></i></div>
+                    <div class="info_detail">
+                        <span class="detail_tag">Email address</span>
+                        <span class="detail_info">{{userDetails.emailId}}</span>
+                    </div>
+                </div>
+                <div class="info-cnt">
+                    <div class="info_icon"><i class="fa fa-map-marker" aria-hidden="true"></i></div>
+                    <div class="info_detail">
+                        <span class="detail_tag">Branch name</span>
+                        <span class="detail_info">{{userDetails.branchName}}</span>
+                    </div>
+                </div>
+                <div class="info-cnt">
+                    <div class="info_icon"><i class="fa fa-user" aria-hidden="true"></i></div>
+                    <div class="info_detail">
+                        <span class="detail_tag">Reporting manager</span>
+                        <span class="detail_info">{{userDetails.managerName}}</span>
+                    </div>
+                </div>
+            </section>
+
+            <section>
+                <div class="info_container">
+                    <h4>Set up your authenticator app</h4>
+                    <div class="info-cnt">
+                        <div class="infoContainer">
+                            <ng-container>
+                                <p class="mb-0">Scan the QR code below using Google Authenticator app.</p>
+                                <p class="small mb-3 d-block">Keep your authenticator app accessible — you’ll need it when signing in.</p>
+                                <img [src]="totpQrCode" class="img-fluid border rounded p-2 bg-white"
+                                    style="max-width: 240px;" alt="Authenticator setup QR code" />
+                            </ng-container>
+                        </div>
+                    </div>
+                    <!-- <a class="btn gray_bdr resetPass-btn" (click)="resetPassword()">RESET PASSWORD</a> -->
+                </div>
+            </section>
+        </div>
+    </div>
+
+
+
+</div>

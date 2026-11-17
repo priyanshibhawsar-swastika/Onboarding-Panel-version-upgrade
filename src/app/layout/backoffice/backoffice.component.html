@@ -1,0 +1,692 @@
+<div class="wrapper mb-5">
+    <div class="row mb-3">
+        <div class="col-6">
+            <img class="defaultLogo" src="assets/images/swastika-logo.svg"
+                 alt="Swastika">
+        </div>
+        <div class="col-6 text-right logout d-flex align-items-center justify-content-end">
+           
+
+            <div class="BODTimer mr-3" *ngIf="!buttonVisible">
+ Please wait {{ formatTime(remainingTime) }} minutes
+            </div>
+
+             <button (click)="submitBOD()" [disabled]="loading || !buttonVisible" class="btn btn_form mr-3">BOD Done
+                <span *ngIf="loading" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+              <span class="sr-only">Loading...</span>
+            </span>
+            </button>
+
+            <a (click)="onLoggedout()" href="javascript:void(0);" class="btn btn_form m-0"><i class="fa fa-sign-out" aria-hidden="true"></i></a>
+            
+        </div>
+    </div>
+    <!-- <div class="row mb-3">
+         <div class="col-4 form-group">
+             <label>Select Vendor</label>
+             <select class="form-select form-control"
+                     name="vendorType"
+                     [(ngModel)]="vendorType" (change)="getPayoutPreferences()"
+                     aria-label="Default select example">
+                 <option value="1">TR</option>
+                 <option value="2">Kambala</option>
+             </select>
+         </div>
+     </div>-->
+    <!--  <ng-container *ngIf="vendorType==1">
+         <mat-tab-group mat-stretch-tabs class="example-stretched-tabs mat-elevation-z4"
+                        (selectedTabChange)="onTabChanged($event)">
+             <mat-tab label="Summary">
+                 <div class="wrapChooseForm mt-10 mb-3 text-center">
+                    <h4>Comming Soon</h4>
+                 </div>
+                 &lt;!&ndash; <ng-container *ngIf="loadingSummary">
+                     <div class="row text-center">
+                         <div class="col-12">
+                             <h3 class="mt-5 mb-5">Loading...</h3>
+                         </div>
+                     </div>
+                 </ng-container>
+                 <ng-container *ngIf="!loadingSummary">
+                     <div class="row m-3" *ngIf="allSummary[0]">
+                         <table class="table m-3 table-striped app-data-table">
+                             <thead>
+                             <tr>
+                                 <th scope="col">#</th>
+                                 <th scope="col">File Type</th>
+                                 <th scope="col">Exchange</th>
+                                 <th scope="col">Created Date</th>
+                                 <th scope="col">Total Records</th>
+                             </tr>
+                             </thead>
+                             <tbody>
+                             <tr *ngFor="let summary of allSummary;let index=index">
+                                 <th scope="row">{{index + 1}}</th>
+                                 <td>{{summary.FileType}}</td>
+                                 <td>{{summary.Exchange}}</td>
+                                 <td>{{summary.CreatedOn}}</td>
+                                 <td>{{summary.TotalRecords}}</td>
+                             </tr>
+                             </tbody>
+                         </table>
+                     </div>
+                 </ng-container>&ndash;&gt;
+             </mat-tab>
+             <mat-tab label="Master File Upload">
+                 <div class="wrapChooseForm">
+                     <div class="form-group chooseFileForm">
+                         <fieldset class="form-group">
+                             <label class="indicate_text">Please Select Exchange type*</label>
+                             <select class="form-control select2 " [(ngModel)]="fileTypeSelected"
+                                     (change)="selectionChange($event.target.value)" [ngClass]="{ 'is-invalid': ''}">
+                                 <option *ngFor="let file of fileType" [selected]="file.name==='NSE'"
+                                         [value]="file.name">
+                                     {{file.name}}</option>
+                             </select>
+                         </fieldset>
+                         <div class="image-upload" style="text-align: center;" *ngIf="fileTypeSelected != 'a'">
+                             <label for="file">
+                                 <img *ngIf="aadhar_back==null" id="imgurl2" height="40" src="/assets/images/upload.png">
+                             </label><br>
+                             {{filename}}
+                             <input class="hideInput" #fileInput (click)="fileInput.value = null" type="file" id="file"
+                                    (change)="handleFileInput($event.target.files)">
+                         </div>
+                         <button *ngIf="hidebutton == false" (click)="uploadFileToActivity()">upload file</button>
+                     </div>
+                 </div>
+                 <div class="boxed mb-3 pt-3">
+                     <ol>
+                         <li>NSE(Equity) Stocks Cash => DocumentType : NSE, Upload File => security.txt</li>
+                         <li>BSE(Equity) Stocks Cash => DocumentType : BSE, Upload File => SCRIP.TXT</li>
+                         <li>NSE(Equity Derivatives) Futures & Options => DocumentType : NFO, Upload File =>
+                             contract.txt
+                         </li>
+                         <li>BSE(Equity Derivatives) Futures & Options => DocumentType : BFO, Upload File =>
+                             bfo_contract.txt
+                         </li>
+                         <li>MCX(Commodity) Futures & Options => DocumentType : MCX, Upload File => MCXScrips.bcp</li>
+                         <li>NCDEX(Commodity) Futures & Options => DocumentType : NCDEX, Upload File =>
+                             ncdex_contract.txt
+                         </li>
+                         <li>NSE(Currency) Futures & Options => DocumentType : CDS, Upload File => cd_contract.txt</li>
+                         <li>BSE(Currency) Futures & Options => DocumentType : BCD, Upload File => bsecd_contract.txt
+                         </li>
+                     </ol>
+                 </div>
+             </mat-tab>
+             <mat-tab label="Span Margin Calculator Upload">
+                 <div class="wrapChooseForm mb-3">
+                     <div class="form-group chooseFileForm">
+                         <fieldset class="form-group">
+                             <label class="indicate_text">Please Select File Type*</label>
+                             <select class="form-control select2" (change)="changeType()" [(ngModel)]="marginFileType">
+                                 <option value="ELM">ELM</option>
+                                 <option value="SPAN">SPAN</option>
+                             </select>
+                         </fieldset>
+                         <fieldset class="form-group">
+                             <label class="indicate_text">Please Select Exchange type*</label>
+                             <select class="form-control select2" (change)="marginFileName = 'Please upload file'"
+                                     [(ngModel)]="marginExchangeType">
+                                 <option value="NFO">NFO</option>
+                                 <option value="MCX">MCX</option>
+                                 <option value="CDS" *ngIf="marginFileType==='SPAN'">CDS</option>
+                             </select>
+                         </fieldset>
+                         <div class="image-upload" style="text-align: center;">
+                             <label for="margin_file">
+                                 <img id="upload" height="40" src="/assets/images/upload.png">
+                             </label><br>
+                             {{marginFileName}}
+                             <input class="hideInput" #marginFile (click)="marginFile.value = null" type="file"
+                                    id="margin_file" (change)="handleMarginFile($event.target.files)">
+                         </div>
+                         <button *ngIf="marginFileName!='Please upload file'" (click)="uploadMarginFile()">upload file
+                         </button>
+                     </div>
+                 </div>
+             </mat-tab>
+             <mat-tab label="Holding File Upload">
+                 <div class="wrapChooseForm mb-3">
+                     <div class="form-group chooseFileForm">
+                         <div class="image-upload" style="text-align: center;word-break: break-word;">
+                             <label for="holding_file">
+                                 <img id="holding_upload" height="40" src="/assets/images/upload.png">
+                             </label><br>
+                             {{holdingFileName}}
+                             <input class="hideInput" #holdingFile (click)="holdingFile.value = null" type="file"
+                                    id="holding_file" (change)="handleHoldingFile($event.target.files)">
+                         </div>
+                         <button *ngIf="holdingFileName!='Please upload file'" (click)="uploadHoldingFile()">upload file
+                         </button>
+                     </div>
+                 </div>
+             </mat-tab>
+             <mat-tab label="Position File Upload">
+                 <div class="wrapChooseForm mb-3">
+                     <div class="form-group chooseFileForm">
+                         <fieldset class="form-group">
+                             <label class="indicate_text">Please Select Exchange type*</label>
+                             <select class="form-control select2"
+                                     name="marginExchangeType"
+                                     (change)="positionFileName = 'Please upload file'"
+                                     [(ngModel)]="positionExchangeType">
+                                 <option value="NFOPOSITION">NFOPOSITION</option>
+                                 <option value="MCXPOSITION">MCXPOSITION</option>
+                                 <option value="NCDEXPOSITION">NCDEXPOSITION</option>
+                                 <option value="CDSPOSITION">CDSPOSITION</option>
+                             </select>
+                         </fieldset>
+                         <div class="image-upload" style="text-align: center;word-break: break-word;">
+                             <label for="position_file">
+                                 <img id="position_upload" height="40" src="/assets/images/upload.png">
+                             </label><br>
+                             {{positionFileName}}
+                             <input class="hideInput" #positionFile (click)="positionFile.value = null" type="file"
+                                    id="position_file" (change)="handlePositionFile($event.target.files)">
+                         </div>
+                         <button *ngIf="positionFileName!='Please upload file'" (click)="uploadPositionFile()">upload
+                             file
+                         </button>
+                     </div>
+                 </div>
+             </mat-tab>
+             <mat-tab label="Block Payout File Upload">
+                 <div class="wrapChooseForm mb-3">
+                     <div class="form-group chooseFileForm">
+                         <div class="image-upload" style="text-align: center;word-break: break-word;">
+                             <label for="block_payout_file">
+                                 <img id="block_payout_upload" height="40" src="/assets/images/upload.png">
+                             </label><br>
+                             {{blockPayoutFileName}}
+                             <input class="hideInput"
+                                    #blockPayoutFile
+                                    (click)="blockPayoutFile.value = null"
+                                    type="file"
+                                    id="block_payout_file"
+                                    (change)="handleBlockPayoutFile($event.target.files)">
+                         </div>
+                         <button *ngIf="blockPayoutFileName!='Please upload file'"
+                                 (click)="uploadBlockPayoutFile()">
+                             upload file
+                         </button>
+                     </div>
+                 </div>
+             </mat-tab>
+         </mat-tab-group>
+     </ng-container>-->
+    <ng-container *ngIf="vendorType==2">
+        <mat-tab-group mat-stretch-tabs class="example-stretched-tabs mat-elevation-z4"
+                       (selectedTabChange)="onTabChangedKB($event)">
+            <mat-tab label="Summary">
+                <ng-container *ngIf="loadingSummary">
+                    <div class="row text-center">
+                        <div class="col-12">
+                            <h3 class="mt-5 mb-5">Loading...</h3>
+                        </div>
+                    </div>
+                </ng-container>
+                <ng-container *ngIf="!loadingSummary">
+                    <div class="row m-3" *ngIf="allSummary[0]">
+                        <table class="table m-3 table-striped app-data-table">
+                            <thead>
+                            <tr>
+                                <th scope="col">#</th>
+                                <th scope="col">File Type</th>
+                                <th scope="col">Exchange</th>
+                                <th scope="col">Created Date</th>
+                                <th scope="col">Total Records</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr *ngFor="let summary of allSummary;let index=index">
+                                <th scope="row">{{index + 1}}</th>
+                                <td>{{summary.FileType}}</td>
+                                <td>{{summary.Exchange}}</td>
+                                <td>{{summary.CreatedOn}}</td>
+                                <td>{{summary.TotalRecords}}</td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </ng-container>
+            </mat-tab>
+            <mat-tab label="Master File Upload">
+                <div class="wrapChooseForm">
+                    <div class="form-group chooseFileForm">
+                        <fieldset class="form-group">
+                            <label class="indicate_text">Please Select Exchange type*</label>
+                            <select class="form-control select2 " [(ngModel)]="fileTypeSelected"
+                                    (change)="selectionChange($event.target.value)" [ngClass]="{ 'is-invalid': ''}">
+                                <option *ngFor="let file of fileType" [selected]="file.name==='NSE'"
+                                        [value]="file.name">
+                                    {{file.name}}</option>
+                            </select>
+                        </fieldset>
+                        <div class="image-upload" style="text-align: center;" *ngIf="fileTypeSelected != 'a'">
+                            <label for="file">
+                                <img id="imgurl2" height="40" src="/assets/images/upload.png">
+                            </label><br>
+                            {{filename}}
+                            <input class="hideInput" #fileInput (click)="fileInput.value = null" type="file" id="file"
+                                   (change)="handleFileInput($event.target.files)">
+                        </div>
+                        <button *ngIf="hidebutton == false" (click)="uploadFileToActivityForKB()">upload file</button>
+                    </div>
+                </div>
+                <div class="boxed mb-3 pt-3">
+                    <ol>
+                        <li>NSE(Equity) Stocks Cash => DocumentType : NSE, Upload File => security.txt</li>
+                        <li>BSE(Equity) Stocks Cash => DocumentType : BSE, Upload File => SCRIP.TXT</li>
+                        <li>NSE(Equity Derivatives) Futures & Options => DocumentType : NFO, Upload File =>
+                            contract.txt
+                        </li>
+                        <li>BSE(Equity Derivatives) Futures & Options => DocumentType : BFO, Upload File =>
+                            bfo_contract.txt
+                        </li>
+                        <li>MCX(Commodity) Futures & Options => DocumentType : MCX, Upload File => MCXScrips.bcp</li>
+                        <li>NCDEX(Commodity) Futures & Options => DocumentType : NCDEX, Upload File =>
+                            ncdex_contract.txt
+                        </li>
+                        <li>NSE(Currency) Futures & Options => DocumentType : CDS, Upload File => cd_contract.txt</li>
+                        <li>BSE(Currency) Futures & Options => DocumentType : BCD, Upload File => bsecd_contract.txt
+                        </li>
+                        <li>NCOM(Commodity) Futures & Options => DocumentType : NCOM, Upload File => co_contract.txt
+                        </li>
+                        <li>SLBM => DocumentType : SLBM, Upload File => NSLB_symbols.txt</li>
+                    </ol>
+                </div>
+            </mat-tab>
+            <mat-tab label="Span Margin Calculator Upload">
+                <div class="wrapChooseForm mb-3">
+                    <div class="form-group chooseFileForm">
+                        <fieldset class="form-group">
+                            <label class="indicate_text">Please Select File Type*</label>
+                            <select class="form-control select2" (change)="changeType()" [(ngModel)]="marginFileType">
+                                <option value="ELM">ELM</option>
+                                <option value="SPAN">SPAN</option>
+                            </select>
+                        </fieldset>
+                        <fieldset class="form-group">
+                            <label class="indicate_text">Please Select Exchange type*</label>
+                            <select class="form-control select2" (change)="marginFileName = 'Please upload file'"
+                                    [(ngModel)]="marginExchangeType">
+                                <option value="NFO">NFO</option>
+                                <option value="MCX">MCX</option>
+                                <option value="CDS" *ngIf="marginFileType==='SPAN'">CDS</option>
+                            </select>
+                        </fieldset>
+                        <div class="image-upload" style="text-align: center;">
+                            <label for="margin_file">
+                                <img id="upload" height="40" src="/assets/images/upload.png">
+                            </label><br>
+                            {{marginFileName}}
+                            <input class="hideInput" #marginFile (click)="marginFile.value = null" type="file"
+                                   id="margin_file" (change)="handleMarginFile($event.target.files)">
+                        </div>
+                        <button *ngIf="marginFileName!='Please upload file'" (click)="uploadMarginFile()">upload file
+                        </button>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="Position File Upload">
+                <div class="wrapChooseForm mb-3">
+                    <div class="form-group chooseFileForm">
+                        <fieldset class="form-group">
+                            <label class="indicate_text">Please Select Exchange type*</label>
+                            <select class="form-control select2"
+                                    name="marginExchangeType"
+                                    (change)="positionFileName = 'Please upload file'"
+                                    [(ngModel)]="positionExchangeType">
+                                <option value="NFOPOSITION">NFOPOSITION</option>
+                                <option value="MCXPOSITION">MCXPOSITION</option>
+                                <option value="NCDEXPOSITION">NCDEXPOSITION</option>
+                                <option value="CDSPOSITION">CDSPOSITION</option>
+                            </select>
+                        </fieldset>
+                        <div class="image-upload" style="text-align: center;word-break: break-word;">
+                            <label for="position_file">
+                                <img id="position_upload" height="40" src="/assets/images/upload.png">
+                            </label><br>
+                            {{positionFileName}}
+                            <input class="hideInput" #positionFile (click)="positionFile.value = null" type="file"
+                                   id="position_file" (change)="handlePositionFile($event.target.files)">
+                        </div>
+                        <button *ngIf="positionFileName!='Please upload file'" (click)="uploadPositionFileKB()">upload
+                            file
+                        </button>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="Block Payout File Upload">
+                <div class="wrapChooseForm mb-3">
+                    <div class="form-group chooseFileForm">
+                        <div class="image-upload" style="text-align: center;word-break: break-word;">
+                            <label for="block_payout_file">
+                                <img id="block_payout_upload" height="40" src="/assets/images/upload.png">
+                            </label><br>
+                            {{blockPayoutFileName}}
+                            <input class="hideInput"
+                                   #blockPayoutFile
+                                   (click)="blockPayoutFile.value = null"
+                                   type="file"
+                                   id="block_payout_file"
+                                   (change)="handleBlockPayoutFile($event.target.files)">
+                        </div>
+                        <button *ngIf="blockPayoutFileName!='Please upload file'"
+                                (click)="uploadBlockPayoutFile()">
+                            upload file
+                        </button>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="Debit Fund File Upload">
+                <div class="wrapChooseForm mb-3">
+                    <div class="form-group chooseFileForm">
+                        <div class="image-upload" style="text-align: center;word-break: break-word;">
+                            <label for="debit_fund_file">
+                                <img id="debit_fund_upload" height="40" src="/assets/images/upload.png">
+                            </label><br>
+                            {{debitFundFileName}}
+                            <input class="hideInput"
+                                   #debitFundFile
+                                   (click)="debitFundFile.value = null"
+                                   type="file"
+                                   id="debit_fund_file"
+                                   (change)="handleDebitFundFile($event.target.files)">
+                        </div>
+                        <button *ngIf="debitFundFileName!='Please upload file'"
+                                (click)="debitFundPayoutFile()">
+                            upload file
+                        </button>
+                    </div>
+                </div>
+                <form autocomplete="off" name="payoutForm">
+                    <div class="row m-3">
+                        <div class="col">
+                            <label>Client Code</label>
+                            <input type="input"
+                                   class="form-control"
+                                   name="clientId"
+                                   placeholder="Enter Here"
+                                   (input)="getListOfDebitFund()"
+                                   [(ngModel)]="debitFundObj.clientId">
+                        </div>
+                        <div class="col">
+                            <label>From Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   name="FromDate"
+                                   placeholder="From Date"
+                                   (change)="getListOfDebitFund()"
+                                   [(ngModel)]="debitFundObj.FromDate">
+                        </div>
+                        <div class="col">
+                            <label>To Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   name="ToDate"
+                                   placeholder="To Date"
+                                   (change)="onDFDateRange()"
+                                   [(ngModel)]="debitFundObj.ToDate">
+                        </div>
+                    </div>
+                </form>
+                <div class="row m-3" *ngIf="allDebitFunds[0]">
+                    <table class="table m-3 table-striped app-data-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Client ID</th>
+                            <th scope="col">Category</th>
+                            <th scope="col">Status</th>
+                            <th scope="col" style="width: 400px !IMPORTANT;">Message</th>
+                            <th scope="col">Created Date</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let list of allDebitFunds | paginate
+              : {
+                  itemsPerPage: 20,
+                  currentPage: this.debitFundObj.PageNumber,
+                  totalItems: debitFundObj.totalItem
+                };let index=index">
+                            <th scope="row">{{index + 1}}</th>
+                            <td>{{list.Actid}}</td>
+                            <td>{{list.Categroy}}</td>
+                            <td>{{list.Status}}</td>
+                            <td>{{list.Message}}</td>
+                            <td>{{list.CreatedOn}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row m-3" *ngIf="!allDebitFunds[0]">
+                    <div class="col text-center">
+                        <div class="alert alert-primary" role="alert">
+                            <h5>Hey, no records found for selected range.</h5>
+                        </div>
+                    </div>
+                </div>
+                <div class="d-flex justify-content-center">
+                    <pagination-controls
+                        *ngIf="debitFundObj.totalItem>20"
+                        previousLabel="Prev"
+                        nextLabel="Next"
+                        (pageChange)="onTableDataChange($event)"
+                    >
+                    </pagination-controls>
+                </div>
+            </mat-tab>
+            <mat-tab label="Payout">
+                <div class="wrapChooseForm mb-3">
+                    <div class="form-group chooseFileForm">
+                        <div class="row mb-2">
+                            <div class="col-12 text-center">
+                                <label class="indicate_text">Please Select type*</label>
+                                <select class="form-control" [(ngModel)]="payoutFileType" name="payoutFileType">
+                                    <option value="Morning">Morning</option>
+                                    <option value="Evening">Evening</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="image-upload" style="text-align: center;word-break: break-word;">
+                            <label for="payout_fund_file">
+                                <img id="payout_fund_upload" height="40" src="/assets/images/upload.png">
+                            </label><br>
+                            {{payoutFundFileName}}
+                            <input class="hideInput"
+                                   #payoutFundFile
+                                   (click)="payoutFundFile.value = null"
+                                   type="file"
+                                   id="payout_fund_file"
+                                   (change)="handlePayoutFundFile($event.target.files)">
+                        </div>
+                        <button *ngIf="payoutFundFileName!='Please upload payout file'"
+                                (click)="payoutFundPayoutFile()">
+                            upload file
+                        </button>
+                    </div>
+                </div>
+                <form autocomplete="off" name="payoutForm">
+                    <div class="row m-3">
+                        <div class="col">
+                            <label>From Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   name="FromDate"
+                                   placeholder="From Date"
+                                   (change)="getPayoutList()"
+                                   [(ngModel)]="payoutObj.FromDate">
+                        </div>
+                        <div class="col">
+                            <label>To Date</label>
+                            <input type="date"
+                                   class="form-control"
+                                   name="ToDate"
+                                   placeholder="To Date"
+                                   (change)="onDateRange()"
+                                   [(ngModel)]="payoutObj.ToDate">
+                        </div>
+                        <div class="col mt-4">
+                            <button type="button" class="btn btn-primary"
+                                    data-toggle="modal" data-target="#setPreferences">Set Preferences
+                            </button>
+                            <button type="button" *ngIf="allPayouts[0] && !exportingCSV"
+                                    class="btn btn-primary"
+                                    (click)="exportAsCSV()">
+                                Export CSV
+                            </button>
+                            <button type="button" *ngIf="allPayouts[0] && exportingCSV"
+                                    class="btn btn-primary">
+                                Loading...
+                            </button>
+                        </div>
+                    </div>
+                </form>
+                <div class="row m-3" *ngIf="allPayouts[0]">
+                    <table class="table m-3 table-striped app-data-table">
+                        <thead>
+                        <tr>
+                            <th scope="col">#</th>
+                            <th scope="col">Client ID</th>
+                            <th scope="col">Amount</th>
+                            <th scope="col">KB Status</th>
+                            <th scope="col" style="width: 400px !IMPORTANT;">Message</th>
+                            <th scope="col">BO Status</th>
+                            <th scope="col">Submitted Date</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr *ngFor="let payout of allPayouts;let index=index">
+                            <th scope="row">{{index + 1}}</th>
+                            <td>{{payout.Actid}}</td>
+                            <td>{{payout.Amount}}</td>
+                            <td>{{(payout.BodKBStatus == null || payout.BodKBStatus == '') ? payout.SameDayKBStatus : payout.BodKBStatus}}</td>
+                            <td>{{(payout.BodKBMessage == null || payout.BodKBMessage == '') ? payout.SameDayKBMessage : payout.BodKBMessage}}</td>
+                            <td>{{payout.BoStatus}}</td>
+                            <td>{{(payout.BodUpdatedDate == null || payout.BodUpdatedDate == '') ? (payout.SameDayCreatedDate | date : 'dd-M-yyyy h:mm:ss a') : (payout.BodUpdatedDate  | date : 'dd-M-yyyy h:mm:ss a')}}</td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row m-3" *ngIf="!allPayouts[0]">
+                    <div class="col text-center">
+                        <div class="alert alert-primary" role="alert">
+                            <h5>Hey, no records found for selected range.</h5>
+                        </div>
+                    </div>
+                </div>
+            </mat-tab>
+            <mat-tab label="MF Uploaders">
+                <div class="wrapChooseForm mb-3">
+                    <div class="form-group chooseFileForm">
+                        <div class="row mb-2">
+                            <div class="col-12 text-center">
+                                <label class="indicate_text">Please Select type*</label>
+                                <select class="form-control" [(ngModel)]="mfFileType" name="payoutFileType">
+                                    <option value="SCHMSTRDET">Scheme Master</option>
+                                    <option value="NAVDWLD">NAV Master</option>
+                                    <option value="SIPSCH">SIP Master</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="image-upload" style="text-align: center;word-break: break-word;">
+                            <label for="mf_fund_file">
+                                <img id="mf_fund_upload" height="40" src="/assets/images/upload.png">
+                            </label><br>
+                            {{mfFundFileName}}
+                            <input class="hideInput"
+                                   #mfFundFile
+                                   (click)="mfFundFile.value = null"
+                                   type="file"
+                                   id="mf_fund_file"
+                                   (change)="handleMFFundFile($event.target.files)">
+                        </div>
+                        <button *ngIf="mfFundFileName!='Please upload file'"
+                                (click)="mFFundPayoutFile()">
+                            upload file
+                        </button>
+                    </div>
+                </div>
+            </mat-tab>
+        </mat-tab-group>
+    </ng-container>
+    <ngx-ui-loader [loaderId]="'loaderTwelve'"></ngx-ui-loader>
+</div>
+<div class="modal fade" id="setPreferences" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+     aria-hidden="true">
+    <div class="modal-dialog modal-lg" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="exampleModalLabel">Set Your Preferences</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row m-3">
+                    <p class="mt-3">Push To Back Office:</p>
+                    <ng-container *ngIf="!payoutLoader">
+                        <button type="button" *ngIf="isBodButton" (click)="UpdateUnSubmittedPayOutIno()"
+                                class="btn btn-primary">
+                           Push
+                        </button>
+                    </ng-container>
+                    <ng-container *ngIf="payoutLoader">
+                        <button type="button" *ngIf="isBodButton" class="btn btn-primary">
+                            Loading...
+                        </button>
+                    </ng-container>
+                    <ul>
+                        <li>You will be able to 'Push to Back Office' only between 6 a.m. to 8 a.m.</li>
+                        <li>This button should be clicked only after the limit has been uploaded on Kambala</li>
+                    </ul>
+                </div>
+                <div class="row m-3">
+                    <table class="table">
+                        <thead>
+                        <tr class="borderTop">
+                            <th scope="col">#</th>
+                            <th scope="col">Process</th>
+                            <th scope="col">-</th>
+                            <th scope="col">Action</th>
+                        </tr>
+                        </thead>
+                        <tbody>
+                        <tr class="borderTop" *ngFor="let pref of payoutPreferenceList;let index=index">
+                            <th scope="row">{{index + 1}}</th>
+                            <td>{{pref.SettingKey}}</td>
+                            <td>
+                                <select class="form-control"
+                                        *ngIf="pref.SettingKey==='PayoutAllowed'"
+                                        [(ngModel)]="payoutPreferenceList[index].PayoutAllowed">
+                                    <option [value]="true">YES</option>
+                                    <option [value]="false">NO</option>
+                                </select>
+                                <span *ngIf="pref.SettingKey!='PayoutAllowed'">
+                                {{pref.PayoutBlockStartTime / 100}}{{(pref.PayoutBlockStartTime / 100) >= 12 ? 'PM' : 'AM'}}
+                                    - {{pref.PayoutBlockEndTime / 100}}{{(pref.PayoutBlockEndTime / 100) >= 12 ? 'PM' : 'AM'}}
+                            </span>
+                            </td>
+                            <td>
+                                <button type="button"
+                                        *ngIf="pref.SettingKey==='PayoutAllowed' && !pref.loading"
+                                        (click)="updatePayoutPreferences(pref)"
+                                        class="btn btn-success">Save Changes
+                                </button>
+                                <button type="button" *ngIf="pref.SettingKey==='PayoutAllowed' && pref.loading"
+                                        class="btn btn-success">Loading...
+                                </button>
+                            </td>
+                        </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>

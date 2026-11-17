@@ -1,0 +1,52 @@
+.btn{
+    padding:11px 20px;cursor:pointer;border-radius: 3px; font-size: font-size(16);box-shadow:none;
+    i{font-size:17px;align-items: center; line-height: 0px; margin-right: 10px; vertical-align: middle;}
+    &:disabled{
+        background-color: #ababab !important;border-color: #ababab !important;cursor: default;
+    }
+	&.min-w120{ 
+		min-width: 120px;
+    }
+    &.btn-small{
+        padding-top: 5px;  padding-bottom: 5px;
+    }
+    &.btn-primary{
+        border-color: $theme-color;color: $white;background-color:$theme-color;
+        &:hover,&:focus,&:active,&:not(:disabled):not(.disabled):active {
+            border-color:darken($theme-color, 5%);
+            outline: none;box-shadow: none;background: darken($theme-color, 5%);color: $white;
+        }
+    }
+    &.btn-info{
+        border-color: $blue;color: $white;background-color:$blue;
+        &:hover,&:focus,&:active,&:not(:disabled):not(.disabled):active {
+            border-color:darken($blue, 5%);
+            outline: none;box-shadow: none;background: darken($blue, 5%);color: $white;
+        }
+    }
+    &.btn-light{
+        border-color:#E4E4E4;color: $gray-100;background-color:#E4E4E4;
+        &:hover,&:focus,&:active,&:not(:disabled):not(.disabled):active {
+            border-color:darken(#E4E4E4, 5%);
+            outline: none;box-shadow: none;background: darken(#E4E4E4, 5%);color:$gray-100;
+        }        
+    }
+    &.common-gredient{
+        &:hover{
+            color: $white;
+            background-image: linear-gradient(120deg, #5983e8, #00e4d0) ;
+        }
+    }
+	@include media-breakpoint-down(md){
+		padding:9px 15px;font-size:12px;
+        &.min-w130{
+            min-width: 110px;
+        }
+	}
+    @include media-breakpoint-down(xs){
+        font-size:12px;padding:9px 10px;font-size:11px;
+         &.min-w130{
+            min-width: 80px;
+        }
+    }
+}

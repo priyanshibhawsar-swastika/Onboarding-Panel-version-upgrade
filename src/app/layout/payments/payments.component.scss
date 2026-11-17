@@ -1,0 +1,70 @@
+@import 'css/iconmoon';
+@import 'scss/main';
+
+header {margin-left: 0px;}
+.navbar { box-shadow:none;}
+.table td, .table th{ border-top: 1px solid #dee2e6 !important; }
+.header-heading { color: $white; font-weight: font-weight(500);}
+.table-icon {width: 20px; margin-right: 4px; }
+.successful{color: #00a86b;}
+.failed {color: #e90e62;}
+
+.try-again {
+    background: #4C7AEC;
+    border-radius: 4px;
+	padding: 3px;
+	color: $white !important;
+	font-size: font-size(12);
+}
+
+.dashboardFilter .form-control{border: 1px solid $border-color; background: #E5F1FE !important;}
+
+.dashboardFilter .form-control::-webkit-input-placeholder { /* Edge */
+	color: #333333;
+  }
+  
+  .dashboardFilter .form-control:-ms-input-placeholder { /* Internet Explorer */
+	color: #333333;
+  }
+  
+  .dashboardFilter .form-control::placeholder {
+	color: #333333;
+  }
+
+
+.dashboardFilter {
+    .row{
+        margin: 0px -5px;
+        [class*="col-"]{
+            padding:0px 5px;
+        }
+    }
+}
+.icon {
+	position: relative;
+	&:before {
+		position: absolute;
+		right: 0px;
+		top: 8px;
+		width: 26px;
+		font-family: "icomoon" !important;
+	}
+}
+.icon.search-icon {
+	&:before {
+		content: "\e919";
+	}
+}
+.common-table{
+	overflow-x: auto;
+}
+table{
+    th {
+        font-weight: 600 !important;
+    } 
+}
+
+.dateInput input{
+	display: inline-block; width: 29%;
+    text-align: center;
+}

@@ -1,0 +1,53 @@
+.filter{
+position:fixed;height:100%;width:300px;@include box-shadow(0, 0, 20px, rgba($black, 0.15));
+@include transition(all 0.3s);top:0px;right:-350px;background-color:$white;padding:30px 20px;z-index:9999;
+.filter-head{
+  h3{margin-bottom:0px;}
+  .close{
+      font-size:14px;color:$light-black;
+      &:hover{
+          color:$black;
+      }
+  }
+}
+.filter-body{
+    margin-top:30px;
+  
+   .form-group{
+       margin-bottom:15px;
+       &.aply-btn{
+           margin:25px 0;
+       }
+   } 
+}
+&.open{
+    right:0px;
+}
+@media(max-width:1440px){
+.filter-body{
+  margin-top:20px;
+}
+}
+@include media-breakpoint-down(lg){
+  padding:20px 15px;width:260px;
+  .filter-head{
+    .close{font-size:13px;}
+  }
+  .filter-body{
+    margin-top:15px;
+    .form-group{
+      margin-bottom:10px;
+      &.aply-btn{
+        margin:15px 0;
+      }
+     
+    }
+  }
+}
+@include media-breakpoint-down(sm){
+  padding:15px;
+  .filter-body{
+    margin-top:10px;
+  }
+}
+}

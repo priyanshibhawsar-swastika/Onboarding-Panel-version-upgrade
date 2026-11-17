@@ -1,0 +1,443 @@
+@import '../../layout/payments/scss/variables/variables';
+[type="radio"]:checked,
+[type="radio"]:not(:checked) {
+    position: absolute;
+    left: 39px;
+    top: -4px;
+    display: inline-block;
+    vertical-align: top;
+    width: 100%;
+    height: 20px;
+    z-index: 99;
+    opacity: 0;
+    cursor: pointer;
+}
+
+.form-group {
+    display: flex;
+}
+
+thead {
+    background-image: linear-gradient(to left, #1de9b6, #1dc4e9);
+    color: $white;
+}
+
+thead th {
+    font-weight: font-weight(600);
+}
+
+.btn_section {
+    display: inline-block;
+    width: 100%;
+    background: #f8f8f8;
+    padding: 10px 15px;
+    margin: 0 0px 15px;
+}
+
+.btn_section .btn {
+    margin: 0px;
+}
+
+.alert-danger {
+    padding: 5px 0px;
+    border: none;
+    display: inline-block;
+    width: 100%;
+    margin: 0px;
+}
+
+.btn.btn_form {
+    &:disabled {
+        background-image: none;
+        color: $black;
+    }
+}
+
+.form-control,
+.form-control[readonly] {
+
+    &:disabled,
+    &[readonly] {
+        background-color: #e9ecef !important;
+    }
+}
+
+.search-action {
+    right: 25px;
+    top: 10px;
+
+    span {
+        cursor: pointer;
+    }
+}
+
+.rfreshTimer {
+    color: $white;
+    box-shadow: none !important;
+    outline: none;
+}
+
+.helpdesk-page {
+    width: 100%;
+
+    .fix-nav {
+        padding: 5px 0;
+        margin: 15px 0 0;
+        border-bottom: 1px solid #f7f7f7;
+        height: auto;
+        width: 93%;
+
+        a {
+            color: #484848;
+            font-size: font-size(16);
+            font-weight: bold;
+        }
+
+        .nav_content.active::after {
+            bottom: -6px;
+        }
+    }
+
+    .helpdesk-content {
+        width: 100%;
+        margin: 60px 0 0 0px;
+    }
+
+    .helpdesk-section {
+        width: 100%;
+        margin-bottom: 20px;
+        background: $white;
+    }
+
+    .helpdesk-status-tabs {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin: 0;
+        padding: 2px 15px;
+        background: #eee;
+
+        .tab-slider-tabs {
+            display: flex;
+            flex: 1 1 auto;
+            float: none;
+            width: auto;
+            min-width: 0;
+            gap: 4px;
+            overflow-x: auto;
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            background: transparent;
+            scrollbar-width: thin;
+        }
+
+        .sub-tab-slider-trigger {
+            flex: 0 0 auto;
+            padding: 9px 10px;
+            border-radius: 4px;
+            color: #63798e;
+            font-size: font-size(12);
+            white-space: nowrap;
+            cursor: pointer;
+
+            &.active {
+                background: $button-theme-gradient;
+                color: $white;
+            }
+        }
+    }
+
+    .custom-search-form {
+        position: relative;
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 8px;
+        margin: m(3) 0;
+
+        input {
+            width: 190px;
+            padding-right: 65px !important;
+        }
+
+        .form-control-feedback {
+            position: absolute;
+            top: 10px;
+            right: 40px;
+            cursor: pointer;
+        }
+    }
+
+    .app-data-table-scroll {
+        width: 100%;
+        max-height: calc(100vh - 240px);
+        margin: 0;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .helpdesk-page {
+        .helpdesk-content {
+            width: calc(100% - 16px);
+            margin: 16px 8px 0;
+        }
+
+        .custom-search-form {
+            width: 100%;
+            flex-wrap: wrap;
+        }
+
+        .helpdesk-status-tabs {
+            align-items: flex-start;
+            flex-direction: column;
+            padding: 8px;
+
+            .tab-slider-tabs {
+                width: 100%;
+                flex: 1 1 auto;
+            }
+
+            .custom-search-form {
+                align-self: flex-end;
+            }
+        }
+
+        .app-data-table-scroll {
+            max-height: calc(100vh - 390px);
+        }
+    }
+}
+
+.helpdesk-remark-dialog {
+    width: calc(100% - 32px);
+    max-width: 520px;
+    margin: 1.75rem auto;
+
+    .helpdesk-dialog-content {
+        overflow: hidden;
+        border: 1px solid $border-color;
+        border-radius: 10px;
+        background: #f5f8fb;
+        box-shadow: 0 16px 40px rgba(17, 45, 75, 0.2);
+    }
+
+    .helpdesk-dialog-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 18px 22px;
+        border: 0;
+        border-bottom: 1px solid #e8edf2;
+        background: $white;
+
+        .helpdesk-dialog-eyebrow {
+            color: #71869a;
+            font-size: font-size(9);
+            font-weight: font-weight(600);
+            letter-spacing: 1px;
+        }
+
+        .modal-title {
+            margin: m(4) 0;
+            color: #173754;
+            font-size: font-size(16);
+            font-weight: font-weight(600);
+        }
+
+        p {
+            margin: 0;
+            color: #7b8b9b;
+            font-size: font-size(11);
+        }
+
+        .close {
+            color: #718394;
+            opacity: 1;
+            text-shadow: none;
+
+            &:hover {
+                color: $heading;
+            }
+        }
+    }
+
+    .modal-body {
+        max-height: min(65vh, 560px);
+        overflow-y: auto;
+        padding: 18px 22px;
+    }
+
+    .helpdesk-remark-filter {
+        display: block;
+        margin: 0 0 16px;
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            color: #50677d;
+            font-size: font-size(11);
+            font-weight: font-weight(600);
+        }
+
+        .form-control {
+            width: 100%;
+            height: 38px;
+            border: 1px solid $border-color;
+            border-radius: border(6);
+            background: $white;
+            color: #344a60;
+            font-size: font-size(12);
+            box-shadow: none;
+
+            &:focus {
+                border-color: #7894ae;
+                outline: 0;
+                box-shadow: 0 0 0 3px rgba(64, 102, 143, 0.1);
+            }
+        }
+    }
+
+    .remarkModal {
+        ul {
+            max-height: none;
+            overflow: visible;
+
+            li {
+                max-width: 100%;
+            }
+        }
+
+        .dateBox {
+            gap: 7px;
+            color: #718394;
+        }
+
+        .userName {
+            color: $heading;
+            font-weight: font-weight(600);
+        }
+
+        .date {
+            font-size: font-size(10);
+        }
+
+        .remarkBox {
+            max-width: min(88%, 420px);
+            padding: 10px 13px;
+            border: 1px solid $border-color;
+            border-radius: border(8);
+            background: $white;
+            color: #344a60;
+            font-size: font-size(12);
+            line-height: 1.5;
+            overflow-wrap: anywhere;
+
+            &:before {
+                border-bottom-color: $white;
+            }
+        }
+
+        .rmMessage .remarkBox {
+            border-color: #dce7f0;
+            background: #eaf1f7;
+
+            &:before {
+                border-bottom-color: #eaf1f7;
+            }
+        }
+    }
+
+    .helpdesk-remarks-empty {
+        padding: 18px;
+        border: 1px dashed $border-color;
+        border-radius: border(7);
+        color: #718394;
+        font-size: font-size(12);
+        text-align: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .helpdesk-remark-dialog {
+        width: calc(100% - 20px);
+        margin: 10px auto;
+
+        .helpdesk-dialog-header,
+        .modal-body {
+            padding: 15px;
+        }
+    }
+}
+
+.remarkModal {
+    ul {margin: 0; padding-left: 0; list-style: none; max-height:300px; overflow: auto;
+        li {
+            flex-direction: column; align-items: flex-start;
+            .remarkBox{
+                background: #e8f1f3;
+                padding: 7px 15px;
+                border-radius: 4px;
+                font-size: font-size(14);
+                position: relative;
+                display: inline-block;
+                margin-top: 12px;
+                &:before {
+                    content: "";
+                    position: absolute;
+                    border-left: 8px solid transparent;
+                    border-right: 8px solid transparent;
+                    border-bottom: 10px solid #e8f1f3;
+                    right: 7px;
+                    top: -8px;
+                }
+            }
+        }
+    }
+}
+.text-13{
+    font-size: font-size(13);
+}
+
+.remarkModal {
+    ul {
+        li {
+            &:not(:last-child) {
+                margin-bottom: 10px;
+            }
+            .dateBox{
+                display: flex;
+                flex-direction: row-reverse;
+                align-items: center;
+                .userName {
+                    font-size: font-size(13);
+                }
+                .date {
+                    font-size: font-size(12);
+                    margin-right: 5px;
+                }
+            }
+            &.kycMessage{
+                align-items:flex-end
+            }
+            &.rmMessage{
+                .dateBox{flex-direction:row;
+                    // .userName{ background:#efefef;}
+                    .date{margin-right: 0; margin-left: 5px;}
+                }
+                .remarkBox{
+                    background:#efefef;
+                    &:before {
+                        border-bottom: 10px solid #efefef;
+                        left: 7px; right:auto;
+                    }
+                }
+            }
+        }
+    }
+    select{
+        appearance: auto;
+    }
+}

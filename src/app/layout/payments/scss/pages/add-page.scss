@@ -1,0 +1,107 @@
+.add-page{
+	.card{
+		border:0px;
+		@include box-shadow(0, 0, 20px,rgba($black,0.2));border-radius:5px;
+    // card header start
+		.card-header{
+			padding:40px 30px 20px;background-color:$white;position:relative;
+                  border-color:$border-color;
+			h4{font-size:18px;font-family:$font-bold; color:$black;}
+		}
+    // card header end
+    // card body start
+		.card-body{s
+            .inner_cnt{
+            	max-width:500px;margin:0 auto;
+            	.row{
+            		margin:0 -10px;
+            		[class^="col-"]{
+            			padding:0 10px;
+            		}
+                &.col_space{
+                  margin:0 -5px; 
+                [class^="col-"]{
+                  padding:0 5px;
+                }
+                }
+            	}
+              // add form group end
+              // btn row start
+            	.btn_row{
+            		margin-top:25px;
+            		.btn{
+            			min-width:130px;
+            			&:not(:last-child){
+            				margin-right:12px;
+            			}
+            		}
+            	}
+              // btn row end
+            }
+		}
+    // card body end
+    @media (max-width:1440px){
+      margin-top:30px;
+    }
+    @include media-breakpoint-down (lg){
+      margin-top: 20px;min-height:auto;
+      .card-header{
+       .add-category-header{
+          margin-top:40px;
+        }
+      }
+    }
+    @include media-breakpoint-down (md){
+      margin-top: 15px;
+      .card-header{
+        padding:30px 20px 15px;
+        .back_btn{
+          top: 30px;
+        }
+        .add-category-header{
+          margin-top:30px;
+        }
+      }
+      .card-body{
+        padding:20px;
+        .inner_cnt{
+          .btn_row{
+            margin-top: 20px;
+          }
+        }
+      }
+    }
+    @include media-breakpoint-down (sm){
+      .card-header{
+        padding:20px 15px 5px;
+        h4{
+          font-size: font-size(16);
+        }
+        .back_btn{
+          top: 24px;left: 15px; font-size: 0;
+        }
+        .add-category-header{
+          margin-top:20px;
+        }
+      }
+      .card-body{
+        padding:20px 15px;
+        .inner_cnt{
+          .btn_row{
+            margin-top: 15px;
+            .btn{
+              min-width: 100px;
+            }
+          }
+          .form-group{
+            .bootstrap-select {
+              .dropdown-toggle {
+                  padding:8px 15px;height:40px;
+                }
+            }
+          }
+        }
+      }
+    }
+	}
+}

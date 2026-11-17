@@ -1,0 +1,288 @@
+// form controls
+.form-group{
+  position: relative;
+  // for icon
+  .icon{
+    position: relative;
+    &:before{
+      position: absolute;right: 0px;top: 10px; width: 30px; font-family: 'icomoon' !important;
+    }
+    &.search-icon{
+      &:before{
+        content: "\e919";
+      }
+    }
+  }
+  
+  label{font-family:$font-med;color:#222222;font-size:16px;}
+     .form-control{
+        height:44px;color:$black;font-size:14px; border-color:#c7c7c7; background-color:$white;border-radius: 3px;
+        &:placeholder{
+          color:#999999;
+        }
+        &:focus{
+            outline:none;box-shadow:none;border-color:$theme-color;
+        }
+        &:valid, &:invalid{
+            &:focus{
+                outline:none;box-shadow:none;
+            }
+        }
+        &[readonly]{
+          &:focus{
+            border-color:$grey;
+          }
+        }
+    }
+
+     textarea.form-control{height: 150px;resize:none}
+    @include placeholder{
+        color:#777777;
+    }
+    .custom-file{
+      height: 44px;
+      label{
+        background-color:$grey; height: 44px; border-color: $border-color; padding:10px 10px; font-size: font-size(14); margin-bottom: 0;color:$grey;
+        &:after{
+           content: "" !important; background-repeat: no-repeat; background-position:center center;
+          border: 0;background-color:transparent; width: 40px; height: 44px;
+        }
+      }
+      .custom-file-input:focus ~ label{
+        border-color: $orange; box-shadow: none;
+      }
+    }
+    @include media-breakpoint-down(lg){
+      margin-bottom: 20px;
+      label{margin-bottom: 4px;}
+    }
+    @include media-breakpoint-down (sm){
+      margin-bottom: 15px;
+      label{
+        margin-bottom: 4px;
+      }
+      .form-control{
+        height: 40px;font-size:13px;
+      }
+      .custom-file{
+      height: 40px;
+      label{
+        height: 40px;
+        &:after{
+          height: 40px;
+        }
+      }
+    }
+    }
+    
+}
+
+// custom radio and checkbox
+.custom-checkbox,.custom-radio{
+    margin-top: 0px; padding-left: 0;
+    &.custom-control-inline{
+       &:last-child{margin-right: 0;}
+    }
+    .custom-control-input {
+      &:focus {
+        ~.custom-control-label {
+          &:before {
+            box-shadow: none;
+          }
+        }
+      }
+    }
+    &.interactive-effect {
+      .custom-control-label {
+        &:after {
+          animation: radius-shadow 0.4s;
+        }
+      }
+    }
+    .custom-control-input:checked~.custom-control-label {
+      &:after {
+        background-image: none;
+       background-image: none;border-left: 2px solid $orange !important;border-bottom: 2px solid $orange !important;transform: rotate(-53deg);width: 12px;height: 7px;top: 7px;left: 5px;
+      }
+      &:before {
+        border-color: $orange !important;border-radius:3px;
+        background: transparent !important;
+      }
+    }
+    .custom-control-label {
+      width: 100%;
+      cursor: pointer;
+      color: #282828 !important;
+      position: initial;padding-left: 28px;
+      font-family: $font-reg;font-size: font-size(16);
+      &:before {
+         content: ""; position: absolute; left: 0px; display: block; width: 22px;
+         height: 22px; border-radius: 3px; background: $white; top: 1px; border: 2px solid $border-color !important;
+         cursor: pointer; transition: all 0.3s;
+
+      }
+      &:after {
+        content: ""; position: absolute; display: block; left:3px; top:4px; transition: all 0.3s; cursor: pointer;
+      }
+    }
+
+    &.custom-radio{
+      .custom-control-input:checked~.custom-control-label {
+        &:after {
+          background-color:$orange;background-image:none;
+        }
+        &:before {
+          border-color: $orange;border-radius:50%;background-color:transparent;
+        }
+      }
+        .custom-control-label {
+          &:before,&:after {
+            border-radius:50%;
+          }
+
+        &:after{
+          width:10px;height:10px;background-color:transparent;left:6px;top:7px;
+        }
+          
+        }
+    }
+}
+
+.uploaded-image-list{
+    position: relative;height: 96px; width: 96px; border-radius: 3px; display: inline-block; margin-bottom:10px;
+  &:not(:last-child){
+    margin-right: 10px;
+  }
+    label{
+      input{
+        position: absolute;left: 0;width: 100%;top: 0;height: 100%;z-index: 1;opacity: 0;
+        &:checked ~ .check-icon{
+          visibility: visible;
+        }
+      }
+      img{
+        width: 100%; border-radius: 3px;
+      }
+      .check-icon{
+          height: 40px;width: 40px;border-radius: 50px;position: absolute;top: 50%;left: 50%;text-align: center;font-size: font-size(12);line-height: 21px;cursor: pointer;z-index: 2;transform: translate(-50%,-50%);text-align: center;line-height: 40px;background: rgba(225,225,225,0.5);visibility: hidden;
+        img{
+          max-width: 25px;
+        }
+      }
+      &:hover{
+        .remove-icon{
+          opacity: 1;
+        }
+      }
+    }
+     .remove-icon{
+        height: 20px;width: 20px;background: $orange;color: $white;border-radius: 50px;position: absolute;top: 5px;right: -10px;
+        text-align: center;font-size: font-size(8);line-height: 23px;text-align: center; cursor: pointer; z-index:2; @include transition(all 0.4s);
+      }
+  }
+.common-upload-box{
+  &.drag_drop{
+        padding:30px 42px;position: relative;border:2px dashed $border-color;border-radius:3px;
+       p{
+      position: relative;  font-size: font-size(14); display: inline-block;  font-family: $font-semi ; 
+        text-align: center; line-height: normal;margin:15px 0;
+      // font-family:$font-reg;
+      span{
+        font-size:16px; cursor:pointer;
+      }
+    
+    }
+    a{
+      color: #858585;
+    }
+        input{
+          position: absolute; margin: 0; padding: 0;
+          width: 100%; height: 100%;  outline: none;  opacity: 0;
+          left:0;  top:0; z-index: 2;cursor:pointer;
+        }
+  }
+}
+
+.form-control.ng-invalid~.invalid-feedback, .form-control.is-invalid~.invalid-tooltip, .was-validated .form-control:invalid~.invalid-feedback, .was-validated .form-control:invalid~.invalid-tooltip{
+  display: block  ;
+}
+
+//button-group
+.button-group{
+.btn {margin-right: 10px;}
+}
+.secondForm{display:none;}
+
+.form-check-input{
+  right: -30px;
+  //top: 10px;
+  bottom: 15px;
+}
+
+
+//checkbox
+input[type="checkbox"] {
+  + {
+    label {
+      display: block;
+      margin: 0.2em;
+      cursor: pointer;
+      padding: 0.2em;
+      &:before {
+        content: "\2714";
+        border: 0.1em solid #c7c7c7;
+        border-radius: 0.2em;
+        display: inline-block;
+        width: 1.2em;
+        height: 1.2em;
+        padding-left: 0.13em;
+        padding-bottom: 0.3em;
+        vertical-align: bottom;
+        color: transparent;
+        transition: 0.2s;
+        line-height: 17px;
+      }
+      &:active {
+        &:before {
+          transform: scale(0);
+        }
+      }
+    }
+  }
+  display: none;
+  &:checked {
+    + {
+      label {
+        &:before {
+          background-color: $green;
+          border-color: $green;
+          color: $white;
+        }
+      }
+    }
+    &:disabled {
+      + {
+        label {
+          &:before {
+            transform: scale(1);
+            background-color: #bfb;
+            border-color: #bfb;
+          }
+        }
+      }
+    }
+  }
+  &:disabled {
+    + {
+      label {
+        &:before {
+          transform: scale(1);
+          border-color: #aaa;
+        }
+      }
+    }
+  }
+}
+
+
+

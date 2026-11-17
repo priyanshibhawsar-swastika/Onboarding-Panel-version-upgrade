@@ -1,0 +1,13 @@
+<div class="margins">
+  <app-contact-details *ngIf="message=='Contact_Details'==true"></app-contact-details>
+  <app-pan *ngIf="message=='PAN'==true"></app-pan>
+  <app-basic-details *ngIf="message=='Basic_Details'==true"></app-basic-details>
+  <app-address *ngIf="message=='Address'==true"></app-address>
+  <app-regulatory *ngIf="message=='regulatory'==true"></app-regulatory>
+  <app-segments *ngIf="message=='Segments'==true"></app-segments>
+  <app-brokrage *ngIf="message=='Brokerage'==true"></app-brokrage>
+  <app-additional-detail *ngIf="message=='additional_detail'==true"></app-additional-detail>
+  <app-upload-doc *ngIf="message=='document_upload'==true"></app-upload-doc>
+  <app-televerification *ngIf="message=='televerification'==true"></app-televerification>
+  <app-review *ngIf="message=='review'==true"></app-review>
+</div>

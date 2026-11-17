@@ -1,0 +1,199 @@
+.not-found-page {
+    padding: 15px;
+    margin: 0;
+    height: 100vh;
+
+    .not-box {
+        width: 1200px;
+        max-width: 100%;
+        box-shadow: 0px 10px 50px rgba(0, 0, 0, 0.15);
+        border-radius: 10px;
+        overflow: hidden;
+        height: 60vh;
+
+        .left {
+            background:  $white;
+            width: 50%;
+
+            img {
+                width:240px;
+            }
+        }
+
+        .right {
+            background: $orange;
+            width: 50%;text-align:center;
+            padding: 20px;
+
+            h2 {
+                color:$white;
+                font-family: $font-semi;
+                font-size: 120px;
+                margin-bottom: 40px;
+                line-height: 104px;
+            }
+
+            h4, p {
+                color:  $white;
+            }
+
+            h4 {
+                font-size: font-size(20);
+                margin-bottom: 5px;
+                font-family: $font-semi;
+            }
+
+            p {
+                margin-bottom: 50px;
+            }
+
+            .link {
+               color:$orange;background-color: $white;padding:10px 30px; border-radius:4px;
+                &:hover{
+                    background-color:darken( $white, 5%) 
+                }
+            }
+        }
+    }
+
+    @media (max-width: 1440px) {
+        .not-box {
+            .left {
+                img {
+                    width: 140px;
+                }
+            }
+
+            .right {
+                h2 {
+                    font-size: 110px;
+                    margin-bottom: 30px;
+                }
+
+                h4 {
+                    font-size: font-size(18);
+                    margin-bottom: 5px;
+                }
+
+                p {
+                    margin-bottom: 40px;
+                }
+            }
+        }
+    }
+
+    @include media-breakpoint-down(lg) {
+        .not-box {
+            .left {
+                img {
+                    width: 130px;
+                }
+            }
+
+            .right {
+                h2 {
+                    font-size: 100px;
+                    margin-bottom: 20px;
+                }
+
+                h4 {
+                    font-size: font-size(17);
+                }
+
+                p {
+                    margin-bottom: 30px;
+                }
+            }
+        }
+    }
+
+
+    @media (max-width: 1023px) {
+        height: auto;
+        padding: 40px 15px;
+
+        .not-box {
+            height: auto;
+        }
+    }
+
+    @include media-breakpoint-down(md) {
+        .not-box {
+            .left {
+                img {
+                    width: 120px;
+                }
+            }
+
+            .right {
+                padding: 40px 30px;
+
+                h2 {
+                    font-size: 90px;
+                    margin-bottom: 20px;
+                    line-height: 90px;
+                }
+
+                p {
+                    margin-bottom: 20px;
+                    font-size: font-size(14);
+                }
+
+                .link {
+                    font-size: font-size(14);
+                }
+            }
+        }
+    }
+
+
+    @include media-breakpoint-down(sm) {
+        .not-box {
+            .left {
+                width: 100%;
+                padding: 20px 15px;
+
+                img {
+                    width: 80px;
+                }
+            }
+
+            .right {
+                width: 100%;
+                padding: 20px 15px;
+                text-align: center;
+
+                h2 {
+                    font-size: 70px;
+                    margin-bottom: 10px;
+                    line-height: 61px;
+                }
+
+                h4 {
+                    font-size: font-size(16);
+                }
+
+                p {
+                    margin-bottom: 15px;
+                }
+
+                .link {
+                    font-size: font-size(13);
+                }
+            }
+        }
+    }
+
+
+    @include media-breakpoint-down(xs) {
+        .not-box {
+            .right {
+                h2 {
+                    font-size: 50px;
+                    margin-bottom: 10px;
+                    line-height: 61px;
+                }
+            }
+        }
+    }
+}

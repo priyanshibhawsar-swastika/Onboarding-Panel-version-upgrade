@@ -1,0 +1,77 @@
+<header>
+  <mat-toolbar class="fix-nav">
+    <button type="button" mat-icon-button class="visible-md">
+      <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+    </button>
+
+    <div>Televerification</div>
+    <span class="nav-spacer"></span>
+    <div class="app-search-toggle nav_content">
+      <button type="button" class="app-search-toggle__button" *ngIf="!searchOpen"
+        (click)="searchOpen = true" aria-label="Open televerification search">
+        <i class="fa fa-search" aria-hidden="true"></i>
+      </button>
+      <div class="app-search-toggle__fields" *ngIf="searchOpen">
+        <input id="search" [(ngModel)]="searchText" (keypress)="Helper.omitSpecialChar($event)" type="text"
+          placeholder="Search" aria-label="Search televerification">
+        <button type="button" class="app-search-toggle__button"
+          (click)="searchOpen = false; searchText = ''" aria-label="Close televerification search">
+          <i class="fa fa-times" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <mat-toolbar class="filter_nav  panel-heading">
+    <button type="button" mat-icon-button class="visible-md">
+      <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+    </button>
+    <div class="row">
+      <div class="col-md-3">
+        <a class="filter_content">FORM NAME
+          <i class="fa"
+            [ngClass]="{'fa-sort': column != 'firstname', 'fa-sort-asc': (column == 'firstname' && !isDesc), 'fa-sort-desc': (column == 'firstname' && isDesc) }"
+            aria-hidden="true"> </i>
+        </a>
+      </div>
+      <div class="col-md-2">
+        <a class="filter_content" (click)="sort('stage')">LAST CALLED
+          <i class="fa"
+            [ngClass]="{'fa-sort': column != 'stage', 'fa-sort-asc': (column == 'stage' && !isDesc), 'fa-sort-desc': (column == 'stage' && isDesc) }"
+            aria-hidden="true"></i>
+        </a>
+      </div>
+      <div class="col-md-3">
+        <a class="filter_content">REMARK</a>
+      </div>
+      <div class="col-md-2">
+        <a class="filter_content">CALLBACK TIME</a>
+      </div>
+      <div class="col-md-2">
+
+      </div>
+    </div>
+  </mat-toolbar>
+</header>
+
+<div class="containerContent teleContent">
+  <div class="row" *ngFor="let teleData of televerifyData">
+    <div class="col-md-3">
+      <p>{{teleData.CustomerName}}</p>
+    </div>
+    <div class="col-md-2">
+      <p>{{teleData.CreatedDate}}</p>
+    </div>
+    <div class="col-md-3 remark">
+      <p>{{teleData.Remarks}}</p>
+    </div>
+    <div class="col-md-2">
+      <p>{{teleData.CallbackDateTime}}</p>
+    </div>
+    <div class="col-md-2">
+      <a (click)="moveToDashboard(teleData.StatusId)" class="btn blueBTN">TELEVERIFY</a>
+    </div>
+  </div>
+
+
+</div>

@@ -1,0 +1,1684 @@
+<header>
+  <mat-toolbar class="fix-nav">
+    <a class="nav_content active" [ngClass]="{'active':tabActive=='Modification'}"
+      (click)="OnStatusClick('Modification')">Modification</a>
+    <a class="nav_content" [ngClass]="{'active':tabActive=='Report'}" (click)="OnStatusClick('Report');resetForm()">Report</a>
+
+      <div class="custom-search-form topSearch ml-auto" *ngIf="tabActive == 'Modification'">
+        <input id="search" (keypress)="Helper.omitSpecialChar($event)" [(ngModel)]="searchKey" type="text"
+          placeholder="Search" (keyup.enter)="search($event.target.value,25,1)">
+
+        <span class="fa fa-search form-control-feedback" (click)="search(searchKey,25,1)" style="right: 40px;"></span>
+        <span class="fa fa-refresh form-control-feedback"
+          (click)="searchKey = '';searchlength ? modificationData(isActive,25,1) : ''"
+          style="right: 15px; color: inherit;"></span>
+      </div>
+  </mat-toolbar>
+
+</header>
+
+<div class="tab-slider-body" *ngIf="tabActive == 'Modification'">
+  <!-- Load By default -->
+  <div class="">
+    <div class="tab-slider-nav modification-toolbar">
+      <ul class="tab-slider-tabs" *ngIf="!searchlength">
+        <li class="sub-tab-slider-trigger" [ngClass]="{'active':isActive=='Open'}"
+          (click)="modificationData('Open',pageSize,1)">Open</li>
+        <li class="sub-tab-slider-trigger" [ngClass]="{'active':isActive=='Reject'}"
+          (click)="modificationData('Reject',pageSize,1)">Rejected</li>
+        <li class="sub-tab-slider-trigger" [ngClass]="{'active':isActive=='ReOpen'}"
+          (click)="modificationData('ReOpen',pageSize,1)">Re-open</li>
+        <li class="sub-tab-slider-trigger" [ngClass]="{'active':isActive=='Complete'}"
+          (click)="modificationData('Complete',pageSize,1)">Completed</li>
+      </ul>
+
+      <div class="modification-toolbar-actions">
+        <div class="modification-type-filter" [hidden]="searchlength > 0 || serchByDateResult">
+          <select class="form-control" [(ngModel)]="modificationType" aria-label="Modification request type">
+            <option *ngFor="let item of CRS.reqTypeList" [value]="item.id">{{ item.name }}</option>
+          </select>
+          <button [disabled]="!modificationType" (click)="modificationData(isActive,25,1);"
+            class="btn btn_form">
+            <i class="fa fa-search" aria-hidden="true"></i>
+            Search</button>
+          <button [disabled]="!modificationType"
+            (click)="modificationType = ''; modificationData(isActive,25,1);"
+            class="btn btn_form">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <mat-toolbar class="fix_filter panel-heading">
+    <div class="filter_nav">
+      <div>
+        <div class="row">
+          <!-- <div class="col-md-2">
+            <a class="filter_content_kyc">Customer Name</a>
+          </div> -->
+          <div class="col-md-2">
+            <a class="filter_content_kyc">Client Code
+              <!-- <i class="fa" [ngClass]="{'fa-sort': column != 'firstname', 'fa-sort-asc': (column == 'firstname' && !isDesc), 'fa-sort-desc': (column == 'firstname' && isDesc) }" aria-hidden="true"> </i> -->
+            </a>
+          </div>
+          <div class="col-md-1">
+            <a class="filter_content_kyc">Branch
+              <!-- <i class="fa" [ngClass]="{'fa-sort': column != 'KycPercentage', 'fa-sort-asc': (column == 'KycPercentage' && !isDesc), 'fa-sort-desc': (column == 'KycPercentage' && isDesc) }" aria-hidden="true"> </i> -->
+            </a>
+          </div>
+          <div class="col-md-2">
+            <a class="filter_content_kyc">RM</a>
+          </div>
+          <div class="col-md-2">
+            <a class="filter_content_kyc">Modification Type</a>
+          </div>
+          <div class="col-md-1">
+            <a class="filter_content_kyc">Status</a>
+          </div>
+          <div class="col-md-2">
+            <a class="filter_content_kyc">Date/Time</a>
+          </div>
+          <div class="col-md-2">
+            <a class="filter_content_kyc">ACTION REQUIRED</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <!-- --------Default-->
+  <div>
+
+    <div class="content_container">
+      <div *ngIf="!modificationList" class="alert alert-danger">Data not found</div>
+      <div class="bg-white expandContainer"
+        *ngFor="let data of modificationList | paginate: {itemsPerPage: pageSize, id: 'page', currentPage: p, totalItems: pageCount };  let i = index; ">
+        <!--nf for-->
+
+        <div class="container-fluid">
+          <div class="row detial_row align-items-center">
+
+            <div class="block col-md-2">
+              {{data.ClientCode}}
+            </div>
+            <div class="block col-md-1">
+              <span *ngIf="!searchlength">{{data.RMBranch}}</span>
+              <span *ngIf="searchlength">{{data.RMBranchName}}</span>
+
+            </div>
+            <div class="block col-md-2">
+              <span *ngIf="!searchlength">{{data.RMFullName}}</span>
+              <span *ngIf="searchlength">{{data.RMName}}</span>
+
+            </div>
+            <div class="block col-md-2">
+              {{data.RequestTypeName}}
+            </div>
+            <div class="block col-md-1"
+              [ngClass]="{'text-warning': data.Status == 'Pending', 'text-success': data.Status == 'Complete', 'text-primary': data.Status == 'Open', 'text-danger': data.Status == 'Reject' }">
+              {{data.Status}}
+            </div>
+
+            <div class="block col-md-2">
+              {{data.RequestDate}}
+            </div>
+
+            <div class="block_l col-sm-2">
+              <div class="sideIcon center-align" *ngIf="layoutId == data.RequestId">
+                <span class="margin_20" (click)="layoutId = -1;removeStorage()">
+                  <i class="fa fa-times" aria-hidden="true"></i>
+                </span>
+              </div>
+              <a class="btn btn_form" href="javascript:void(0);" [hidden]="layoutId == data.RequestId"
+                (click)="openForm(data.RequestId,i,data.RequestTypeName)">
+                Verify Details
+                <!-- {{data.RequestId}} -->
+              </a>
+            </div>
+          </div>
+        </div>
+        <!-- <div class="bg-loader" [ngStyle]="{'width':data.KycPercentage+'%'}" ></div>-->
+        <form autocomplete="off" [formGroup]="modifyForm" *ngIf="layoutId == data.RequestId">
+          <div class="modification-form">
+            <div *ngIf="type == 'Mobile'">
+              <div class="row">
+                <div class="col-sm-3">
+                  <div class="form-group">
+
+                    <label>Old Phone Number</label>
+                    <input type="text" class="form-control" [value]="getData.OldMobile" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New Phone Number</label>
+                    <input [value]="getData.NewMobile" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+              </div>
+
+
+              <div class="row mt-3 text-14">
+                <div class="col-sm-3">
+                  <p>Customer Name</p>
+                  <strong>{{getData.CustomerName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.EsignName">
+                  <p>Esign Name</p>
+                  <strong>{{getData.EsignName}}</strong>
+                </div>
+                <div class="col-sm-3">
+                  <p>eSigned PDF</p>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a (click)="CRS.getKycDocuments(getData.AddonsSignedForm, 'MF')" href="javascript:void(0)">
+                        <img class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                      </a>
+                      <!-- <img (click)="openeSignedModal()" class="thumbnail" src="./../../../assets/images/pdf.png"
+                      width="30"> -->
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- brokerage -->
+            <div *ngIf="type == 'Brokerage'">
+              <h3>Brokerage Details</h3>
+              <p *ngIf="getData.ReasonForChange != 'none'"><b>Brokerage change reason:-</b> {{getData.ReasonForChange}}
+              </p>
+              <table class="table table-striped">
+                <thead *ngIf="getData.EquityIntraday || getData.EquityDelivery">
+                  <th></th>
+                  <th><b>Intraday</b></th>
+                  <th><b>Delivery</b></th>
+                </thead>
+                <tbody>
+                  <tr *ngIf="getData.EquityIntraday || getData.EquityDelivery">
+                    <th><b>Equity</b> </th>
+                    <td><div *ngIf="getData.EquityIntraday">{{getData.EquityIntraday ? getData.EquityIntraday : 'NA'}}</div></td>
+                    <td><div *ngIf="getData.EquityDelivery">{{getData.EquityDelivery ? getData.EquityDelivery : 'NA'}}</div></td>
+                  </tr>
+                </tbody>
+
+                <thead *ngIf="getData.EquityDerivativesFutures || getData.EquityDerivativesOptions || getData.CurrencyDerivativesFutures || getData.CurrencyDerivativesOptions || getData.CommodityDerivativesOptions || getData.CommodityDerivativesFutures">
+                  <th></th>
+                  <th><b>Futures</b></th>
+                  <th><b>Options</b></th>
+                </thead>
+                <tbody>
+                  <tr *ngIf="getData.EquityDerivativesFutures || getData.EquityDerivativesOptions">
+                    <th><b>Equity Derivatives</b></th>
+                    <td><div *ngIf="getData.EquityDerivativesFutures">{{getData.EquityDerivativesFutures ? getData.EquityDerivativesFutures : 'NA'}}</div></td>
+                    <td><div *ngIf="getData.EquityDerivativesOptions">{{getData.EquityDerivativesOptions ? getData.EquityDerivativesOptions : 'NA'}}</div></td>
+                  </tr>
+                  <tr *ngIf="getData.CurrencyDerivativesFutures || getData.CurrencyDerivativesOptions">
+                    <th><b>Currency Derivatives</b></th>
+                    <td><div *ngIf="getData.CurrencyDerivativesFutures">{{getData.CurrencyDerivativesFutures ? getData.CurrencyDerivativesFutures : 'NA'}}</div></td>
+                    <td><div *ngIf="getData.CurrencyDerivativesOptions">{{getData.CurrencyDerivativesOptions ? getData.CurrencyDerivativesOptions : 'NA'}}</div></td>
+                  </tr>
+                  <tr *ngIf="getData.CommodityDerivativesOptions || getData.CommodityDerivativesFutures">
+                    <th><b>Commodity Derivatives</b></th>
+                    <td><div *ngIf="getData.CommodityDerivativesFutures">{{getData.CommodityDerivativesFutures ? getData.CommodityDerivativesFutures : 'NA'}}</div></td>
+                    <td><div *ngIf="getData.CommodityDerivativesOptions">{{getData.CommodityDerivativesOptions ? getData.CommodityDerivativesOptions : 'NA'}}</div></td>
+                  </tr>
+                </tbody>
+              </table>
+              <div class="row" *ngIf="getData.IndexBrokerageList">
+                <div class="col-sm-3" *ngFor="let list of getData.IndexBrokerageList">
+                  <div class="form-group">
+                    <label>{{list.IndexName}}</label>
+                    <input [value]="list.Brokerage" type="text" class="form-control" readonly disabled>
+                  </div>
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+              </div>
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+              <h6 *ngIf="getData.ReasonForChange != 'none'">Brokerage Image</h6>
+              <img *ngIf="getData.ReasonForChange != 'none'" (click)="CRS.getKycDocuments(getData.BrokeragePath, '')"
+                class="thumbnail mb-3" src="/assets/images/image-thumbnil.svg" width="30">
+            </div>
+            <div *ngIf="type == 'Email'">
+              <div class="row">
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Old Email</label>
+                    <input type="text" [value]="getData.OldEmail" class="form-control" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New Email</label>
+                    <input type="text" class="form-control" [value]="getData.NewEmail" readonly disabled>
+
+                  </div>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+              </div>
+              <div class="row mt-3 text-14">
+                <div class="col-sm-3">
+                  <p>Customer Name</p>
+                  <strong>{{getData.CustomerName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.EsignName">
+                  <p>Esign Name</p>
+                  <strong>{{getData.EsignName}}</strong>
+                </div>
+                <div class="col-sm-3">
+                  <p>eSigned PDF</p>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a (click)="CRS.getKycDocuments(getData.AddonsSignedForm, 'MF')" href="javascript:void(0)">
+                        <img class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+              </div>
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+            </div>
+            <div *ngIf="type == 'Address'">
+              <h3>Old Details</h3>
+              <div class="row">
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Old Address</label>
+                    <textarea type="text" class="form-control" [value]="getData.OldAddress" readonly
+                      rows="5"></textarea>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Old City</label>
+                    <input type="text" class="form-control" [value]="getData.OldCity" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Old State</label>
+                    <input type="text" class="form-control" [value]="getData.OldState" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Old Pin Code</label>
+                    <input type="text" class="form-control" [value]="getData.OldPincode" readonly disabled>
+                  </div>
+                </div>
+              </div>
+
+              <h3>New Details</h3>
+              <div class="row">
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New Address</label>
+                    <textarea type="text" class="form-control" [value]="getData.NewAddress" readonly
+                      rows="5"></textarea>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New City</label>
+                    <input type="text" class="form-control" [value]="getData.NewCity" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New State</label>
+                    <input type="text" class="form-control" [value]="getData.NewState" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New Pin Code</label>
+                    <input type="text" class="form-control" [value]="getData.NewPincode" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+              </div>
+              <p>Address proof document</p>
+              <ul class="list-inline">
+                <li class="list-inline-item">
+                  <a href="javascript:void(0)" (click)="CRS.getKycDocuments(getData.AddressPath1, '')">
+                    <img *ngIf="!addressPDF1" class="thumbnail" src="/assets/images/image-thumbnil.svg" width="30">
+                    <img *ngIf="addressPDF1" class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                  </a>
+                </li>
+                <li class="list-inline-item">
+                  <a href="javascript:void(0)" (click)="CRS.getKycDocuments(getData.AddressPath2, '')">
+                    <img *ngIf="!addressPDF2" class="thumbnail" [hidden]="getData.AddressPath2==''"
+                      src="/assets/images/image-thumbnil.svg" width="30">
+                    <img *ngIf="addressPDF2" class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                  </a>
+                </li>
+              </ul>
+
+              <div class="row mt-3 text-14">
+                <div class="col-sm-3">
+                  <p>Customer Name</p>
+                  <strong>{{getData.CustomerName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.EsignName">
+                  <p>Esign Name</p>
+                  <strong>{{getData.EsignName}}</strong>
+                </div>
+                <div class="col-sm-3">
+                  <p>eSigned PDF</p>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a href="javascript:void(0)" (click)="CRS.getKycDocuments(getData.AddonsSignedForm, 'MF')">
+                        <img class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                      </a>
+                      <!-- <img (click)="openeSignedModal()" class="thumbnail" src="./../../../assets/images/pdf.png"
+                      width="30"> -->
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+
+            </div>
+
+            <div *ngIf="type == 'Add Segment'">
+              <h3>Requested Segment</h3>
+              <div class="row">
+                <div class="col-sm-4" *ngIf="getData.IsStocksAndMutualFunds">
+                  <div class="form-group">
+                    <label>Segment Name</label>
+                    <input type="text" class="form-control" value="Stocks And Mutual Funds" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.IsEquityAndCurrencyDerivatives">
+                  <div class="form-group">
+                    <label>Segment Name</label>
+                    <input type="text" class="form-control" value="Equity And Currency Derivatives" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.IsCommodityDerivatives">
+                  <div class="form-group">
+                    <label>Segment Name</label>
+                    <input type="text" class="form-control" value="Commodity Derivatives" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.IsFutureAndOptionsBSE">
+                  <div class="form-group">
+                    <label>Segment Name</label>
+                    <input type="text" class="form-control" value="Future and Options BSE" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.IsSLBM">
+                  <div class="form-group">
+                    <label>Segment Name</label>
+                    <input type="text" class="form-control" value="SLBM" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+              </div>
+              <div class="row text-14">
+                <div class="col-sm-3">
+                  <p>Customer Name</p>
+                  <strong>{{getData.CustomerName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.EsignName">
+                  <p>Esign Name</p>
+                  <strong>{{getData.EsignName}}</strong>
+                </div>
+                <div class="col-sm-3">
+                  <p>eSigned PDF</p>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a (click)="CRS.getKycDocuments(getData.AddonsSignedForm, 'MF')" href="javascript:void(0)">
+                        <img class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                      </a>
+                      <!-- <img (click)="openeSignedModal()" class="thumbnail" src="./../../../assets/images/pdf.png"
+                      width="30"> -->
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.AddonsDocumentPath">
+                  <p>Income proof document</p>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a href="javascript:void(0)" (click)="CRS.getKycDocuments(getData.AddonsDocumentPath, '')">
+                        <img class="thumbnail" *ngIf="!incomePFDsegment" src="/assets/images/image-thumbnil.svg"
+                          width="30">
+                        <img *ngIf="incomePFDsegment" class="thumbnail" src="./../../../assets/images/pdf.png"
+                          width="30">
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+              </div>
+
+
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- MTF -->
+            <div *ngIf="type == 'MTF'">
+              <h3>MTF Details</h3>
+              <div class="row">
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Activated MTF </label>
+                    <input type="text" class="form-control" formControlName="isMTF" [(ngModel)]="isMTF" readonly
+                      disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>MTF Status</label>
+                    <input type="text" class="form-control" formControlName="MTFStatus" [(ngModel)]="MTFStatus" readonly
+                      disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+              </div>
+              <div class="row text-14">
+                <div class="col-sm-3">
+                  <p>Customer Name</p>
+                  <strong>{{getData.CustomerName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.EsignName">
+                  <p>Esign Name</p>
+                  <strong>{{getData.EsignName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.MTFPath">
+                  <p>eSigned PDF</p>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a (click)="CRS.getKycDocuments(getData.MTFPath, 'MF')" href="javascript:void(0)">
+                        <img class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+
+            </div>
+            <!-- MTF END -->
+
+            <!-- ////////////////// -->
+            <div *ngIf="type == 'Reactivate Dormant Account'">
+              <div class="row">
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>RM Name</label>
+                    <input type="text" class="form-control" formControlName="rmFullName" [(ngModel)]="rmFullName"
+                      readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>RM Branch</label>
+                    <input type="text" class="form-control" formControlName="rmBranch" [(ngModel)]="rmBranch" readonly
+                      disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Request Type</label>
+                    <input type="text" class="form-control" formControlName="rqType" [(ngModel)]="rqType" readonly
+                      disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+              </div>
+              <p>Dormant document</p>
+              <ul class="list-inline">
+                <li class="list-inline-items">
+
+                  <a (click)="CRS.getKycDocuments(getData.DormantDocPath, '')" href="javascript:void(0)">
+                    <img *ngIf="!dormantDocPathPDF" class="thumbnail" src="/assets/images/image-thumbnil.svg"
+                      class="img-fluid" width="30">
+
+                    <img *ngIf="dormantDocPathPDF" class="thumbnail" src="./../../../assets/images/pdf.png" width="30"
+                      class="img-fluid">
+                  </a>
+                </li>
+              </ul>
+
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- ////////////////// -->
+            <div *ngIf="type == 'Annual Income'">
+              <div class="row">
+                <div class="col-sm-3" *ngIf="getData.IncomeRange">
+                  <div class="form-group">
+                    <label>Income Range</label>
+                    <input type="text" class="form-control" [value]="getData?.IncomeRange" readonly disabled>
+
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>RM Name</label>
+                    <input type="text" class="form-control" formControlName="rmFullName" [(ngModel)]="rmFullName"
+                      readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>RM Branch</label>
+                    <input type="text" class="form-control" formControlName="rmBranch" [(ngModel)]="rmBranch" readonly
+                      disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Request Type</label>
+                    <input type="text" class="form-control" formControlName="rqType" [(ngModel)]="rqType" readonly
+                      disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+
+              </div>
+              <p class="text-14">Income Proof document</p>
+              <ul class="list-inline">
+                <li class="list-inline-items">
+                  <a (click)="CRS.getKycDocuments(getData.IncomeProofPath, '')" href="javascript:void(0)">
+                    <img *ngIf="!addincomePFD" class="thumbnail" src="/assets/images/image-thumbnil.svg"
+                      class="img-fluid" width="30">
+
+                    <img class="thumbnail" *ngIf="addincomePFD" src="./../../../assets/images/pdf.png" width="30"
+                      class="img-fluid">
+                  </a>
+
+                </li>
+              </ul>
+              <!-- customer detail row -->
+              <div class="row text-14">
+                <div class="col-sm-3" *ngIf="getData.CustomerName">
+                  <p>Customer Name</p>
+                  <strong>{{getData.CustomerName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.EsignName">
+                  <p>Esign Name</p>
+                  <strong>{{getData.EsignName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.AddonsSignedForm">
+                  <p>eSigned PDF</p>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a href="javascript:void(0);" (click)="CRS.getKycDocuments(getData.AddonsSignedForm, 'MF')">
+                        <img class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="type == 'Bank Details'">
+
+              <!-- <h3>New Details</h3> -->
+              <div class="row">
+                <div class="col-md-12">
+                  <!-- <div class="form-group">
+                  <label class="text-success" *ngIf='getData.IsPennyDrop'>Penny drop verified</label>
+                </div> -->
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New Account Holder Name</label>
+                    <input type="text" class="form-control" [value]="getData.AccountHolderName" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New Account Number</label>
+                    <input type="text" class="form-control" [value]="getData.AccountNumber" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New MICR</label>
+                    <input type="text" class="form-control" [value]="getData.MICR" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New Bank Name</label>
+                    <input type="text" class="form-control" [value]="getData.BankName" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New Branch</label>
+                    <input type="text" class="form-control" [value]="getData.Branch" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Bank New City</label>
+                    <input type="text" class="form-control" [value]="getData.City" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Bank New State</label>
+                    <input type="text" class="form-control" [value]="getData.State" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New Zip Code</label>
+                    <input type="text" class="form-control" [value]="getData.ZipCode" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>New IFSC</label>
+                    <input type="text" class="form-control" [value]="getData.IFSC" readonly disabled>
+                  </div>
+                </div>
+
+                <div class="col-sm-3">
+                  <div class="form-group">
+                    <label>Bank Updation Type</label>
+                    <input type="text" class="form-control" [value]='getData.BankUpdationType' readonly disabled>
+                  </div>
+                </div>
+
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+
+              </div>
+              <p class="mb-0">Penny Drop Details</p>
+              <div class="penyStatusDetail">
+                <ul class="list-unstyle">
+                  <li>
+                    Penny drop verify and Name match:
+                    <span *ngIf="!getData.isPennyDrop " [ngClass]="{'text-danger': !getData.isPennyDrop }">No</span>
+                    <span *ngIf="getData.isPennyDrop " [ngClass]="{'text-success': getData.isPennyDrop }">Yes</span>
+                  </li>
+                  <li>
+                    Penny Drop Name: <span [ngClass]="{'text-danger': getData.PennyDropName === 'NA'}"
+                      style="font-weight: bold;">{{getData.PennyDropName}}</span>
+                  </li>
+                  <li>
+                    Name From Pan card: <span style="font-weight: bold;">{{getData.CustomerName }}</span>
+                  </li>
+                  <li>
+                    Account Holder Name: <span style="font-weight: bold;">{{getData.AccountHolderName}}</span>
+                  </li>
+                </ul>
+              </div>
+              <p *ngIf="!getData.isPennyDrop" class="mb-0">Bank Proof document</p>
+              <ul class="list-inline d-flex" *ngIf="!getData.isPennyDrop">
+                <li class="list-inline-items mr-2">
+
+                  <a (click)="CRS.getKycDocuments(getData.BankPath, '')" href="javascript:void(0)">
+                    <img *ngIf="!bankPathPFD && getData.BankPath" class="thumbnail"
+                      src="/assets/images/image-thumbnil.svg" class="img-fluid" width="30">
+
+                    <img *ngIf="bankPathPFD" class="thumbnail" src="./../../../assets/images/pdf.png" width="30"
+                      class="img-fluid">
+                  </a>
+
+                </li>
+                <li class="list-inline-items">
+                  <a (click)="CRS.getKycDocuments(getData.BankPath2, '')" href="javascript:void(0)">
+                    <img *ngIf="!bankPath2PFD && getData.BankPath2" class="thumbnail"
+                      src="/assets/images/image-thumbnil.svg" class="img-fluid" width="30">
+
+                    <img *ngIf="bankPath2PFD" class="thumbnail" src="./../../../assets/images/pdf.png" width="30"
+                      class="img-fluid">
+                  </a>
+
+                </li>
+              </ul>
+
+              <div class="row text-14">
+                <div class="col-sm-3">
+                  <p>Customer Name</p>
+                  <strong>{{getData.CustomerName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.EsignName">
+                  <p>Esign Name</p>
+                  <strong>{{getData.EsignName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.AddonsSignedForm">
+                  <p>eSigned PDF</p>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a href="javascript:void(0);" (click)="CRS.getKycDocuments(getData.AddonsSignedForm, 'MF')">
+                        <img class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+
+            </div>
+
+            <div *ngIf="type == 'DDPI'">
+              <h3>DDPI</h3>
+              <div class="row text-14">
+                <div class="col-sm-3">
+                  <p>Customer Name</p>
+                  <strong>{{getData.CustomerName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.EsignName">
+                  <p>Esign Name</p>
+                  <strong>{{getData.EsignName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input type="text" class="form-control" [value]='getData.DPId' readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3">
+                  <p>eSigned PDF</p>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a (click)="CRS.getKycDocuments(getData.AddonsSignedForm, 'MF')" href="javascript:void(0)">
+                        <img class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="type == 'Add Nominee'">
+              <div class="addNominee" *ngIf="getAdditionalData.length">
+                <p class="mb-2"><strong>Note</strong> : Maximum three nominees can be added.
+                </p>
+                <div class="top-nav">
+                  <button class="nav_content" [ngClass]="{'active':isNomineeActive==0}"
+                    (click)="isNomineeActive = 0">Nominee First</button>
+                  <button class="nav_content" (click)="isNomineeActive = 1"
+                    *ngIf="getAdditionalData && getAdditionalData?.length > 1"
+                    [ngClass]="{'active':isNomineeActive==1}">Nominee Second</button>
+                  <button class="nav_content" (click)="isNomineeActive = 2"
+                    *ngIf="getAdditionalData && getAdditionalData?.length > 2"
+                    [ngClass]="{'active':isNomineeActive==2}">Nominee Third</button>
+                </div>
+                <!--first nominee-->
+                <ng-container *ngFor="let data of getAdditionalData;let i = index; ">
+                  <div *ngIf="isNomineeActive == i">
+                    <div class="d-flex justify-content-between">
+                      <h4>{{ i == 0 ? 'First Nomination Details' : i == 1 ? 'Second Nomination Details' : 'Third
+                        Nomination Details' }}</h4>
+                    </div>
+                    <div class="row">
+                      <div class="col-sm-6">
+                        <div class="form-group">
+                          <label>Name of Nominee </label>
+                          <input type="text" placeholder="Name of Nominee" class="form-control" disabled
+                            [value]="data.NomineeName">
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="form-group">
+                          <label>Nominee DOB </label>
+                          <input type="text" placeholder="Nominee DOB" class="form-control" disabled
+                            [value]="data.DOB | date : 'dd/MM/yyyy'">
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="form-group">
+                          <label>Percentage(%) Sharing of Nominee </label>
+                          <input type="text" placeholder="Percentage(%) Sharing of Nominee" class="form-control"
+                            disabled [value]="data.SharePercentage">
+                        </div>
+                      </div>
+                      <div class="col-sm-6" *ngIf="data.NomineeEmail">
+                        <div class="form-group">
+                          <label>Nominee Email </label>
+                          <input type="text" placeholder="Nominee Email" class="form-control" readonly
+                            [value]="data.NomineeEmail">
+                        </div>
+                      </div>
+                      <div class="col-sm-6" *ngIf="data.NomineePhone">
+                        <div class="form-group">
+                          <label>Nominee Mobile </label>
+                          <input type="text" placeholder="Nominee Mobile" class="form-control" readonly
+                            [value]="data.NomineePhone">
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6" *ngIf="data.NomineeDocumentType">
+                        <div class="form-group">
+                          <label>Nominee Document Type</label>
+                          <input type="text" placeholder="NomineeDocument Type" class="form-control" readonly
+                            [value]="data.NomineeDocumentType">
+                        </div>
+                      </div>
+                      <div class="col-sm-6" *ngIf="data.NomineeDocumentNo">
+                        <div class="form-group">
+                          <label>Nominee Document No</label>
+                          <input type="text" placeholder="Nominee DocumentNo" class="form-control" readonly
+                            [value]="data.NomineeDocumentNo">
+                        </div>
+                      </div>
+
+                      <div class="col-sm-6">
+                        <div class="form-group">
+                          <label>Relationship of Applicant </label>
+                          <input type="text" placeholder="Relationship of Applicant" class="form-control" disabled
+                            [value]="data.RelationshipWithNominee">
+                        </div>
+                      </div>
+
+                      <div class="col-sm-12" *ngIf="data && data.AddressSameAsAccountHolder=='Yes'">
+                        <h4>Same as applicant's address</h4>
+                      </div>
+                    </div>
+                    <div class="row" *ngIf="data && data.AddressSameAsAccountHolder=='No'">
+                      <div class="col-sm-12">
+                        <h4>Address of nominee</h4>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="form-group">
+                          <label>House No </label>
+                          <input [value]="data.NomineeAddress1" type="text" class="form-control m-0" disabled
+                            maxlength="40" placeholder="House No" />
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="form-group">
+                          <label>Street</label>
+                          <input type="text" [value]="data.NomineeAddress2" class="form-control" disabled
+                            placeholder="Street" />
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="form-group">
+                          <label>Area</label>
+                          <input type="text" [value]="data.NomineeAddress3" class="form-control" disabled
+                            placeholder="Area" />
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="form-group">
+                          <label>State </label>
+                          <input type="text" [value]="data.NomineeState" class="form-control" disabled
+                            placeholder="State" />
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="form-group">
+                          <label for="first_name">City </label>
+                          <input type="text" [value]="data.NomineeCity" class="form-control" disabled
+                            placeholder="nomineeCity" />
+                        </div>
+                      </div>
+                      <div class="col-sm-6">
+                        <div class="form-group">
+                          <label for="first_name">PIN CODE </label>
+                          <input type="text" [value]="data.NomineePinCode" class="form-control" disabled
+                            placeholder="nomineePin" />
+
+                        </div>
+
+                      </div>
+                    </div>
+                    <div class="isMinor" *ngIf="data.IsMinor">
+                      <div class="row">
+                        <div class="col-sm-12">
+                          <h3>Nominee is minor</h3>
+                        </div>
+                        <div class="col-sm-6">
+                          <div class="form-group">
+                            <label>Name of guardian </label>
+                            <input type="text" [value]="data.GuardiansName" placeholder="Name of guardian"
+                              class="form-control" disabled>
+                          </div>
+                        </div>
+                        <div class="col-sm-6">
+                          <div class="form-group">
+                            <label>Relationship of Nominee </label>
+                            <input type="text" [value]="data.RelationshipWithGuardian" class="form-control" disabled
+                              placeholder="Relationship of Nominee" />
+
+                          </div>
+                        </div>
+                        <div class="col-sm-6" *ngIf="data.GuardiansEmail">
+                          <div class="form-group">
+                            <label>Guardian Email </label>
+                            <input type="text" placeholder="Guardian Email" class="form-control" readonly
+                              [value]="data.GuardiansEmail">
+                          </div>
+                        </div>
+                        <div class="col-sm-6" *ngIf="data.GuardiansPhone">
+                          <div class="form-group">
+                            <label>Guardian Mobile </label>
+                            <input type="text" placeholder="Guardian Mobile" class="form-control" readonly
+                              [value]="data.GuardiansPhone">
+                          </div>
+                        </div>
+
+                        <div class="col-sm-6" *ngIf="data.GuardianDocumentType">
+                          <div class="form-group">
+                            <label>Guardian Document Type</label>
+                            <input type="text" placeholder="GuardianeDocument Type" class="form-control" readonly
+                              [value]="data.GuardianDocumentType">
+                          </div>
+                        </div>
+                        <div class="col-sm-6" *ngIf="data.GuardianDocumentNo">
+                          <div class="form-group">
+                            <label>Guardian Document No</label>
+                            <input type="text" placeholder="Guardian DocumentNo" class="form-control" readonly
+                              [value]="data.GuardianDocumentNo">
+                          </div>
+                        </div>
+                        <div class="col-sm-12" *ngIf="data && data.GuardianAddressSameAsAccountHolder=='Yes'">
+                          <h4>Same as applicant's address</h4>
+                        </div>
+                      </div>
+                      <div class="row" *ngIf="data && data.GuardianAddressSameAsAccountHolder=='No'">
+                        <div class="col-sm-6">
+                          <div class="form-group">
+                            <label>House No </label>
+                            <input type="text" class="form-control m-0" disabled [value]="data.GuardiansAddress1"
+                              maxlength="40" placeholder="House No" />
+
+                          </div>
+                        </div>
+                        <div class="col-sm-6">
+                          <div class="form-group">
+                            <label>Street</label>
+                            <input type="text" [value]="data.GuardiansAddress2" class="form-control" disabled
+                              placeholder="Street" />
+                          </div>
+                        </div>
+                        <div class="col-sm-6">
+                          <div class="form-group">
+                            <label>Area</label>
+                            <input type="text" [value]="data.GuardiansAddress3" class="form-control" disabled
+                              placeholder="Area" />
+                          </div>
+                        </div>
+                        <div class="col-sm-6">
+                          <div class="form-group">
+                            <label>State </label>
+                            <input type="text" [value]="data.GuardianState" class="form-control" disabled
+                              placeholder="State" />
+                          </div>
+                        </div>
+                        <div class="col-sm-6">
+                          <div class="form-group">
+                            <label for="first_name">City </label>
+                            <input type="text" [value]="data.GuardianCity" class="form-control" disabled
+                              placeholder="City" />
+                          </div>
+                        </div>
+                        <div class="col-sm-6">
+                          <div class="form-group">
+                            <label for="first_name">PIN CODE </label>
+                            <input type="text" [value]="data.GuardianPinCode" class="form-control" disabled
+                              placeholder="PIN CODE" />
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </ng-container>
+
+
+
+              </div>
+              <div class="row">
+                <div class="col-sm-3" *ngIf="!getAdditionalData.length">
+                  <div class="form-group">
+                    <label>Consent Nominee </label>
+                    <input type="text" value="No" class="form-control" disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+                <div class="col-sm-3 text-14">
+                  <p>Customer Name</p>
+                  <strong class="text-14">{{getData.CustomerName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.EsignName">
+                  <p>Esign Name</p>
+                  <strong class="text-14">{{getData.EsignName}}</strong>
+                </div>
+                <div class="col-sm-3">
+                  <p>eSigned PDF</p>
+                  <a (click)="CRS.getKycDocuments(getData.AddonsSignedForm, 'MF')" href="javascript:void(0)">
+                    <img class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                  </a>
+                </div>
+
+              </div>
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="type == 'Account Closure'">
+              <h3>Account Closure</h3>
+              <div class="row">
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label>Account Selection</label>
+                    <input type="text" class="form-control" *ngIf="getData.AccountSelection==1" value='Trading' readonly
+                      disabled>
+                    <input type="text" class="form-control" *ngIf="getData.AccountSelection==2"
+                      value='Demat And Trading' readonly disabled>
+                    <input type="text" class="form-control" *ngIf="getData.AccountSelection==3" value='Demat' readonly
+                      disabled>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.DepositoryType">
+                  <div class="form-group">
+                    <label>Depository Type</label>
+                    <input type="text" class="form-control" [value]='getData.DepositoryType' readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.TransferDPId">
+                  <div class="form-group">
+                    <label>Transfer DP ID</label>
+                    <input type="text" class="form-control" [value]='getData.TransferDPId' readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.TransferClientId">
+                  <div class="form-group">
+                    <label>Transfer Client ID</label>
+                    <input type="text" class="form-control" [value]='getData.TransferClientId' readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.IsHolding">
+                  <div class="form-group">
+                    <label>Is Holding</label>
+                    <input type="text" class="form-control" [value]='getData.IsHolding' readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label>Account Close Reason</label>
+                    <textarea class="form-control" rows="3" [value]='getData.ClosureReason' readonly></textarea>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.AddonsDocumentPath">
+                  <div class="form-group">
+                    <label class="d-block" for="">Document </label>
+                    <a  (click)="CRS.getKycDocuments(getData.AddonsDocumentPath, '')" href="javascript:void(0)">
+                      <img class="thumbnail" *ngIf="!accountCloserPdf" src="/assets/images/image-thumbnil.svg"
+                        width="30">
+
+                      <img *ngIf="accountCloserPdf" class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                    </a>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.IncomeProofPath">
+                  <div class="form-group">
+                    <label class="d-block" for="">Signature </label>
+                    <img (click)="CRS.getKycDocuments(getData.IncomeProofPath, '')" class="thumbnail"
+                      src="/assets/images/image-thumbnil.svg" width="30">
+                  </div>
+                </div>
+
+              </div>
+              <div class="row mt-3 text-14">
+                <div class="col-sm-3">
+                  <p>Customer Name</p>
+                  <strong>{{getData.CustomerName}}</strong>
+                </div>
+                <div class="col-sm-3" *ngIf="getData.EsignName">
+                  <p>Esign Name</p>
+                  <strong>{{getData.EsignName}}</strong>
+                </div>
+                <div class="col-sm-3">
+                  <p>eSigned PDF</p>
+                  <ul class="list-inline">
+                    <li class="list-inline-item">
+                      <a (click)="CRS.getKycDocuments(getData.AddonsSignedForm, 'MF')" href="javascript:void(0)">
+                        <img class="thumbnail" src="./../../../assets/images/pdf.png" width="30">
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="type == 'Exchange Opt-Out'">
+              <h3>Requested Segment Opt-out</h3>
+              <div class="row" *ngFor="let data of segmentData">
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label>Exchange Name</label>
+                    <input type="text" class="form-control" [value]="data.name" readonly disabled>
+                  </div>
+                </div>
+                <div class="col-sm-4" *ngIf="getData.DPId">
+                  <div class="form-group">
+                    <label>DPID</label>
+                    <input [value]="getData.DPId" type="text" class="form-control" readonly disabled>
+
+                  </div>
+                </div>
+                <div class="col-sm-4">
+                  <div class="form-group">
+                    <label>Reason</label>
+                    <textarea type="text" class="form-control" [value]="data.reason" readonly disabled></textarea>
+                  </div>
+                </div>
+              </div>
+              <div class="row">
+                <div class="col-sm-3">
+                  <p>Customer Name</p>
+                  <strong>{{getData.CustomerName}}</strong>
+                </div>
+
+              </div>
+              <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+                <div class="col-sm-12">
+                  <h6>Rejected Remark</h6>
+                  <p class="text-secondary">{{getData.RejectedRemark}}</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-group" [hidden]="data.Status == 'Complete' || data.Status == 'Reject'"
+              *ngIf="isActive=='Open' || isActive=='ReOpen'">
+              <button class="btn btn_form ml-0" (click)="requestStatus('Complete');">Approve</button>
+              <button class="btn btn_form" (click)="addRemark()">Reject</button>
+            </div>
+            <!-- <div class="row mt-3" *ngIf="getData.RequestStatus == 'Reject' || getData.RequestStatus == 'ReOpen'">
+            <div class="col-sm-12">
+              <h6>Rejected Remark</h6>
+              <p class="text-secondary">{{getData.RejectedRemark}}</p>
+            </div>
+          </div> -->
+          </div>
+        </form>
+
+      </div>
+      <div class="row m-0 align-items-center bg-white" *ngIf="modificationList && !searchlength">
+        <div class="col-sm-3 pagination_section">
+          <form autocomplete="off" class="form-inline m-0 text-13">
+            <label class="my-1 mr-2 text-dark text-13" for="inlineFormCustomSelectPref"> RECORDS: </label>
+            <select class="custom-select my-1 mr-sm-2 lead-select-options text-13" id="inlineFormCustomSelectPref"
+              (change)="modificationData(isActive, $event.target.value, 1)">
+              <option class="text-13" value="25">25</option>
+              <option class="text-13" value="50">50</option>
+              <option class="text-13" value="100">100</option>
+            </select>
+          </form>
+        </div>
+        <div class="pagination_section col-sm-9 text-right text-13 mb-2">
+          <pagination-controls (pageChange)="modificationData(isActive, pageSize, $event); p=$event"
+            id="page"></pagination-controls>
+        </div>
+      </div>
+      <!-- <div class="my-pagination">
+      <pagination-controls (pageChange)="p = $event" responsive="true" class="pl-0"></pagination-controls>
+    </div> -->
+
+
+      <!-- <p-dialog [(visible)]="callCustomerPopup" [modal]="true" [responsive]="true" styleClass="modal_class" [maximizable]="true" width="250">
+        {{contactPerson}}: <a [href]="'tel:' + contactNumber" >{{contactNumber}}</a>
+    </p-dialog>
+    <p-dialog [(visible)]="emailCustomerPopup" [modal]="true" [responsive]="true" styleClass="modal_class" [maximizable]="true" width="250">
+        {{contactPerson}}: <a [href]="'mailto:' + contactNumber" >{{contactEmail}}</a>
+    </p-dialog> -->
+
+    </div>
+  </div>
+</div>
+<div class="tab-slider-body" *ngIf="tabActive == 'Report'">
+
+      <div class="tab-slider-nav d-flex justify-content-between align-items-center">
+      <div>
+        <ul class="tab-slider-tabs">
+          <li class="sub-tab-slider-trigger" [ngClass]="{'active':isReport=='mReport'}"
+            (click)="isReport='mReport';resetForm()">Modification Report</li>
+          <li class="sub-tab-slider-trigger" [ngClass]="{'active':isReport=='rReport'}"
+            (click)="isReport='rReport';resetForm()">Rejection Report</li>
+        </ul>
+      </div>
+    </div>
+  <div class="btn_section report-filter-section">
+    <div class="row report-filter-row">
+      <div class="col-12 col-md-3 report-filter-field">
+        <div class="search-hero">
+          <label>Select Request Type</label>
+
+          <select class="form-control" [(ngModel)]="reportRequestType">
+            <option *ngFor="let item of CRS.reqTypeList" [value]="item.id"
+              [hidden]="item.id=='0' || item.id=='1' || item.id=='2' || item.id=='9' ">
+              {{ item.name }}
+            </option>
+          </select>
+          <span class="invalid-feedback d-block" *ngIf="!reportRequestType">Please select request type</span>
+        
+        </div>
+      </div>
+      <div class="col-12 col-md-3 report-filter-field">
+        <label for="reportFromDate">From Date</label>
+        <input id="reportFromDate" [disabled]="!reportRequestType" [max]="futureDate" type="date" class="form-control"
+          placeholder="Start Date" [(ngModel)]="frmDateReport">
+        <span class="invalid-feedback d-block" *ngIf="reportRequestType && !frmDateReport">Please select From
+          date</span>
+      </div>
+
+      <div class="col-12 col-md-3 report-filter-field">
+        <label for="reportToDate">To Date</label>
+        <input id="reportToDate" type="date" [disabled]="!frmDateReport" [max]="futureDate" [min]="frmDateReport"
+          class="form-control" placeholder="End Date" [(ngModel)]="toDateReport">
+        <span class="invalid-feedback d-block" *ngIf="frmDateReport && !toDateReport">Please select To date</span>
+      </div>
+
+      <div class="col-12 col-md-3 report-filter-field report-filter-action-column">
+        <span class="report-filter-label-spacer" aria-hidden="true">Actions</span>
+        <div class="report-filter-actions">
+          <button [disabled]="!reportRequestType || !frmDateReport || !toDateReport"
+            (click)="modificationReport(isReport=='rReport' ? 1:0,25,1);" class="btn btn_form">
+            <i class="fa fa-search" aria-hidden="true"></i>
+            Search</button>
+          <button [disabled]="!reportRequestType && !frmDateReport && !toDateReport" (click)="resetForm();"
+            class="btn btn_form">Reset</button>
+        </div>
+      </div>
+    </div>
+    <div class="downloadOptionm mt-3" *ngIf="searchByDateDataReport && isReport=='mReport'">
+      <button class="btn btn_form m-0" (click)="modificationReport(1,0,0);" type="button">Export Report</button>
+    </div>
+  </div>
+
+
+
+  <mat-toolbar class="fix_filter panel-heading" *ngIf="searchByDateDataReport && isReport=='mReport'">
+    <div class="filter_nav">
+      <div>
+        <div class="row">
+
+          <div class="col-md-2">
+            <a class="filter_content_kyc">Client Code
+            </a>
+          </div>
+          <div class="col-md-2">
+            <a class="filter_content_kyc">PAN
+            </a>
+          </div>
+          <div class="col-md-2">
+            <a class="filter_content_kyc">Medium</a>
+          </div>
+          <div class="col-md-2">
+            <a class="filter_content_kyc">Request Type</a>
+          </div>
+          <div class="col-md-2">
+            <a class="filter_content_kyc">Status</a>
+          </div>
+          <div class="col-md-2">
+            <a class="filter_content_kyc">Date/Time</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </mat-toolbar>
+
+  <div class="content_container mt-0" *ngIf="isReport=='mReport' || isReport=='rReport'">
+    <div *ngIf="!searchByDateDataReport" class="alert alert-danger">Data not found</div>
+    <div *ngIf="searchByDateDataReport">
+      <div class="bg-white expandContainer"
+        *ngFor="let data of searchByDateDataReport | paginate: {itemsPerPage: pageSize, id: 'page', currentPage: p, totalItems: pageCount };  let i = index; ">
+        <!--nf for-->
+        <div class="container-fluid">
+
+          <div class="row detial_row align-items-center">
+
+            <!-- <div class="block col-md-2">
+            {{data.CustomerName}}
+          </div> -->
+
+            <div class="block col-md-2">
+              {{data.ClientCode}}
+            </div>
+            <div class="block col-md-2">
+
+              {{data.PAN}}
+            </div>
+            <div class="block col-md-2">
+              {{data.medium}}
+            </div>
+
+            <div class="block col-md-2">
+              {{data.RequestType}}
+            </div>
+
+            <div class="block col-md-2"
+              [ngClass]="{'text-warning': data.status == 'Pending', 'text-success': data.status == 'Complete', 'text-primary': data.status == 'Open', 'text-danger': data.status == 'Reject' }">
+              {{data.status}}
+            </div>
+
+            <div class="block col-md-2">
+              {{data.RequestDate | date:'short'}}
+            </div>
+
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+    <div class="row m-0 align-items-center" *ngIf="searchByDateDataReport">
+      <div class="col-sm-3 pagination_section">
+        <form autocomplete="off" class="form-inline m-0 text-13">
+          <label class="my-1 mr-2 text-dark text-13" for="inlineFormCustomSelectPref"> RECORDS: </label>
+          <select class="custom-select my-1 mr-sm-2 lead-select-options text-13" id="inlineFormCustomSelectPref"
+            (change)="modificationReport(0, $event.target.value, 1)">
+            <option value="25">25</option>
+            <option value="50">50</option>
+            <option value="100">100</option>
+          </select>
+        </form>
+      </div>
+      <div class="pagination_section col-sm-9 text-right">
+        <pagination-controls (pageChange)="modificationReport(0,pageSize, $event); p=$event"
+          id="page"></pagination-controls>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="tab-slider-body" *ngIf="tabActive == 'mergerConsent'">
+  <div class="btn_section">
+    <div class="row">
+      <div class="col-md-9">
+        <div class="row searchDate">
+          <div class="col-md-4">
+            <label>From Date</label>
+            <input [max]="futureDate" type="date" class="form-control" placeholder="Start Date"
+              [(ngModel)]="frmDateMerger">
+          </div>
+
+          <div class="col-md-4">
+            <label>To Date</label>
+            <input type="date" [disabled]="!frmDateMerger" [max]="futureDate" [min]="frmDateMerger" class="form-control"
+              placeholder="End Date" [(ngModel)]="toDateMerger">
+
+          </div>
+
+          <div class="col-md-4">
+            <label class="d-block">&nbsp;</label>
+            <button [disabled]="!frmDateMerger || !toDateMerger" (click)="mergerConsent('fromFilter');"
+              class="btn btn_form mr-2">
+              <i class="fa fa-search" aria-hidden="true"></i>
+              Search</button>
+            <button [disabled]="!frmDateMerger && !toDateMerger" (click)="resetMergerForm();"
+              class="btn btn_form">Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="downloadOptionm mt-3" *ngIf="mergerData.length">
+      <button class="btn btn_form m-0" (click)="downloadPDF();" type="button">Export Report</button>
+    </div>
+  </div>
+  <table class="table table-striped mergerTable app-data-table" [mfData]="mergerData" #mf="mfDataTable" [mfRowsOnPage]="25">
+    <thead>
+      <tr>
+        <th style="width: 10%">
+          <mfDefaultSorter by="CustomerName">Client Code</mfDefaultSorter>
+        </th>
+        <th style="width: 10%">
+          <mfDefaultSorter by="CustomerName">Generated Date</mfDefaultSorter>
+        </th>
+        <th style="width: 10%">
+          <mfDefaultSorter by="PanNumber">Verified Date</mfDefaultSorter>
+        </th>
+        <th style="width: 10%">
+          <mfDefaultSorter by="RMName">Status</mfDefaultSorter>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let data of mf.data;let i = index">
+        <td>{{data.ClientId}}</td>
+        <td>{{data.OTPGeneratedDate | date:'short'}}</td>
+        <td>{{data.VerifiedDate | date:'short'}}</td>
+        <td><span [ngClass]="{'text-success': data.IsVerified==true , 'text-danger': data.IsVerified==false}">
+            {{data.IsVerified}} </span></td>
+      </tr>
+      <tr *ngIf="!mergerData.length">
+        <td colspan="4">
+          <div class="alert alert-danger text-center">Data not found</div>
+        </td>
+      </tr>
+
+    </tbody>
+    <tfoot>
+      <tr>
+        <td class="pagination_section" colspan="7">
+          <mfBootstrapPaginator [rowsOnPageSet]="[25,50,100,200]"></mfBootstrapPaginator>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+
+
+</div>
+
+
+
+
+
+
+
+<!-- Remark popup -->
+<p-dialog header="Add Remark" [(visible)]="enterRemark" [modal]="true" [responsive]="true" width="300" [minY]="70"
+  [maximizable]="true" [baseZIndex]="10000" [draggable]="true" [style]="{width: '500px', minWidth: '200px'}">
+  <div style="overflow-y: auto;">
+    <form autocomplete="off" [formGroup]="remarkForm">
+
+
+      <div class="form-group">
+        <label>Reject Remark</label>
+        <!-- <textarea class="form-control" formControlName="remark" [(ngModel)]="remark"></textarea> -->
+        <select class="form-control" [(ngModel)]="selectedRemark" name="remarkObj"
+          [ngModelOptions]="{ standalone: true }" (change)="onSelect($event.target.value)" required>
+          <option value="0" disabled>Select Remark</option>
+          <option *ngFor="let remarkObj of remarkData" [value]="remarkObj.RemarkId">
+            {{ remarkObj.Remark }}
+          </option>
+        </select>
+
+        <div *ngIf="showOtherInput" class="pt-40 mt-3">
+          <textarea class="form-control" (keypress)="Helper.omitSpecialChar($event)" formControlName="remark"
+            [(ngModel)]="remark" name="remark" placeholder="Enter The Rejected Reason Here"></textarea>
+
+        </div>
+      </div>
+
+      <div class="form-group">
+        <button [disabled]="(remark == '' && showOtherInput) || loader" class="btn btn_form" type="submit"
+          (click)="rejectRemark(selectedRemark)">
+          Submit 
+            <span *ngIf="loader"
+        class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+        <span class="sr-only">Loading...</span>
+        </span>
+        </button>
+      </div>
+
+
+
+
+    </form>
+  </div>
+</p-dialog>
+
+<!-- eSigned PDDF -->
+<p-dialog [(visible)]="openEsignedPDF" width="900" [modal]="true" [responsive]="true" styleClass="modal_class">
+  <p-header>
+    eSigned PDF
+  </p-header>
+  <p-scrollPanel [style]="{width: '900', height: '400px'}">
+    <!-- <pdf-viewer [src]="nomineeImgDoc" [stick-to-page]="true" [render-text]="true" style="display: block;"></pdf-viewer> -->
+    <iframe [src]="nomineeImgDoc" style="width: 100%; height: 100%;"></iframe>
+  </p-scrollPanel>
+  <p-footer>
+    <div class="text-center">
+      <a href="javascript:void(0)" (click)="downloadFile(nomineeImgDoc)" class="btn btn btn_form">Download E-Signed
+        PDF</a>
+    </div>
+  </p-footer>
+</p-dialog>
+
+
+
+
+<!-- //nomonee image -->
+<!-- segment income proof -->
+<p-dialog [(visible)]="showNomineeimg" [modal]="true" [responsive]="true" [style]="{width: '850px', minWidth: '200px'}"
+  [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+  <!-- <img  [src]="aadhar_back_image"> -->
+  <ngx-imageviewer [src]="nomineeImgDoc"></ngx-imageviewer>
+  <p-footer>
+
+  </p-footer>
+</p-dialog>

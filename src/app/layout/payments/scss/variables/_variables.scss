@@ -1,0 +1,142 @@
+//path
+$fonturl     : '../fonts';
+$imageurl    : '../images';
+
+//fonts
+$font-reg    : 'WorkSans-Regular';
+$font-med    : 'WorkSans-Medium';
+$font-semi   : 'WorkSans-SemiBold';
+$font-bold   : 'WorkSans-Bold';
+
+//variables
+$theme-color   : #4c7aec;
+$blue          : #6F25B9;
+$light-black   : #091e34;
+$black		   : #000;
+$white         : #fff;
+$green		   : #21ce99;
+$light-green   : #1DE9B6;
+$orange        : #FF8530;
+$red  		   : #FF3030;
+$light-red     : #F44236;
+$dark-blue     : #1E3756;
+$grey 		   : #878787;
+$gray-100      : #f8f9fc; 
+$heading       : #294b70;
+
+$light-brown   : #6E5F5B;
+$dark-brown    : #ED7C14;
+$grey-bg 	   : #F4F4F4;
+$border-color  : #E2E2E2;
+// $primary-corporate:#3b77ed;
+$black-secondary: #222326;
+$gray-400: #C2C5CC;
+$gray-600: #6C757D;
+$border-100  : #DFE1E5;
+$primary-blue: #4255B4;
+$background-theme-color: #112d4b;
+$background-theme-hover: #40668f;
+$active-tab: #3b77ed;
+$button-theme-gradient: linear-gradient(90deg, #4255b4, #3b77ed);
+$button-reverse-theme-gradient: linear-gradient(259deg, #3b77ed, #4255b4);
+
+// -----font-size-----
+$font-size: (
+    8: 8px,
+    9: 9px,
+    10: 10px,
+    11: 11px,
+    12: 12px,
+    13: 13px,
+    14: 14px,
+    15: 15px,
+    16: 16px,
+    17: 17px,
+    18: 18px,
+    20: 20px,
+);
+
+// -----font-weight-----
+$font-weight: (
+    200: 200,
+    300: 300,
+    400: 400,
+    500: 500,
+    600: 600,
+);
+
+// -----font-family-----
+$font-family: 'Fira Sans', sans-serif;
+
+// -----margin-----
+$m: (
+    2: 2px,
+    3: 3px,
+    4: 4px,
+    5: 5px,
+    6: 6px,
+    7: 7px,
+    8: 8px,
+    9: 9px,
+    10: 10px,
+);
+
+// -----padding-----
+$p: (
+    2: 2px,
+    3: 3px,
+    4: 4px,
+    5: 5px,
+    6: 6px,
+    7: 7px,
+    8: 8px,
+    9: 9px,
+    10: 10px,
+    15: 15px,
+    24: 24px,
+);
+
+// -----border-radius-----
+$border: (
+    4: 4px,
+    5: 5px,
+    6: 6px,
+    7: 7px,
+    8: 8px,
+    9: 9px,
+    10: 10px,
+    15: 15px,
+    20: 20px,
+    24: 24px,
+    30: 30px,
+    50: 50%,
+    100: 100%,
+);
+
+// //Fonts Family
+
+// @include font-face($font-reg , '#{$fonturl}/WorkSans-Regular', 'normal', 'normal');
+// @include font-face($font-med , '#{$fonturl}/WorkSans-Medium', 'normal', 'normal');
+// @include font-face($font-semi , '#{$fonturl}/WorkSans-SemiBold', 'normal', 'normal'); 
+// @include font-face($font-bold , '#{$fonturl}/WorkSans-Bold', 'normal', 'normal');
+// ----- Common map function -----
+
+@function font-size($key) {
+  @return map-get($font-size, $key);
+}
+
+@function font-weight($key) {
+  @return map-get($font-weight, $key);
+}
+
+@function margin($key) {
+  @return map-get($m, $key);
+}
+
+@function padding($key) {
+  @return map-get($p, $key);
+}
+
+@function border($key) {
+  @return map-get($border, $key);
+}

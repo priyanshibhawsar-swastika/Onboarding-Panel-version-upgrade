@@ -1,0 +1,1013 @@
+<div class="scrolling_top review-card" *ngIf="user=='KYC'">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">DOCUMENT VERIFICATION</span>
+      <h2>Document upload</h2>
+      <p>Review each uploaded document and verification detail.</p>
+    </div>
+  </div>
+
+  <div class="rectangle d-none">
+    <div class="status" *ngIf="aadhar_front==null || aadhar_back==null">.</div>
+    <div class="status_changed" *ngIf="aadhar_front!=null && aadhar_back!=null">.</div>
+    <div class="feild">Aadhaar Card</div>
+    <div class="image_feild">
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '29',false, 'Aadhaar Card')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(29)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+        (click)="openRemark(content_remark,'29',true, 'Aadhaar Card')"><i class="fa fa-times-circle-o"
+          [ngClass]="getSidebarClassRejected(29)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+        <i class="fa fa-check-circle-o" aria-hidden="true" (click)="CRMS.resolveRemark(29, customerDetails.eKycId)"
+          [ngClass]="getSidebarAccepted(29)"></i>
+      </div>
+    </div>
+    <div class="add"><img src="/assets/images/xpand.png" (click)="openContent(1)" [hidden]="layoutId==1">
+      <div class="minus" *ngIf="layoutId==1" (click)="layoutId=-1"></div>
+    </div>
+  </div>
+
+  <div class="openBase" *ngIf="layoutId==1 ">
+    <div class="upload_data">
+      <div class="upload">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <label for="file-input">
+                <img *ngIf="aadhar_front==null && digiAadhar ==null" id="imgurl1" height="40"
+                  src="/assets/images/upload.png">
+                <img *ngIf="aadhar_front !=null && aadhar_type_front!='pdf'" id="imgurl1"
+                  src="/assets/images/image-thumbnil.svg" height="40">
+                <img *ngIf="aadhar_front !=null && aadhar_type_front=='pdf'" id="imgurl1" src="/assets/images/pdf.png"
+                  height="25">
+
+                <a (click)="CRS.getKycDocumentsNew(digiAadhar, 'KYC',customerDetails.eKycId)" href="javascript:void(0)"
+                  *ngIf="digiAadhar !==null && customerDetails.IsDigiLockerStatus">
+                  <img id="imgurl1" src="/assets/images/pdf.png" height="25">
+                </a>
+
+              </label>
+              <input id="file-input" (click)="CRS.getKycDocumentsNew(aadhar_front, 'KYC',customerDetails.eKycId)" />
+            </div>
+            <input id="imgDoc1" type="text" hidden />
+            <h6 *ngIf="!url1==true" class="font_u">Aadhaar Front</h6>
+          </div>
+          <div class="li_ol">
+            <p>The following details must be clearly visible : </p>
+            <ol class="details">
+              <li>Name</li>
+              <li>Date of Birth</li>
+              <li>Gender</li>
+              <li>Aadhaar number</li>
+              <li>Photograph</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="upload">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <label for="file-input-1">
+                <img *ngIf="aadhar_back==null" id="imgurl2" height="40" src="/assets/images/upload.png">
+                <img *ngIf="aadhar_back!=null && aadhar_type_back!='pdf'" id="imgurl2"
+                  src="/assets/images/image-thumbnil.svg" height="40">
+                <img *ngIf="aadhar_back!=null && aadhar_type_back=='pdf'" id="imgurl2" src="/assets/images/pdf.png"
+                  height="25">
+              </label>
+
+              <input id="file-input-1" *ngIf="aadhar_type_back!='pdf'"
+                (click)="CRS.getKycDocumentsNew(aadhar_back, 'KYC',customerDetails.eKycId)">
+            </div>
+            <input id="imgDoc2" type="text" hidden />
+            <h6 *ngIf="!url2==true" class="font_u">Aadhaar Back</h6>
+          </div>
+          <div class="li_ol">
+            <p>The following details must be clearly visible : </p>
+            <ol class="details">
+              <li>Address</li>
+              <li>Aadhaar number</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn doc" (click)="layoutId=2;scroll(two)">NEXT <img class="img-fluid" src="/assets/images/arrow.png"></button>
+  </div>
+  <!-- End-Aadhaar-Card-Sections -->
+
+
+
+  <div class="rectangle" [hidden]="!isPancard">
+    <div class="status" *ngIf="Pan==null">.</div>
+    <div class="status_changed" *ngIf="Pan!=null">.</div>
+    <div class="feild">Pan Card</div>
+    <div class="image_feild">
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '30',false, 'Pan Card')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(30)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+        (click)="openRemark(content_remark,'30',true, 'Pan Card')"><i class="fa fa-times-circle-o"
+          [ngClass]="getSidebarClassRejected(30)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+        <i class="fa fa-check-circle-o" aria-hidden="true" (click)="CRMS.resolveRemark(30, customerDetails.eKycId)"
+          [ngClass]="getSidebarAccepted(30)"></i>
+      </div>
+    </div>
+    <div class="add"><img src="/assets/images/xpand.png" (click)="openContent(2)" [hidden]="layoutId==2">
+      <div class="minus" *ngIf="layoutId==2" (click)="layoutId=-2"></div>
+    </div>
+  </div>
+
+  <!-- Start-Pan-Card-Sections -->
+  <div class="openBase" *ngIf="layoutId==2" #two>
+    <div class="upload_data_pan">
+      <div class="upload upload_center">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <label for="file-input-3" [hidden]="Pan!=null && pan_extension == 'pdf'">
+                <img *ngIf="Pan==null" id="imgurl3" height="40" src="/assets/images/upload.png">
+                <img *ngIf="Pan!=null && pan_extension != 'pdf'" id="imgurl3" src="/assets/images/image-thumbnil.svg"
+                  height="40">
+                <img *ngIf="Pan!=null && pan_extension == 'pdf'"
+                  (click)="CRS.getKycDocumentsNew(Pan, 'KYC',customerDetails.eKycId)" id="imgurl3"
+                  src="/assets/images/pdf.png" height="25">
+              </label>
+
+              <input id="file-input-3" (click)="CRS.getKycDocumentsNew(Pan, 'KYC',customerDetails.eKycId)">
+              <label *ngIf="Pan!=null && pan_extension == 'pdf'">
+                <img (click)="CRS.getKycDocumentsNew(Pan, 'KYC',customerDetails.eKycId)" id="imgurl3"
+                  src="/assets/images/pdf.png" height="25">
+              </label>
+
+            </div>
+            <input id="imgDoc3" type="text" hidden />
+            <h6 *ngIf="!url3 ==true" class="font_u">Pan Front </h6>
+          </div>
+          <div class="li_ol">
+            <p>The following details must be clearly visible :</p>
+            <ol class="details">
+              <li>Name</li>
+              <li>Date of Birth</li>
+              <li>Gender</li>
+              <li>Aadhaar number</li>
+              <li>Photograph</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </div>
+    <button class="btn doc" [scrollTo]="three" *ngIf="!leadDetail.isReKra"
+      (click)="layoutId= (customerBankDetails.isPennyDrop && bankDetails.PennyDropNameMatchingStatus) ? 4 : 3;scroll((customerBankDetails.isPennyDrop && bankDetails.PennyDropNameMatchingStatus) ? four : three)">NEXT
+      <img class="img-fluid" src="/assets/images/arrow.png"></button>
+    <button class="btn doc" *ngIf="leadDetail.isReKra" [scrollTo]="four" (click)="layoutId=4;scroll(four)">NEXT <img
+        class="img-fluid" src="/assets/images/arrow.png" (click)="layoutId=4"></button>
+  </div>
+  <!-- End-Pan-Card-Sections -->
+  <div class="rectangle"
+    [hidden]="leadDetail.isReKra || (customerBankDetails.isPennyDrop && bankDetails.PennyDropNameMatchingStatus) && !pennyDropRejected && getSidebarClassRejected(31)!='closeTrue'">
+    <div class="status_changed"
+      *ngIf="Bank_Statement!=null || (ITR!=null && Cancelled_Cheque!=null) || (Salary_Slip!=null && Cancelled_Cheque!=null) || Cancelled_Cheque!=null || (customerBankDetails.isPennyDrop && !bankDetails.PennyDropNameMatchingStatus)">
+      .</div>
+    <div class="status" [hidden]="customerBankDetails.isPennyDrop && !bankDetails.PennyDropNameMatchingStatus"
+      *ngIf="Bank_Statement==null && (ITR==null && Cancelled_Cheque==null) && (Salary_Slip==null && Cancelled_Cheque==null) && Cancelled_Cheque==null">
+      .</div>
+    <div class="feild">Bank Proof
+
+    </div>
+    <div class="image_feild" *ngIf="customerDetails.statusId==2">
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '31',false, 'Bank Proof')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(31)" aria-hidden="true"></i></div>
+    </div>
+    <div class="image_feild" [hidden]="customerDetails.statusId==2">
+
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '31',false, 'Bank Proof')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(31)" aria-hidden="true"></i></div>
+
+      <div class="rit_icon_section close_icon"
+        [hidden]="customerDetails.status=='Authorized' || customerDetails.status=='ReadyToDispatch' || customerDetails.status=='Dispatched'"
+        (click)="openRemark(content_remark,'31',true, 'Bank Proof')">
+        <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(31)" aria-hidden="true"></i>
+      </div>
+
+      <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+        <i class="fa fa-check-circle-o" aria-hidden="true" (click)="CRMS.resolveRemark(31, customerDetails.eKycId)"
+          [ngClass]="getSidebarAccepted(31)"></i>
+      </div>
+
+    </div>
+    <div class="add"><img src="/assets/images/xpand.png" (click)="openContent(3)" [hidden]="layoutId==3">
+      <div class="minus" *ngIf="layoutId==3" (click)="layoutId=-3"></div>
+    </div>
+  </div>
+
+
+  <!-- openBaseBank -->
+  <div class="openBaseBank" *ngIf="layoutId==3" #three>
+    <div class="upload_data_pan w-100">
+      <fieldset class="form-group toogle_button">
+        <legend class="toggle_css">Select & upload ONE of the following</legend>
+      </fieldset>
+      <div>
+
+        <div class="penyStatusDetail">
+          <ul class="list-unstyle m-0">
+            <li>
+              <span *ngIf="customerBankDetails.isPennyDrop">Penny drop verified</span>
+              <span *ngIf="!customerBankDetails.isPennyDrop">Penny drop not verified</span>
+            </li>
+            <li *ngIf="customerBankDetails.isPennyDrop">
+              Penny Drop Name: <span style="font-weight: bold;">{{bankDetails.PennyDropName }}
+                {{customerBankDetails.pennyDropName}}</span>
+            </li>
+            <li>
+              Name From Pan card: <span style="font-weight: bold;">{{customerDetails.customerFullName }}</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rejectPenny mb-2" [hidden]="customerDetails.statusId==2">
+          <i class="fa fa-times-circle-o mr-2" (click)="rejectPennyDrop()"
+            [ngClass]="getSidebarClassRejected(45)" aria-hidden="true"></i>
+          <i class="fa fa-check-circle-o" aria-hidden="true"
+            (click)="CRMS.resolveRemark(45, customerDetails.eKycId)" [ngClass]="getSidebarAccepted(45)"></i>
+        </div>
+
+
+
+
+        <form autocomplete="off" class="">
+          <div class="upload_data data_small">
+            <div class="upload_input">
+              <div class="center_image">
+                <fieldset class="form-group">
+                  <label class="indicate_text" for="first_name">NAME AS ON CHEQUE</label>
+                  <input type="text" class="form-control pan" [value]="customerBankDetails.accountHolderName">
+                </fieldset>
+                <fieldset class="form-group">
+                  <label class="indicate_text" for="first_name2">IFSC CODE</label>
+                  <input type="text" class="form-control pan" [value]="customerBankDetails.ifscCode">
+                </fieldset>
+                <fieldset class="form-group">
+                  <label class="indicate_text" for="first_name2">Bank Name</label>
+                  <input type="text" class="form-control pan" [value]="customerBankDetails.bankName" name="first_name">
+                </fieldset>
+                <fieldset class="form-group">
+                  <label class="indicate_text" for="first_name2">BANK A/C NUMBER</label>
+                  <input type="text" class="form-control pan" disabled [value]="customerBankDetails.accountNumber"
+                    name="first_name">
+                </fieldset>
+                <fieldset class="form-group">
+                  <label class="indicate_text" for="first_name2">MICR CODE</label>
+                  <input type="text" class="form-control pan" disabled [value]="customerBankDetails.micr"
+                    id="first_name2" name="first_name">
+                </fieldset>
+
+                <fieldset class="form-group">
+                  <label class="indicate_text" for="first_name2">BRANCH</label>
+                  <textarea type="text" class="form-control pan" disabled
+                    [value]="customerBankDetails.bankBranch"></textarea>
+                </fieldset>
+
+                <fieldset class="form-group">
+                  <label class="indicate_text" for="first_name2">CITY</label>
+                  <input type="text" class="form-control pan" disabled [value]="city">
+                </fieldset>
+              </div>
+            </div>
+
+            <div class="upload upload_mobile">
+              <div class="center_image" *ngIf="Bank_Statement">
+
+                <div class="upload_img_box">
+                  <div class="image-upload">
+                    <label for="file-input-4">
+                      <img *ngIf="Bank_Statement && !addincomePFD" height="40" src="/assets/images/image-thumbnil.svg"
+                        height="40">
+                      <img *ngIf="addincomePFD" src="/assets/images/pdf.png" height="25">
+                    </label>
+                    <input id="file-input-4"
+                      (click)="CRS.getKycDocumentsNew(Bank_Statement, 'KYC',customerDetails.eKycId)">
+
+                  </div>
+                  <input id="imgDoc4" type="text" hidden />
+
+                  <h6 *ngIf="!url4==true" class="font_u">Upload Bank Statement</h6>
+                </div>
+
+
+                <div class="li_ol">
+                  <p>The following details must be clearly visible :</p>
+                  <ol class="details">
+                    <li>Average balance must be greater than ₹ XXXXX</li>
+                    <li>Please upload statement of previous 3 months</li>
+                    <li>Name</li>
+                    <li>Date of Birth</li>
+                    <li>Gender</li>
+                    <li>Aadhaar number</li>
+                    <li>Photograph</li>
+
+                  </ol>
+                </div>
+              </div>
+
+              <div class="center_image" *ngIf="Cancelled_Cheque!=null">
+                <div class="upload_img_box">
+                  <div class="image-upload">
+                    <label for="file-input-6">
+                      <img *ngIf="Cancelled_Cheque==null" id="imgurl6" height="40" src="/assets/images/upload.png">
+                      <img *ngIf="Cancelled_Cheque!=null && cheque_extention != 'pdf'" id="imgurl6"
+                        src="/assets/images/image-thumbnil" height="40">
+                      <img *ngIf="Cancelled_Cheque!=null && cheque_extention == 'pdf'" id="imgurl6"
+                        src="/assets/images/pdf.png" height="25">
+                    </label>
+                    <input id="file-input-6"
+                      (click)="CRS.getKycDocumentsNew(Cancelled_Cheque, 'KYC', customerDetails.eKycId)">
+                  </div>
+                  <input id="imgDoc6" type="text" hidden />
+
+                  <h6 *ngIf="!url6==true" class="font_u">
+                    Upload Cancelled Cheque</h6>
+                </div>
+                <br>
+                <div class="li_ol">
+                  <p>Upload a scan or photo of a cancelled cheque of the bank account you want to link</p>
+                </div>
+              </div>
+              <div class="center_image" *ngIf="ITR!=null">
+                <div class="upload_img_box">
+                  <div class="image-upload">
+                    <label for="file-input-5">
+                      <img *ngIf="ITR==null" id="imgurl5" height="40" src="/assets/images/upload.png">
+                      <img *ngIf="ITR!=null && itr_extention != 'pdf'" id="imgurl5"
+                        src="/assets/images/image-thumbnil.svg" height="40">
+                      <img *ngIf="ITR!=null && itr_extention == 'pdf'" id="imgurl5" src="/assets/images/pdf.png"
+                        height="25">
+                    </label>
+                    <input id="file-input-5" (click)="CRS.getKycDocumentsNew(ITR, 'KYC',customerDetails.eKycId)">
+                  </div>
+                  <input id="imgDoc5" type="text" hidden />
+                  <h6 *ngIf="!url1==true" class="font_u">
+                    Upload Income Tax Return</h6>
+                </div>
+                <br>
+                <div class="li_ol">
+                  <ul>
+                    <li>Please attach your latest ITR</li>
+                    <li>The following details must be clearly visible:
+                      <ol>
+                        <li>Name</li>
+                        <li>PAN No.</li>
+                        <li>Date</li>
+                        <li>Numbers in ITR calculation</li>
+                      </ol>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+
+          </div>
+        </form>
+      </div>
+
+
+
+
+      <button class="btn doc" [scrollTo]="four" (click)="layoutId=4;scroll(four)">NEXT <img
+          class="img-fluid" src="/assets/images/arrow.png" (click)="layoutId=4"></button>
+    </div>
+  </div>
+
+  <!--inividual ipv start-->
+  <div class="rectangle">
+    <div class="status" *ngIf="!ipvResponse.physicalPath">.</div>
+    <div class="status_changed" *ngIf="ipvResponse.physicalPath">.</div>
+    <div class="feild">Verification <small class="text-warning">(Verification required)</small>
+    </div>
+    <div class="image_feild" *ngIf="customerDetails.statusId==2">
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '33',false, 'Verification')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(33)" aria-hidden="true"></i></div>
+    </div>
+    <div class="image_feild" [hidden]="customerDetails.statusId==2">
+
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '39',false, 'Verification')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(39)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+        (click)="openRemark(content_remark,'39',true, 'Verification')"><i class="fa fa-times-circle-o"
+          [ngClass]="getSidebarClassRejected(39)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+        <i class="fa fa-check-circle-o" aria-hidden="true" (click)="CRMS.resolveRemark(39, customerDetails.eKycId)"
+          [ngClass]="getSidebarAccepted(39)"></i>
+      </div>
+    </div>
+    <div class="add"><img src="/assets/images/xpand.png" (click)="openContent(4)" [hidden]="layoutId==4">
+      <div class="minus" *ngIf="layoutId==4" (click)="layoutId=-4"></div>
+    </div>
+  </div>
+
+  <div class="openBase" *ngIf="layoutId==4" #four>
+    <div class="upload_data_pan w-100">
+      <!--individual-ipv-->
+      <div class="upload" *ngIf="photo!=null">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <label for="file-input-9">
+                <img *ngIf="photo==null" id="imgurl9" height="40" src="/assets/images/upload.png">
+                <img *ngIf="photo!=null" src="/assets/images/image-thumbnil.svg" height="40">
+              </label>
+              <input id="file-input-9" (click)="CRS.getKycDocumentsNew(photo, 'KYC',customerDetails.eKycId)">
+            </div>
+
+            <input id="imgDoc9" type="text" hidden />
+            <h6 *ngIf="!url9==true" class="font_u">Photo/Selfie </h6>
+          </div>
+
+          <div class="image_feild" *ngIf="customerDetails.statusId==2">
+            <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '33',false, 'Photo/Selfie')">
+              <i class="fa fa-comment-o" [ngClass]="getSidebarClass(33)" aria-hidden="true"></i></div>
+          </div>
+          <div class="image_feild" [hidden]="customerDetails.statusId==2">
+            <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '33',false, 'Photo/Selfie')">
+              <i class="fa fa-comment-o" [ngClass]="getSidebarClass(33)" aria-hidden="true"></i></div>
+            <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+              (click)="openRemark(content_remark,'33',true, 'Photo/Selfie')"><i class="fa fa-times-circle-o"
+                [ngClass]="getSidebarClassRejected(33)" aria-hidden="true"></i></div>
+            <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+              <i class="fa fa-check-circle-o" aria-hidden="true"
+                (click)="CRMS.resolveRemark(33, customerDetails.eKycId)" [ngClass]="getSidebarAccepted(33)"></i>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <div class="upload" *ngIf="PhotoVerification!=null">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <label for="file-input-16">
+                <img *ngIf="PhotoVerification==null" id="imgurl16" height="40" src="/assets/images/upload.png">
+                <img *ngIf="PhotoVerification!=null" src="/assets/images/image-thumbnil.svg" height="40">
+              </label>
+              <input id="file-input-16"
+                (click)="CRS.getKycDocumentsNew(PhotoVerification, 'KYC',customerDetails.eKycId)">
+            </div>
+
+            <input id="imgDoc16" type="text" hidden />
+            <h6 *ngIf="!url16==true" class="font_u">Photo Verification</h6>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="upload" *ngIf="customerDetails.isDigioIPV || (!customerDetails.isDigioIPV && videoUrl)">
+        <!-- <p>Video From <span *ngIf="customerDetails.isDigioIPV">Digio</span> <span
+            *ngIf="!customerDetails.isDigioIPV && videoUrl">Manual</span> (IPV)</p> -->
+        <div class="center_image">
+          <div class="image-upload text-left">
+            <!-- <label for="file-input-16">      -->
+            <label>
+              <img (click)="CRS.getKycDocumentsNew(videoUrl, 'KYC',customerDetails.eKycId)"
+                *ngIf="ipvResponse.extension == 'png' || ipvResponse.extension == 'jpg' || ipvResponse.extension == 'jpeg'"
+                src="/assets/images/image-thumbnil.svg" height="40">
+            </label>
+
+            <label for="file-input-12" class="mr-2"
+              *ngIf="ipvResponse.extension != 'png' && ipvResponse.extension != 'jpg' && ipvResponse.extension != 'jpeg'">
+              <img id="imgurl12" height="40" src="/assets/images/video.png" title="View Video">
+            </label>
+            <input id="file-input-12" (click)="CRS.getKycDocumentsNew(videoUrl, 'KYC',customerDetails.eKycId)">
+            <input id="imgDoc9" type="text" hidden />
+            <h6 class="font_u">verification <span *ngIf="customerDetails.isDigioIPV">Details</span> </h6>
+            <ul class="text-left p-0" *ngIf="customerDetails.isDigioIPV">
+              <li>
+                <strong>Latitude:</strong> <span class="ml-1">{{ ipvResponse.latitude }}</span>
+              </li>
+              <li>
+                <strong>Longitude:</strong> <span class="ml-1">{{ ipvResponse.longitude }}</span>
+              </li>
+              <li *ngIf="ipvResponse.ipvCountry">
+                <strong>Country Name:</strong> <span class="ml-1">{{ ipvResponse.ipvCountry }}</span>
+              </li>
+            </ul>
+          </div>
+          <div class="image_feild" style="float: left;" *ngIf="customerDetails.statusId==2">
+            <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '39',false, 'verification')">
+              <i class="fa fa-comment-o" [ngClass]="getSidebarClass(39)" aria-hidden="true"></i></div>
+          </div>
+          <div class="image_feild" style="float: left;" [hidden]="customerDetails.statusId==2">
+            <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '39',false, 'verification')">
+              <i class="fa fa-comment-o" [ngClass]="getSidebarClass(39)" aria-hidden="true"></i></div>
+            <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+              (click)="openRemark(content_remark,'39',true, 'verification')"><i class="fa fa-times-circle-o"
+                [ngClass]="getSidebarClassRejected(39)" aria-hidden="true"></i></div>
+            <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+              <i class="fa fa-check-circle-o" aria-hidden="true"
+                (click)="CRMS.resolveRemark(39, customerDetails.eKycId)" [ngClass]="getSidebarAccepted(39)"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+
+
+      <!--kra doc-->
+      <div class="upload" *ngIf="customerBankDetails.isKRA">
+        <div class="center_image">
+          <div class="image-upload text-left">
+            <!-- <label for="file-input-16">      -->
+            <a (click)="CRS.getKycDocumentsNew(kradoc, 'KYC',customerDetails.eKycId)" href="javascript:void(0)">
+              <img id="imgurl3" src="/assets/images/pdf.png" height="40">
+            </a>
+            <input id="imgDoc9" type="text" hidden />
+            <h6 class="font_u">KRA <span class="ng-star-inserted">Documents</span></h6>
+          </div>
+
+
+        </div>
+      </div>
+
+
+
+
+    </div>
+    <button class="btn doc" (click)="layoutId= leadDetail.AccountType=='MINOR' ? 8 : 5;scroll(leadDetail.AccountType=='MINOR' ? eight : five)">NEXT <img class="img-fluid" src="/assets/images/arrow.png"
+        ></button>
+  </div>
+
+  <!--inividual ipv start end-->
+
+  
+  <!--guardian ipv start-->
+  <div class="rectangle" *ngIf="leadDetail.AccountType=='MINOR'">
+    <div class="status" *ngIf="!ipvResponse.physicalPath">.</div>
+    <div class="status_changed" *ngIf="ipvResponse.physicalPath">.</div>
+    <div class="feild">Guardian Verification <small class="text-warning">(Verification required)</small>
+    </div>
+    <div class="image_feild" *ngIf="customerDetails.statusId==2">
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '100',false, 'Guardian IPV')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(100)" aria-hidden="true"></i></div>
+    </div>
+    <div class="image_feild" [hidden]="customerDetails.statusId==2">
+
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '100',false, 'Guardian IPV')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(100)" aria-hidden="true"></i></div>
+
+      <div class="rit_icon_section close_icon"
+        [hidden]="customerDetails.status=='Authorized' || customerDetails.status=='ReadyToDispatch' || customerDetails.status=='Dispatched'"
+        (click)="openRemark(content_remark,'100',true, 'Guardian IPV')">
+        <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(100)" aria-hidden="true"></i>
+      </div>
+
+      <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+        <i class="fa fa-check-circle-o" aria-hidden="true" (click)="CRMS.resolveRemark(100, customerDetails.eKycId)"
+          [ngClass]="getSidebarAccepted(100)"></i>
+      </div>
+
+    </div>
+    <div class="add"><img src="/assets/images/xpand.png" (click)="openContent(8)" [hidden]="layoutId==8">
+      <div class="minus" *ngIf="layoutId==8" (click)="layoutId=-8"></div>
+    </div>
+  </div>
+
+  <div class="openBase" *ngIf="layoutId==8" #eight>
+    <div class="upload_data_pan w-100">
+
+      <ng-container >
+      <div class="upload">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <label for="guardianPhoto">
+                <img *ngIf="guardianPhoto" src="/assets/images/image-thumbnil.svg" height="40">
+              </label>
+              <input id="guardianPhoto" (click)="CRS.getKycDocumentsNew(guardianPhoto, 'KYC',customerDetails.eKycId)">
+            </div>
+
+            <input id="imgDoc9" type="text" hidden />
+            <h6 *ngIf="!url9==true" class="font_u">Photo/Selfie </h6>
+          </div>
+
+          <div class="image_feild" *ngIf="customerDetails.statusId==2">
+            <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '99',false, 'Photo/Selfie')">
+              <i class="fa fa-comment-o" [ngClass]="getSidebarClass(99)" aria-hidden="true"></i></div>
+          </div>
+          <div class="image_feild" [hidden]="customerDetails.statusId==2">
+            <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '99',false, 'Photo/Selfie')">
+              <i class="fa fa-comment-o" [ngClass]="getSidebarClass(99)" aria-hidden="true"></i></div>
+            <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+              (click)="openRemark(content_remark,'99',true, 'Photo/Selfie')"><i class="fa fa-times-circle-o"
+                [ngClass]="getSidebarClassRejected(99)" aria-hidden="true"></i></div>
+            <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+              <i class="fa fa-check-circle-o" aria-hidden="true"
+                (click)="CRMS.resolveRemark(99, customerDetails.eKycId)" [ngClass]="getSidebarAccepted(99)"></i>
+            </div>
+          </div>
+
+
+        </div>
+      </div>
+
+
+      <div class="upload" *ngIf="PhotoVerification!=null">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <label for="file-input-16">
+                <img *ngIf="PhotoVerification!=null" src="/assets/images/image-thumbnil.svg" height="40">
+              </label>
+              <input id="file-input-16"
+                (click)="CRS.getKycDocumentsNew(PhotoVerification, 'KYC',customerDetails.eKycId)">
+            </div>
+
+            <input id="imgDoc16" type="text" hidden />
+            <h6 *ngIf="!url16==true" class="font_u">Photo Verification</h6>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="upload" *ngIf="customerDetails.isDigioIPV || (!customerDetails.isDigioIPV && videoUrl)">
+        <div class="center_image">
+          <div class="image-upload text-left">
+            <label>
+              <img
+                (click)="CRS.getKycDocumentsNew(ipvResponse.guardianFileName+'.'+ipvResponse.guardianExtension, 'KYC',customerDetails.eKycId)"
+                *ngIf="ipvResponse.extension == 'png' || ipvResponse.extension == 'jpg' || ipvResponse.extension == 'jpeg'"
+                src="/assets/images/image-thumbnil.svg" height="40">
+            </label>
+
+            <label for="file-input-12" class="mr-2"
+              *ngIf="ipvResponse.extension != 'png' && ipvResponse.extension != 'jpg' && ipvResponse.extension != 'jpeg'">
+              <img id="imgurl12" height="40" src="/assets/images/video.png" title="View Video">
+            </label>
+            <input id="file-input-12"
+              (click)="CRS.getKycDocumentsNew(ipvResponse.guardianFileName+'.'+ipvResponse.guardianExtension, 'KYC',customerDetails.eKycId)">
+            <input id="imgDoc9" type="text" hidden />
+            <h6 class="font_u">verification <span *ngIf="customerDetails.isDigioIPV">Details</span> </h6>
+            <ul class="text-left p-0" *ngIf="customerDetails.isDigioIPV">
+              <li>
+                <strong>Latitude:</strong> <span class="ml-1">{{ ipvResponse.guardianLatitude }}</span>
+              </li>
+              <li>
+                <strong>Longitude:</strong> <span class="ml-1">{{ ipvResponse.guardianLongitude }}</span>
+              </li>
+              <li *ngIf="ipvResponse.guardianIPVCountry">
+                <strong>Country Name:</strong> <span class="ml-1">{{ ipvResponse.guardianIPVCountry }}</span>
+              </li>
+            </ul>
+          </div>
+          <div class="image_feild" style="float: left;" *ngIf="customerDetails.statusId==2">
+            <div class="rit_icon_section comment_icon"
+              (click)="openRemark(content_remark, '100',false, 'verification')"><i class="fa fa-comment-o"
+                [ngClass]="getSidebarClass(100)" aria-hidden="true"></i></div>
+          </div>
+          <div class="image_feild" style="float: left;" [hidden]="customerDetails.statusId==2">
+            <div class="rit_icon_section comment_icon"
+              (click)="openRemark(content_remark, '100',false, 'verification')"><i class="fa fa-comment-o"
+                [ngClass]="getSidebarClass(100)" aria-hidden="true"></i></div>
+            <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+              (click)="openRemark(content_remark,'100',true, 'verification')"><i class="fa fa-times-circle-o"
+                [ngClass]="getSidebarClassRejected(100)" aria-hidden="true"></i></div>
+            <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+              <i class="fa fa-check-circle-o" aria-hidden="true"
+                (click)="CRMS.resolveRemark(100, customerDetails.eKycId)" [ngClass]="getSidebarAccepted(100)"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+      <!--Minor ipv end-->
+
+      <!--kra doc-->
+      <div class="upload" *ngIf="bankDetails.isKRA && !leadDetail.isReKra && !leadDetail.isReEkyc">
+        <div class="center_image">
+          <div class="image-upload text-left">
+            <!-- <label for="file-input-16">      -->
+            <a (click)="CRS.getKycDocumentsNew(kradoc, 'KYC',customerDetails.eKycId)" href="javascript:void(0)">
+              <img id="imgurl3" src="/assets/images/pdf.png" height="40">
+            </a>
+            <input id="imgDoc9" type="text" hidden />
+            <h6 class="font_u">KRA <span class="ng-star-inserted">Documents</span></h6>
+          </div>
+
+
+        </div>
+      </div>
+
+
+
+
+    </div>
+    <button class="btn doc" (click)="layoutId=5;scroll(five)">NEXT <img class="img-fluid" src="/assets/images/arrow.png"
+        (click)="layoutId=4"></button>
+  </div>
+
+  <!--minor ipv  end-->
+
+  <div class="rectangle">
+    <div class="status" *ngIf="Signature==null">.</div>
+    <div class="status_changed" *ngIf="Signature!=null">.</div>
+    <div class="feild">Signature</div>
+    <div class="image_feild" *ngIf="customerDetails.statusId==2">
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '32',false, 'Signature')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(32)" aria-hidden="true"></i></div>
+    </div>
+    <div class="image_feild" [hidden]="customerDetails.statusId==2">
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '32',false, 'Signature')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(32)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+        (click)="openRemark(content_remark,'32',true, 'Signature')"><i class="fa fa-times-circle-o"
+          [ngClass]="getSidebarClassRejected(32)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+        <i class="fa fa-check-circle-o" aria-hidden="true" (click)="CRMS.resolveRemark(32, customerDetails.eKycId)"
+          [ngClass]="getSidebarAccepted(32)"></i>
+      </div>
+    </div>
+    <div class="add"><img src="/assets/images/xpand.png" (click)="openContent(5)" [hidden]="layoutId==5">
+      <div class="minus" *ngIf="layoutId==5" (click)="layoutId=-5"></div>
+    </div>
+  </div>
+  <div class="openBase" *ngIf="layoutId==5" #five>
+    <div class="upload_data_pan w-100">
+      <div class="upload upload_center">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <a href="javascript:void(0)" (click)="CRS.getKycDocumentsNew(Pan, 'KYC',customerDetails.eKycId)"
+                *ngIf="Pan!=null && pan_extension != 'pdf'">
+                <img id="imgurl3" src="/assets/images/image-thumbnil.svg" height="40">
+              </a>
+            </div>
+
+            <h6 class="font_u">PAN Card</h6>
+          </div>
+          <div class="li_ol">
+            <ul class="padding-0">
+              <li>Signature should match the one on PAN card</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="upload upload_center">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <label for="file-input-9">
+                <img *ngIf="Signature==null" id="imgurl9" height="40" src="/assets/images/upload.png">
+                <img *ngIf="Signature!=null" src="/assets/images/image-thumbnil.svg" height="40">
+
+              </label>
+              <input id="file-input-9" *ngIf="Signature"
+                (click)="CRS.getKycDocumentsNew(Signature, 'KYC',customerDetails.eKycId)">
+            </div>
+            <input id="imgDoc9" type="text" hidden />
+            <h6 *ngIf="!url9==true" class="font_u">Signature</h6>
+          </div>
+          <div class="li_ol">
+            <ul class="padding-0">
+              <li>Please sign on a plain white paper with blue or black pen.</li>
+              <li>Signature should match the one on PAN card</li>
+            </ul>
+          </div>
+          <!-- <div class="col-md-12 text-right">
+            <button class="btn docbank"  (click)="layoutId=6">NEXT <img src="/assets/images/arrow.png"></button>
+            </div> -->
+        </div>
+      </div>
+
+
+
+
+    </div>
+
+    <div>
+      <button class="btn doc" *ngIf="!leadDetail.isReKra"
+        [hidden]="(segment1 && (!segment2 && !segment3)) && (getSidebarClassRejected(21) != 'closeTrue')"
+        (click)="layoutId=10;scroll(six)">NEXT <img class="img-fluid" src="/assets/images/arrow.png"></button>
+
+         <button class="btn doc" *ngIf="leadDetail.AccountType=='MINOR'"
+        (click)="layoutId=7;scroll(seven)">NEXT <img class="img-fluid" src="/assets/images/arrow.png"></button>
+    </div>
+
+  </div>
+
+
+  <!-- income Doc start -->
+  <div class="rectangle" *ngIf="!leadDetail.isReKra && leadDetail.AccountType!='MINOR'"
+    [hidden]="(segment1 && (!segment2 && !segment3)) && (getSidebarClassRejected(21) != 'closeTrue')">
+    <div class="status" *ngIf="incomeDoc==null">.</div>
+    <div class="status_changed" *ngIf="incomeDoc!=null">.</div>
+    <div class="feild">Income Proof</div>
+    <div class="image_feild" *ngIf="customerDetails.statusId==2">
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '21',false, 'Income Proof')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(21)" aria-hidden="true"></i></div>
+    </div>
+    <div class="image_feild" [hidden]="customerDetails.statusId==2">
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '21',false, 'Income Proof')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(21)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+        (click)="openRemark(content_remark,'21',true, 'Income Proof')"><i class="fa fa-times-circle-o"
+          [ngClass]="getSidebarClassRejected(21)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+        <i class="fa fa-check-circle-o" aria-hidden="true" (click)="CRMS.resolveRemark(21, customerDetails.eKycId)"
+          [ngClass]="getSidebarAccepted(21)"></i>
+      </div>
+    </div>
+    <div class="add"><img src="/assets/images/xpand.png" (click)="openContent(10)" [hidden]="layoutId==10">
+      <div class="minus" *ngIf="layoutId==10" (click)="layoutId=-10"></div>
+    </div>
+  </div>
+  <div class="openBase" *ngIf="layoutId==10" #five>
+    <div class="upload_data_pan w-100">
+      <div class="upload upload_center align-middle ">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <a (click)="CRS.getKycDocumentsNew(incomeDoc, 'KYC',customerDetails.eKycId)" href="javascript:void(0)">
+                <img id="imgurl3" src="/assets/images/image-thumbnil.svg" height="40"
+                  *ngIf="incomeDoc!=null && incomeDocExtention != 'pdf'">
+                <img id="imgurl3" src="/assets/images/pdf.png" height="40"
+                  *ngIf="incomeDoc!=null && incomeDocExtention == 'pdf'">
+              </a>
+            </div>
+
+            <h6 class="font_u">Income Proof</h6>
+          </div>
+
+          <!-- <div class="li_ol">
+            <ul class="padding-0">
+              <li>Signature should match the one on PAN card</li>
+            </ul>
+          </div> -->
+        </div>
+      </div>
+      <div class="custom-control custom-checkbox d-inline-block align-middle ">
+        <input type="checkbox" class="custom-control-input"
+          [disabled]="customerDetails.statusId==2 || customerDetails.status=='ReadyToDispatch' || customerDetails.status=='Dispatched' || disableSegment"
+          [(ngModel)]="isSegments" id="customCheck1" [attr.checked]="isSegments">
+        <label class="custom-control-label" for="customCheck1">All Segment</label>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- income Doc start End -->
+  <!--additional details-->
+  <div class="rectangle" *ngIf="leadDetail.AccountType=='MINOR'">
+    <div class="status" *ngIf="!additionalDetails">.</div>
+    <div class="status_changed" *ngIf="additionalDetails">.</div>
+    <div class="feild">Additional Documents </div>
+        <div class="image_feild" *ngIf="customerDetails.statusId==2">
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '102',false, 'Verification')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(102)" aria-hidden="true"></i></div>
+    </div>
+    <div class="image_feild" [hidden]="customerDetails.statusId==2">
+
+      <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '102',false, 'Verification')"><i
+          class="fa fa-comment-o" [ngClass]="getSidebarClass(102)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+        (click)="openRemark(content_remark,'102',true, 'Verification')"><i class="fa fa-times-circle-o"
+          [ngClass]="getSidebarClassRejected(102)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+        <i class="fa fa-check-circle-o" aria-hidden="true" (click)="CRMS.resolveRemark(102, customerDetails.eKycId)"
+          [ngClass]="getSidebarAccepted(102)"></i>
+      </div>
+    </div>
+    <div class="add"><img src="/assets/images/xpand.png" (click)="openContent(7)" [hidden]="layoutId==7">
+      <div class="minus" *ngIf="layoutId==7" (click)="layoutId=-7"></div>
+    </div>
+  </div>
+  <div class="openBase" *ngIf="layoutId==7" #seven>
+    <div class="upload_data_pan w-100">
+      <div class="upload upload_center">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <a href="javascript:void(0)"
+                (click)="CRS.getKycDocumentsNew(additionalDetails.documentUrl, 'KYC',customerDetails.eKycId)">
+                <img [src]="additionalDetails.extension == 'pdf'
+                  ? '/assets/images/pdf.png'
+                  : '/assets/images/image-thumbnil.svg'" height="40">
+              </a>
+            </div>
+
+            <h6 class="font_u">Additional Document</h6>
+          </div>
+
+        </div>
+        <div class="image_feild" *ngIf="customerDetails.statusId==2">
+          <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '102',false, 'Verification')"><i
+              class="fa fa-comment-o" [ngClass]="getSidebarClass(102)" aria-hidden="true"></i></div>
+        </div>
+        <div class="image_feild" [hidden]="customerDetails.statusId==2">
+
+          <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '102',false, 'Verification')"><i
+              class="fa fa-comment-o" [ngClass]="getSidebarClass(102)" aria-hidden="true"></i></div>
+          <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+            (click)="openRemark(content_remark,'102',true, 'Verification')"><i class="fa fa-times-circle-o"
+              [ngClass]="getSidebarClassRejected(102)" aria-hidden="true"></i></div>
+          <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+            <i class="fa fa-check-circle-o" aria-hidden="true" (click)="CRMS.resolveRemark(102, customerDetails.eKycId)"
+              [ngClass]="getSidebarAccepted(102)"></i>
+          </div>
+        </div>
+      </div>
+
+
+      <div class="upload upload_center" *ngIf="custodyDOc">
+        <div class="center_image">
+          <div class="upload_img_box">
+            <div class="image-upload">
+              <a href="javascript:void(0)"
+                (click)="CRS.getKycDocumentsNew(custodyDOc.documentUrl, 'KYC',customerDetails.eKycId)">
+                <img [src]="custodyDOc.extension == 'pdf'
+                  ? '/assets/images/pdf.png'
+                  : '/assets/images/image-thumbnil.svg'" height="40">
+              </a>
+            </div>
+            <h6 class="font_u">Custody letter</h6>
+          </div>
+
+        </div>
+        <div class="image_feild" *ngIf="customerDetails.statusId==2">
+          <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '103',false, 'Verification')"><i
+              class="fa fa-comment-o" [ngClass]="getSidebarClass(103)" aria-hidden="true"></i></div>
+        </div>
+        <div class="image_feild" [hidden]="customerDetails.statusId==2">
+
+          <div class="rit_icon_section comment_icon" (click)="openRemark(content_remark, '103',false, 'Verification')"><i
+              class="fa fa-comment-o" [ngClass]="getSidebarClass(103)" aria-hidden="true"></i></div>
+          <div class="rit_icon_section close_icon" *appAccessPermission="customerBankDetails.statusId"
+            (click)="openRemark(content_remark,'103',true, 'Verification')"><i class="fa fa-times-circle-o"
+              [ngClass]="getSidebarClassRejected(103)" aria-hidden="true"></i></div>
+          <div class="rit_icon_section rit_icon" *appAccessPermission="customerBankDetails.statusId">
+            <i class="fa fa-check-circle-o" aria-hidden="true" (click)="CRMS.resolveRemark(103, customerDetails.eKycId)"
+              [ngClass]="getSidebarAccepted(103)"></i>
+          </div>
+        </div>
+      </div>
+
+
+
+
+    </div>
+
+    <div>
+      <button class="btn doc" *ngIf="!leadDetail.isReKra"
+        [hidden]="(segment1 && (!segment2 && !segment3)) && (getSidebarClassRejected(21) != 'closeTrue')"
+        (click)="layoutId=10;scroll(six)">NEXT <img class="img-fluid" src="/assets/images/arrow.png"></button>
+    </div>
+
+  </div>
+
+
+
+
+
+
+  <!-- IsBtnStageChecked==true || -->
+  <div class="review-card__footer review-card__footer--bordered"
+    [hidden]="customerDetails.statusId==2 || customerDetails.status=='ReadyToDispatch' || customerDetails.status=='Dispatched' || customerDetails.status=='Authorized'">
+    <button [disabled]="loader" type="button" class="btn btn_form checked-btn" (click)="checked(7)">Checked
+      <span *ngIf="loader" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+        <span class="sr-only">Loading...</span>
+      </span>
+    </button>
+  </div>
+</div>
+
+<ng-template #content let-modal>
+  <img [src]="image">
+</ng-template>
+
+<p-dialog [(visible)]="uploadDocs" [modal]="true" [style]="{width: '850px', minWidth: '200px'}" [minY]="70"
+  [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+  <!-- <img [src]="image" > -->
+  <!-- <ngx-image-viewer  [src]="image" [(index)]="imageIndex"></ngx-image-viewer> -->
+  <ngx-imageviewer [src]="image"></ngx-imageviewer>
+  <p-footer>
+
+  </p-footer>
+</p-dialog>
+
+
+
+<!-- Remark Popup-->
+<app-remark #remarkModal></app-remark>
+
+<p-dialog [(visible)]="ImgPreviewModel" [modal]="true" [style]="{width: '850px', minWidth: '300px'}" [minY]="70"
+  [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+
+  <ngx-imageviewer [src]="imgPreviewURI"></ngx-imageviewer>
+  <p-footer>
+
+  </p-footer>
+</p-dialog>

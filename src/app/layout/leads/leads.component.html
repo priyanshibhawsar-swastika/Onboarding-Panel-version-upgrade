@@ -1,0 +1,104 @@
+<div class="leads text-right position-fixed">
+  <!-- <p class="text_10">INWARD LEADS</p> -->
+  <div class="d-flex justify-content-between">
+    <p class="text_14">INWARD LEADS</p>
+     <a (click)="user.userDept == 'Modification' ? getModificationNotification() : getNotification()" class="disabled" [ngClass]="{'disabled':loading}"><i style="font-family:'FontAwesome'" [ngClass]="{'loading':loading}" class="fa fa-refresh"></i></a> 
+  </div>
+  <div class="lead_fixHight a_r" [ngClass]="{'mNotify':userDept!='Modification'}"> 
+    <div  *ngFor="let notify of unassignedEKycDcs;let i=index" >
+      <ng-container *ngIf="notify.UserType == userDept">
+      <div class="card-body mt-0 shadow-sm margin_bot" *ngIf="notify.NotificationType=='Assignment'">
+        <ul class="list-unstyled">
+          <li class="text_14">{{notify.customername}}</li>
+          <li class="text_14">has submitted form</li>
+          <span class="initator">Initiator: {{notify.RMName}}</span>
+        </ul>
+        <!-- <div class="timer_count">60</div> -->
+        <div class="container text-left">
+          <!-- <div class="float-left">
+            <a class="btn button_css" (click)="AcceptReject('REJECT',notify.NotificationCenterId)">REJECT</a>
+          </div>           -->
+            <button [disabled]="acceptLoader" class="btn button_css_change" (click)="AcceptReject('ACCEPT',notify.NotificationCenterId)"> 
+              ACCEPT 
+              <span *ngIf="acceptLoader && NotificationCenterId == notify.NotificationCenterId" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+                  <span class="sr-only">Loading...</span>
+              </span>
+            </button>
+        </div>
+      </div>
+
+      <div class="ritSide_container text-left" *ngIf="notify.NotificationType=='Review' || notify.NotificationType=='eSignReview'">
+        <div class="card-body">
+          <div class="text_20_l">{{notify.customername}}</div>
+          <h6>As submitted for Review</h6>
+          <span>Initiator: {{notify.RMName}}</span>
+          <div class="container">
+            <button [disabled]="acceptLoader" class="btn button_css_change" (click)="AcceptReject('ACCEPT',notify.NotificationCenterId)">VERIFY DETAILS <span *ngIf="acceptLoader && NotificationCenterId == notify.NotificationCenterId" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+              <span class="sr-only">Loading...</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ritSide_container text-left" *ngIf="notify.NotificationType=='Dispatched'">
+          <div class="card-body">
+            <div class="text_20_l">{{notify.customername}}</div>
+            <h6>As dispatched the physical form</h6>
+            <span>Initiator: {{notify.RMName}}</span>
+            <div class="container">
+              <button [disabled]="acceptLoader" class="btn button_css_change" (click)="AcceptReject('ACCEPT',notify.NotificationCenterId)">VERIFY DETAILS <span *ngIf="acceptLoader && NotificationCenterId == notify.NotificationCenterId" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+                <span class="sr-only">Loading...</span>
+              </span></button>
+            </div>
+          </div>
+        </div>
+        </ng-container>
+    </div>
+
+
+
+
+
+    <!-- Modification Notification -->
+
+    <div  *ngFor="let modification of modificationReq;let i=index" >
+      <div class="card-body mt-0 shadow-sm margin_bot" *ngIf="modification.NotificationType=='MOpen'">
+        <ul class="list-unstyled">
+          <li class="text_20">Client Code: {{modification.ClientCode}}</li>
+          <li class="text_14">RM Name: {{modification.RMName}}</li>
+          <!-- <span class="initator">Modification Type: Open</span> -->
+          <span class="initator">Modification Type: <strong>{{modification.RequestTypeName}}</strong></span>
+        </ul>
+        <!-- <div class="timer_count">60</div> -->
+        <div class="container">
+          <div>
+            <a class="btn button_css_change" (click)="AcceptModifyReq('ACCEPT',modification.NotificationId)">ACCEPT</a>
+          </div>
+        </div>
+      </div>
+      
+      <!-- ************* -->
+      <div class="card-body mt-0 shadow-sm margin_bot" *ngIf="modification.NotificationType=='MReOpen'">
+        <ul class="list-unstyled">
+          <li class="text_20">Client Code: {{modification.ClientCode}}</li>
+          <li class="text_14">RM Name: {{modification.RMName}}</li>
+           <span class="initator">Modification Type: <strong>{{modification.RequestTypeName}}</strong></span>
+        </ul>
+        <!-- <div class="timer_count">60</div> -->
+        <div class="container">
+          <div>
+            <a class="btn button_css_change" (click)="viewModify(modification.NotificationId)">VIEW</a>
+          </div>
+        </div>
+      </div>
+      
+    </div>
+
+
+  </div>
+
+ 
+  
+  <!-- <app-online></app-online> -->
+</div>

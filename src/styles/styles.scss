@@ -1,0 +1,23 @@
+@import 'material';
+@import 'main';
+@import 'utils';
+@import 'responsive';
+@import './pages/authentication-page';
+@import './pages/review-card';
+body{
+    background-color: #F0F3F6 !important;
+}
+[type="radio"]:checked + label:before, [type="radio"]:not(:checked) + label:before {
+    top: 10px;
+}
+[type="radio"]:checked + label:after, [type="radio"]:not(:checked) + label:after{
+    top: 14px;
+}
+.payment_type .foorm-group{
+    position: relative;
+    display: inline-block;
+}
+.payment_type [type="radio"][_ngcontent-c2]:checked, .payment_type [type="radio"][_ngcontent-c2]:not(:checked){
+    top: 10px;
+    left: 20px;
+}

@@ -1,0 +1,160 @@
+/* Switch
+   ========================================================================== */
+
+//date picker
+.bootstrap-datetimepicker-widget {
+    box-shadow: 0 0 20px rgba($black, 0.15); 
+    display:block !important;
+    &.dropdown-menu {
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        margin: 0;
+        &.bottom{
+            &:after{
+                border-bottom-color:$theme-color;
+            }
+        }
+    }
+    &.top{
+        &:after{
+            border-top-color: $theme-color;
+        }
+    }
+    .table {
+        thead {
+            background-color: $theme-color;color:$white;
+            th {
+                border: none;
+                border-radius: 0;
+                font-weight: normal;
+                font-size: font-size(14);
+                span {
+                    font-size: font-size(12);
+                }
+                &.dow {
+                    background-color: lighten($theme-color, 15%);
+                    font-size: font-size(13);color:$white;
+                }
+            }
+            tr {
+                &:first-child {
+                    th {
+                        &:hover {
+                            background-color:$theme-color;
+                            color:$white;
+                            .fa {
+                                color:$white;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        td {
+            border-top: none;
+            border-radius: 0;
+            font-size: font-size(12);
+            &.today {
+                &:before {
+                    border-bottom-color: $theme-color;
+                }
+            }
+            &.active {
+                background-color: $theme-color;
+                color: $white;
+                &:before {
+                    border-bottom-color:$white;
+                }
+            }
+            &:hover {
+                background-color:$theme-color !important;
+                color:$white !important;
+            }
+        }
+    }
+
+    .table-condensed {
+        thead {
+            background-color: $theme-color;color:$white;
+            th {
+                border: none;
+                border-radius: 0;
+                font-weight: normal;
+                padding: 8px;
+                font-size: font-size(14);
+                &.dow {
+                    background-color: #b3dc15;
+                }
+            }
+            tr {
+                &:first-child {
+                    th {
+                        &:hover {
+                            background-color:$theme-color;
+                            color:$white;
+                            .fa {
+                                color: $white;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        td {
+            span {
+                border-radius:0;width: 38px;height: 38px;line-height: 38px;font-size: font-size(13);
+                &.month {
+                    font-size: font-size(14);
+                }
+                &.active {
+                    background-color: $theme-color;
+                    color: $white;
+                }
+                &:hover {
+                    background-color: $theme-color;
+                    color: $white;
+                }
+            }
+        }
+    }
+    .timepicker {
+        padding:15px;
+        a[data-action]{
+            padding:0px;
+        }
+        .btn-primary {
+            background-color: $theme-color;
+            background-image: none;
+            border-radius: 0;
+            border-color: $theme-color;margin: 15px 0;
+            &:hover,
+            &:focus,
+            &:active {
+                background-color: darken($theme-color, 10%);
+                border-color: darken($theme-color, 10%)
+            }
+        }
+        .fa {
+            color: $theme-color;
+        }
+        table {
+            td {
+                height:35px;line-height:35px;width:35px;
+                span{
+                    font-size: 16px !important;
+                }
+                span,
+                &.day,
+                &.hour,
+                &.minute,
+                &.second {
+                    &:hover {
+                        background-color: $theme-color;
+                        color: $white;
+                    }
+                }
+            }
+        }
+    }
+}

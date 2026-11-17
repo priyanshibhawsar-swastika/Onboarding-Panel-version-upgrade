@@ -1,0 +1,163 @@
+@import 'src/styles/_main.scss';
+.leads{
+    top: 20px;
+    z-index: 99;
+    // position: relative;
+    width: 20%;
+}
+.margin_bot{
+    margin-bottom: 20px
+}
+.card-body{
+    background: $white;
+    width: 100%;
+    padding: 15px;
+    margin: 10px 0px;
+}
+.lead_fixHight{
+    // max-height: 320px;
+    max-height: calc(100vh - 73px);
+    overflow-y: auto;
+    &.mNotify{
+        max-height: calc(100vh - 70px);overflow-y: auto;
+    }
+}
+.lead_fixHight::-webkit-scrollbar {
+    width: 5px;
+    border-radius: 50px;
+}
+ .lead_fixHight::-webkit-scrollbar-track {
+    -webkit-box-shadow: inset 0 0 3px rgba(31, 100, 128, 0.3);
+}
+.lead_fixHight::-webkit-scrollbar-thumb {
+  background-color: #1DC4E9;
+  outline: 1px solid slategrey;
+}
+.list-unstyled{
+    text-align: left;
+}
+.text_20{
+    font-size: 16px
+}
+.text_14{
+    font-size: 14px
+}
+.text_10{
+    font-size: font-size(10);
+    text-align: left;
+    color: #AAAEB3;
+}
+.button_css_change, .button_css{
+    border-radius: 30px;transition: 0.5s;
+    text-align: center;
+    text-transform: uppercase;
+    background-size: 200% auto;
+    display: inline-block;
+    line-height: 15px;
+    font-size: font-size(10);
+    color: $white !important;
+    // width: 100%;
+}
+.initator{
+    font-size: font-size(14);
+}
+.button_css{
+    background-image: $button-theme-gradient;
+}
+.button_css_change{
+    background-image: $button-theme-gradient;
+    &:hover{
+        background-image: $button-reverse-theme-gradient;
+    }
+}
+.spinner-border-sm{
+    width: 12px; height: 12px;
+}
+// .timer {
+//     background: -webkit-linear-gradient(left, #04A9F5 50%, #eee 50%); /* Foreground color, Background colour */
+//     border-radius: 100%;
+//     height: 26px; /* Height and width */
+//     position: relative;
+//     width: 26px; /* Height and width */
+//     float: right;
+//     -webkit-animation: time 120s steps(20, start);
+//     background-color: #eee;
+// }
+// .mask {
+//     border-radius: 100% 0 0 100% / 50% 0 0 50%;
+//     height: 100%;
+//     left: 0;
+//     position: absolute;
+//     top: 0;
+//     width: 50%;
+//     -webkit-animation: mask 120s steps(20, start);
+//     -webkit-transform-origin: 100% 50%;
+//     background-color: #04A9F5;
+// }
+
+@-webkit-keyframes time {
+    100% { 
+        -webkit-transform: rotate(360deg);
+    }
+}
+@-webkit-keyframes mask {
+    0% {
+        background: #eee; /* Background colour */
+        -webkit-transform: rotate(0deg);
+    }
+    50% {
+        background: #eee; /* Background colour */
+        -webkit-transform: rotate(-180deg);
+    }
+    50.01% {
+        background: #04A9F5; /* Foreground colour */
+        -webkit-transform: rotate(0deg);
+    }
+    100% {
+        background: #04A9F5; /* Foreground colour */
+        -webkit-transform: rotate(-180deg);
+    }
+}​
+
+{
+
+}
+@media (max-width: 1360px){
+    .card-body{
+        padding: 10px;
+    }
+    .text_20{
+        font-size: font-size(16);
+    }
+}
+@media (max-width: 1200px){
+    .text_20{
+        font-size: font-size(16);
+    }
+}
+@media (max-width: 992px){
+    .right_side{
+        margin-right: 2.5%;
+        width: 95%;
+    }
+    .leads .card-body {
+        width: auto;
+        height: auto;
+    }
+}
+
+@keyframes spin {
+    0% {
+      transform: rotate(0deg);
+    }
+    100% {
+      transform: rotate(360deg);
+    }
+}
+.loading{
+    animation: spin 1s linear infinite;
+}
+a.disabled{
+    pointer-events: none;
+    opacity: 0.5;
+}

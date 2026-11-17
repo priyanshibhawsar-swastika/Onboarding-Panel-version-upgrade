@@ -1,0 +1,268 @@
+@import '../../layout/payments/scss/variables/variables';
+
+  .remarkTable td {
+    white-space: initial !important;
+    word-break: break-all;
+    overflow: hidden !important;
+    text-overflow: initial !important;
+}
+.adminHeader{
+  width: 100%;
+  margin: 0 auto;
+  left: 0;
+  right: 0;
+  padding: 25px 25px 0 80px;
+}
+ 
+  .tab-slider-container{
+    &.m-80{
+      margin-top: 30px;
+    }
+  }
+  label { 
+    font-size: font-size(14);
+  }
+.search-hero{
+  position: relative;
+  :after {
+    position: absolute;
+    width: 1px;
+    right: -15px;
+    background-color: #afafaf;
+    height: 30px;
+    content: '';
+    top: 35px;
+  }
+  
+}
+.downloadOption{
+  margin-bottom: 15px;
+}
+  // input[type=date], input[type=datetime-local], input[type=month], input[type=time]{
+  //   -webkit-appearance: none;
+  //  -moz-appearance:    none;
+  //  appearance:         none;
+  // }
+//   ::-webkit-datetime-edit-year-field:not([aria-valuenow]),
+// ::-webkit-datetime-edit-month-field:not([aria-valuenow]),
+// ::-webkit-datetime-edit-day-field:not([aria-valuenow]) {
+//     color: transparent;
+// }
+
+// input[type="date"]:in-range::-webkit-datetime-edit-year-field, input[type="date"]:in-range::-webkit-datetime-edit-month-field, input[type="date"]:in-range::-webkit-datetime-edit-day-field, input[type="date"]:in-range::-webkit-datetime-edit-text { 	color: transparent; }
+  
+  .mat-toolbar-row, .mat-toolbar-single-row{
+    height: auto;
+    width: auto;
+    display: block;
+    padding: 5px 0;
+    margin-bottom: 15px;
+  }
+  .tab-slider-nav {
+    width: 100%;
+    display: inline-block;
+  
+  }
+  .nav_content.active::after{
+      bottom: -8px;
+  }
+  .fix-nav a {
+    color: #484848;
+    font-weight: bold;
+    font-size: font-size(16);
+}
+  .tab-slider-tabs {
+    float: left;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    position: relative;
+    overflow: hidden;
+    background: #eee;
+    white-space: nowrap;
+    overflow-x: auto;
+  }
+  .tab-slider-trigger {
+    font-family: $font-family;
+    font-weight: font-weight(200);
+    font-size: font-size(14);
+    line-height: 1;
+    color: #aaaeb3;
+    text-transform: uppercase;
+    text-align: center;
+    padding: 20px 50px;
+    position: relative;
+    z-index: 2;
+    cursor: pointer;
+    display: inline-block;
+    -webkit-transition: color 250ms ease-in-out;
+    transition: color 250ms ease-in-out;
+  }
+  .tab-slider-trigger.active {
+    color: $white;
+    background-image: linear-gradient(to left, #1de9b6, #1dc4e9);
+  }
+  .tab-slider-body {
+    margin-bottom: 20px;
+  }
+  [type="radio"]:checked, [type="radio"]:not(:checked) {
+    position: absolute;
+    left: 39px;
+    top: -4px;
+    display: inline-block;
+    vertical-align: top;
+    width: 100%;
+    height: 20px;
+    z-index: 99;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .form-group{
+    display: flex;
+  }
+  thead{
+    background-image: linear-gradient(to left, #1de9b6, #1dc4e9);
+    color: $white;
+  }
+  thead th{
+    font-weight: font-weight(600);
+  }
+  .btn_section{
+    display: inline-block;
+    width: 100%;
+    background: #f8f8f8;
+    padding: 10px 15px;
+    margin: 0 0px 15px;
+  }
+  .btn_section .btn{
+    margin: 0px;
+  }
+  .alert-danger{
+    padding:5px 0px;
+    border: none;
+    display: inline-block;
+    width: 100%;
+    margin: 0px;
+  }
+  // select {
+  // background-image:
+  //   linear-gradient(45deg, transparent 50%, gray 50%),
+  //   linear-gradient(135deg, gray 50%, transparent 50%),
+  //   linear-gradient(to right, #ccc, #ccc);
+  // background-position:
+  //   calc(100% - 20px) calc(1em + 2px),
+  //   calc(100% - 15px) calc(1em + 2px),
+  //   calc(100% - 2.5em) 0.5em;
+  // background-size:
+  //   5px 5px,
+  //   5px 5px,
+  //   1px 1.5em;
+  // background-repeat: no-repeat;
+  // }
+  
+  // select:focus {
+  // background-image:
+  //   linear-gradient(45deg, #ccc 50%, transparent 50%),
+  //   linear-gradient(135deg, transparent 50%, #ccc 50%),
+  //   linear-gradient(to right, #ccc, #ccc);
+  // background-position:
+  //   calc(100% - 15px) 1em,
+  //   calc(100% - 20px) 1em,
+  //   calc(100% - 2.5em) 0.5em;
+  // background-size:
+  //   5px 5px,
+  //   5px 5px,
+  //   1px 1.5em;
+  // background-repeat: no-repeat;
+  // border-color: #ccc;
+  // outline: 0;
+  // }
+  .tab-slider-body-new{
+  margin-bottom: 20px;
+  }
+  
+  .sub-tab-slider-trigger{
+  font-family: $font-family;
+  font-weight: font-weight(200);
+  font-size: font-size(12);
+  line-height: 1;
+  color: #aaaeb3;
+  text-transform: uppercase;
+  text-align: center;
+  padding: 15px 25px;
+  position: relative;
+  z-index: 2;
+  cursor: pointer;
+  display: inline-block;
+  transition: color 250ms ease-in-out
+  }
+  
+  .sub-tab-slider-trigger.active{color: $white;
+  background-image: linear-gradient(to left, #1de9b6, #1dc4e9);
+  }
+  .modal-header{
+  border-bottom: none;
+  }
+  .clientcode{
+  font-size: font-size(9);
+  }
+  
+  .tooltip {
+  position: relative;
+  display: inline-block;
+  border-bottom: 1px dotted $black;
+  }
+  
+  .tooltip .tooltiptext {
+  visibility: hidden;
+  width: 120px;
+  background-color: $black;
+  color: $white;
+  text-align: center;
+  border-radius: border(6);
+  padding: 5px 0;
+  
+  /* Position the tooltip */
+  position: absolute;
+  z-index: 1;
+  }
+  
+  .tooltip:hover .tooltiptext {
+  visibility: visible;
+  }
+  
+  .searchDate{
+    margin: 0 -5px;
+    [class*='col-']{
+      padding: 0 5px;
+    }
+  }
+  .btn_section{
+    select{appearance:auto;}
+  }
+.btn.btn_form{
+    &:disabled{
+        background-image: none;
+        color: $black;
+    }
+}
+.form-control, .form-control[readonly]{
+    &:disabled, &[readonly]{
+        background-color: #e9ecef !important;
+    }
+}
+.dateField {
+  position: relative;
+  .dateFormate {
+    position: absolute;
+    left: 1px;
+    top: 1px;
+    padding: 6px 8px;
+    background: $white;
+    border-radius: 4px;
+    width: 70%;
+  }
+  .dateFormate:empty{padding: 0;}
+  .form-control:disabled ~ .dateFormate{background:transparent;}
+}

@@ -1,0 +1,92 @@
+
+<form autocomplete="off"   [formGroup]="contact">
+  <fieldset class="form-group">
+    <label class="indicate_text" for="first_name">MOBILE NUMBER dsd</label>
+    <div class="input_feild">
+    <input type="text" class="form-control" formControlName="mobile" data-feildid="8" [readonly]="userType=='KYC'" [ngClass]="{ 'is-invalid': submitted && f.mobile.errors }"
+      id="first_name" [(ngModel)]="contact_details.mobile" name="mobile" minlength=10 maxlength=10>
+      
+    </div>
+    <!-- <div class="image_feild">
+        <img class="remark_reject" src="/assets/images/chat.png" (click)="open(content, '8', false)">
+      <img class="remark_reject" *ngIf="cancelled"  src="/assets/images/close.png">
+      <img class="remark_reject"  src="/assets/images/error.png" (click)="open(content,'8',true)">
+     
+    </div> -->
+    <!-- <app-remark [data]='mobile_id_feild'></app-remark> -->
+    <div *ngIf="submitted && f.mobile.errors" class="invalid-feedback">
+      <div *ngIf="f.mobile.errors.required">Mobile is required</div>
+      <div *ngIf="f.mobile.errors.mobile">mobile number must be a valid</div>
+      <!-- <div *ngIf="f.mobile .errors.pattern">should be number</div> -->
+      <!-- <div *ngIf="f.mobile.errors.minLength || f.mobile.errors.maxLength">mobile number must be a valid</div> -->
+    </div>
+  </fieldset>
+  <!-- <div>
+  <img src="/assets/images/close.png">
+  <img src="/assets/images/chat.png" (click)="open(content)">
+</div> -->
+  <fieldset class="form-group">
+    <label class="indicate_text" for="last_name">EMAIL</label>
+    <div class="input_feild">
+    <input type="text" class="form-control" [readonly]="userType=='KYC'" onclick="$('#myModal').modal();" formControlName="email" [(ngModel)]="contact_details.email" [ngClass]="{ 'is-invalid': submitted && f.email.errors }"
+      id="last_name" name="email">
+    </div>
+      <!-- <div class="image_feild">
+          <img class="remark_reject" src="/assets/images/chat.png" (click)="open(content,'7',false)">
+        <img class="remark_reject"  src="/assets/images/error.png" (click)="open(content,'7',true)">
+       
+      </div> -->
+      <!-- <app-remark [data]='email_id_feild'></app-remark> -->
+    <div *ngIf="submitted && f.email.errors" class="invalid-feedback">
+      <div *ngIf="f.email.errors.required">Email is required</div>
+      <div *ngIf="f.email.errors.email">Email must be a valid email address</div>
+    </div>
+
+  </fieldset> 
+  <!-- <app-remark></app-remark> -->
+
+  
+  
+</form>
+<button  *ngIf="userType=='KYC'" (click)="checked()" class="btn btn_form checked-btn">Checked</button>
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Remarks{{messages}}</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="mesgs">
+    <div class="total_msgs">
+      <div class="msg_history" *ngFor="let message of singleArray.reverse();let i=index">
+ 
+        <div class="incoming_msg" *ngIf="userName!=message.from">
+          <div class="received_msg">
+            <div class="received_withd_msg class_inline">
+              <p>{{message.remarks}}</p>
+              <span class="time_date"> {{message.date}}</span>
+              
+            </div>
+            <div *ngIf="message.team=='KYC'" class="name class_inline">KYC</div>
+            <div *ngIf="message.team=='SALES'" class="name class_inline">RM</div>
+          </div>
+        </div>
+
+        <div class="outgoing_msg" *ngIf="userName==message.from">
+            <div *ngIf="message.team=='KYC'" class="name_sent class_inline_sent">KYC</div>
+            <div *ngIf="message.team=='SALES'" class="name_sent class_inline_sent">RM</div>
+            <div class="sent_msg card">
+              <p>{{message.remarks}}</p>
+              <span class="time_date"> {{message.date}}</span> </div>
+          </div>     
+      </div>
+    </div>
+      <div class="type_msg">
+        <div class="input_msg_write">
+         
+          <input type="text" class="write_msg" (keypress)="omitSpecialChar($event)" [(ngModel)]="remarksSend" (keyup.enter)="sendMsg(remarksSend)" placeholder="Write your remark" />
+          <button class="msg_send_btn" (click)="sendMsg(remarksSend)" type="submit"><i class="fa fa-paper-plane-o" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+</ng-template>

@@ -1,0 +1,93 @@
+.view-page{
+    .project_name{
+    @include media-breakpoint-down(lg){
+            margin:15px 0;
+    }
+    }
+    .view_list{
+        margin-top:25px;
+        .col-lg-3{
+            @media(min-width:1600px){
+                max-width:20%;flex:0 0 20%;
+            }
+        }
+        .box_wrap{
+            background-color:$white;@include box-shadow(0, 0, 15px, rgba($black, 0.08));padding:20px;border-radius:5px;margin-bottom:30px;
+            .img-box{
+                height:64px;width:64px;margin-bottom:10px;
+                img{
+                    height:100%;width:100%;
+                }
+            }
+            .name{
+                font-size:20px;
+            }
+            .email{font-size:14px;margin:10px 0 18px;}
+            span{font-size:12px;color:#C5C5C5;}
+            .date{font-size:14px;margin:5px 0 20px;} 
+            .btn-row{
+                .btn{
+                    padding:7px 15px;min-width:113px;
+                }
+            }
+        }
+        @media (max-width:1680px){
+            .row{
+                margin:0 -8px;
+               [class^="col-"]{
+                padding:0 8px;
+               }
+            }
+            .box_wrap{
+                padding:15px;margin-bottom:16px;
+                .name{font-size:18px;}
+                .btn-row{
+                    .btn{min-width:95px;}
+                }
+            }
+        }
+        @include media-breakpoint-down(lg){
+            margin-top:0px;
+            .box_wrap{
+                .img-box{
+                    height:55px;width:55px;margin-bottom:5px;
+                }
+                .name{
+                    font-size:16px;
+                }
+                .email{font-size:14px;margin:5px 0 10px;}
+                .date{font-size:14px;margin:5px 0 15px;} 
+                .btn-row{
+                    .btn{
+                        font-size:12px;min-width:90px;
+                    }
+                }
+            }
+        }
+        @include media-breakpoint-down(sm){
+            .box_wrap{
+                .name{
+                    font-size:14px;
+                }
+                .email{font-size:13px;}
+                .date{font-size:12px;} 
+                .btn-row{
+                    .btn{
+                        padding:6px 12px;
+                        &:first-child{
+                            margin-right:10px;
+                        }
+                    }
+                }
+            }
+        }
+        @media (max-width:479px){
+            .row{
+              .col-6{
+                  max-width:100%;flex:0 0 100%;
+              }
+            }
+        }
+
+    }
+}

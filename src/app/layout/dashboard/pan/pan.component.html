@@ -1,0 +1,110 @@
+
+<section class="review-card review-card--mono" aria-labelledby="pan-review-title">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">IDENTITY VERIFICATION</span>
+      <h2 id="pan-review-title">PAN details</h2>
+      <p>Review the customer's PAN information and date of birth.</p>
+    </div>
+    <span class="review-card__badge" *ngIf="userIdentity.isKRA && userIdentity.isActualKRA">
+      <i class="fa fa-check-circle" aria-hidden="true"></i>
+      KRA verified
+    </span>
+  </div>
+
+  <div class="review-card__fields">
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label for="pan-number" class="indicate_text">PAN NUMBER</label>
+        <div class="review-card__actions" aria-label="PAN number actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for PAN number"
+            (click)="openRemark('11', false, 'PAN NUMBER')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(11)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *appAccessPermission="userIdentity.statusId"
+            aria-label="Reject PAN number"
+            (click)="openRemark('11', true, 'PAN NUMBER')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(11)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="userIdentity.statusId"
+            aria-label="Mark PAN number as accepted"
+            (click)="CRMS.resolveRemark(11, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(11)" aria-hidden="true"></i>
+          </button>
+          <a class="review-card__document"
+            *ngIf="(pan_image && !userIdentity.isKRA && !adrsBackPDF) || adrsBackPDF"
+            (click)="CRS.getKycDocumentsNew(pan_image, 'KYC', commonInfo.eKycId)"
+            href="javascript:void(0)" aria-label="View PAN document" title="View PAN document">
+            <img *ngIf="pan_image && !userIdentity.isKRA && !adrsBackPDF"
+              src="/assets/images/image-thumbnil.svg" alt="" width="28">
+            <img *ngIf="adrsBackPDF" src="/assets/images/pdf.png" alt="PDF" width="24">
+          </a>
+        </div>
+      </div>
+      <input id="pan-number" type="text" class="form-control review-card__value"
+        readonly [value]="userIdentity?.panNumber" aria-readonly="true">
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">DATE OF BIRTH</label>
+        <div class="review-card__actions" aria-label="Date of birth actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for date of birth"
+            (click)="openRemark('6', false, 'DATE OF BIRTH')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(6)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *ngIf="userIdentity.statusId == 5 || userIdentity.statusId == 7"
+            aria-label="Reject date of birth"
+            (click)="openRemark('6', true, 'DATE OF BIRTH')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(6)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="userIdentity.statusId"
+            aria-label="Mark date of birth as accepted"
+            (click)="CRMS.resolveRemark(6, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(6)" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <div class="review-card__date-fields" role="group" aria-label="Date of birth">
+        <input type="text" name="birthday_day" readonly [value]="customerDOB[0]"
+          class="form-control" aria-label="Birth day">
+        <input type="text" name="birthday_month" readonly [value]="customerDOB[1]"
+          class="form-control" aria-label="Birth month">
+        <input type="text" name="birthday_year" readonly [value]="customerDOB[2]"
+          class="form-control" aria-label="Birth year">
+      </div>
+    </section>
+  </div>
+
+  <div class="review-card__kra-message" *ngIf="userIdentity.isActualKRA">
+    <i class="fa" [ngClass]="userIdentity.isKRA ? 'fa-check-circle' : 'fa-info-circle'" aria-hidden="true"></i>
+    <span *ngIf="userIdentity.isKRA">PAN details fetched from KRA.</span>
+    <span *ngIf="!userIdentity.isKRA">KRA Registered but data not fetched from KRA.</span>
+  </div>
+
+  <div class="review-card__footer review-card__footer--bordered"
+    *ngIf="userIdentity.statusId == 5 || userIdentity.statusId == 7">
+    <button type="button" [disabled]="loader" (click)="checked(2)" class="btn btn_form checked-btn">
+      Checked
+      <span *ngIf="loader" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+        <span class="sr-only">Loading...</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<!-- Remark Popup-->
+<app-remark #remarkModal></app-remark>
+
+
+<p-dialog [(visible)]="newdisplay" *ngIf="!adrsBackPDF" [modal]="true"   [style]="{width: '850px', minWidth: '400px'}"
+  [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+
+  <ngx-imageviewer [src]="panImagePrev"></ngx-imageviewer>
+</p-dialog>

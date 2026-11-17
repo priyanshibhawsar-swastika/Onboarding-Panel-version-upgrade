@@ -1,0 +1,739 @@
+<section class="review-card additional_content" aria-labelledby="additional-detail-review-title">
+    <div class="review-card__header">
+        <div>
+            <span class="review-card__eyebrow">ADDITIONAL INFORMATION</span>
+            <h2 id="additional-detail-review-title">Additional details</h2>
+            <p>Review demat, FATCA, trading and nomination information.</p>
+        </div>
+    </div>
+
+    <div class="accordina_bar">
+        <span>Demat & trading account</span>
+        <button [ngClass]="{'minus_btn':layoutId==0}" class="accordion" (click)="openContent(0)"></button>
+        <div class="minus" *ngIf="layoutId==0" (click)="layoutId=-01"></div>
+    </div>
+    <div class="panel" [ngClass]="{'open_detail':layoutId==0}">
+        <form autocomplete="off" class="form-horizontal">
+            <div class="form-group">
+                <div class="radio">
+                    <label class="control-label" for="email">Demat &trading account :</label>
+
+                    <input type="text" class="form-control" disabled
+                        [value]="additionalDetail.acOpenLocation" name="applicant" placeholder="No">
+
+                </div>
+            </div>
+        </form>
+    </div>
+
+
+    <div class="accordina_bar">
+        <span>FACTA/CRS Declaration-Self Certification</span>
+        <button [ngClass]="{'minus_btn':layoutId==1}" class="accordion" (click)="openContent(1)"></button>
+        <div class="minus" *ngIf="layoutId==1" (click)="layoutId=-1"></div>
+    </div>
+
+    <div class="panel" [ngClass]="{'open_detail':layoutId==1}">
+        <form autocomplete="off" class="form-horizontal">
+            <div class="form-group">
+                <div class="radio">
+                    <label class="control-label" for="email">The applicant is a U.S. Person :</label>
+
+                    <input type="text" class="form-control" disabled
+                        [value]="additionalDetail.fatcA_IsUsPerson" name="applicant" placeholder="No">
+
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="pwd">Specify country of residence for tax purpose (Tax
+                    Residency)</label>
+
+                <input class="form-control" disabled [value]="additionalDetail.fatcA_TaxResidence"
+                    type="text" name="applicant" placeholder="No">
+
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="pwd">Specify Country of Citizenship </label>
+
+                <input class="form-control" disabled
+                    [value]="additionalDetail.fatcA_CountryOfCitizenship" type="text" name="applicant" placeholder="No">
+
+            </div>
+            <!-- 
+            <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-default">Submit</button>
+                </div>
+            </div> -->
+        </form>
+    </div>
+
+    <div class="accordina_bar">
+        <span>Past Actions</span>
+        <button [ngClass]="{'minus_btn':layoutId==2}" class="accordion" (click)="openContent(2)"></button>
+        <div class="minus" *ngIf="layoutId==2" (click)="layoutId=-2"></div>
+    </div>
+
+    <div class="panel" [ngClass]="{'open_detail':layoutId==2}">
+        <form autocomplete="off" class="form-horizontal">
+            <p>Have there been any action/proceedings initiated/pending/taken by SEBI/Stock exchange/any other authority
+                against the applicant/constituent or its promoter/whole time directors/authorized persons in charge of
+                dealing in securities in the last 3 years?</p>
+            <div class="form-group">
+                <div class="radio">
+
+                    <input class="form-control" disabled
+                        [value]="additionalDetail.pasT_ActionsTaken" type="text" name="applicant" placeholder="No">
+
+                </div>
+            </div>
+
+            <!-- <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-default">Submit</button>
+                </div>
+            </div> -->
+        </form>
+    </div>
+
+    <div class="accordina_bar">
+        <span>Is the applicant dealing through another Authorized Person/Sub-broker/Broker?</span>
+        <button [ngClass]="{'minus_btn':layoutId==3}" class="accordion" (click)="openContent(3)"></button>
+        <div class="minus" *ngIf="layoutId==3" (click)="layoutId=-3"></div>
+    </div>
+
+    <div class="panel" [ngClass]="{'open_detail':layoutId==3}">
+        <form autocomplete="off" class="form-horizontal">
+            <div class="form-group">
+
+
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.sB_IsAnotherAuthorisedDealing">
+
+
+                <div [hidden]="additionalDetail.sB_IsAnotherAuthorisedDealing=='No'">
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Name of Stock Broker">
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Name of the Authorized Person/Sub-Broker:">
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Name of Exchange:">
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Client Code (as given by other broker):">
+                    </div>
+                </div>
+
+                <label class="control-label col-sm-12" for="pwd">If the applicant is a Member/Sub-broker/AP of any
+                    Exchange?</label>
+
+
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.sB_IsMemberOrSubBrokerOrAPOfAnyExchange">
+
+
+                <div class="col-sm-12" [hidden]="additionalDetail.sB_IsMemberOrSubBrokerOrAPOfAnyExchange=='No'">
+                    <input type="text" class="form-control" placeholder="SEBI REGISTRAION">
+                </div>
+            </div>
+
+            <!-- <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                    <button type="submit" class="btn btn-default">Submit</button>
+                </div>
+            </div> -->
+        </form>
+    </div>
+
+    <div class="accordina_bar">
+        <span>Standing Instructions</span>
+        <button [ngClass]="{'minus_btn':layoutId==4}" class="accordion" (click)="openContent(4)"></button>
+        <div class="minus" *ngIf="layoutId==4" (click)="layoutId=-4"></div>
+    </div>
+
+    <div class="panel" [ngClass]="{'open_detail':layoutId==4}">
+        <form autocomplete="off" class="form-horizontal">
+            <p>The application would like to Receive Contract Note/Holding and Transaction Statement</p>
+            <div class="form-group">
+
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.sI_ContractNoteHoldingTransactionStatement">
+
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="email">Receive Delivery Instruction Slip</label>
+
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.sI_ReceiveDeliveryInstructionSlip">
+
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="pwd">Share Email ID with Registrar and Transfer Agent </label>
+
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.sI_ShareEmailIdWithRegistrar">
+
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="pwd">Receive Annual Report</label>
+
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.sI_ReceiveAnnualReport">
+
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="pwd">Receive DP Accounts Statement</label>
+
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.sI_ReceiveDPAccountsStatement">
+
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="pwd">Declare that the given Email Address belongs to </label>
+
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.sI_DeclareEmailAddress">
+
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="pwd">Avail transaction Using Secured Texting (TURST) Facility using
+                    the Mobile number registered for SMS Alert Facility</label>
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.sI_TRUSTSMSAlertFacility">
+            </div>
+
+            <!-- new flow additional details -->
+            <div class="form-group">
+                <label class="control-label" for="pwd">I/We instruct the DP to receive each and every credit in my / our
+                    account</label>
+                <input type="text" class="form-control" disabled [value]="additionalDetail.credit">
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="pwd">I/We would like to instruct the DP to accept all the pledge
+                    instructions in my/our account without any other further instruction from my/our end</label>
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.pledgeInstructions">
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="pwd">I/We wish to receive dividend / interest directly into my bank
+                    account as given below through ECS
+                    [ECS is mandatory for locations notified by SEBI from time to time]</label>
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.interestThroughECS">
+            </div>
+
+            <div class="form-group">
+                <label class="control-label" for="pwd">I/We wish to avail basic services demat A/C facility</label>
+                <input type="text" class="form-control" disabled
+                    [value]="additionalDetail.dematAccFacility">
+            </div>
+
+            <!-- <div class="form-group">
+                <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-default">Submit</button>
+                </div>
+            </div> -->
+        </form>
+    </div>
+
+    <div class="accordina_bar d-flex align-items-center justify-content-between py-3" *ngIf="!leadDetail.isReKra">
+        <span>Nomination</span>
+        <div class="accordianRightBar">
+            <div class="review-card__actions" aria-label="Nomination actions">
+                <button type="button" class="review-card__icon-button comment_icon"
+                    aria-label="Add a remark for nomination"
+                    (click)="openRemark(content_remark, '46',false, 'Nomination')">
+                    <i class="fa fa-comment-o" [ngClass]="getSidebarClass(46)" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="review-card__icon-button close_icon"
+                    [hidden]="applicationId.statusId==2 || applicationId.status=='Authorized' || applicationId.status=='ReadyToDispatch' || applicationId.status=='Dispatched'"
+                    aria-label="Reject nomination"
+                    (click)="openRemark(content_remark,'46',true, 'Nomination')">
+                    <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(46)" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="review-card__icon-button"
+                    [hidden]="applicationId.statusId==2 || applicationId.status=='Authorized' || applicationId.status=='ReadyToDispatch' || applicationId.status=='Dispatched'"
+                    aria-label="Mark nomination as accepted"
+                    (click)="CRMS.resolveRemark(46, applicationId.eKycId)">
+                    <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(46)" aria-hidden="true"></i>
+                </button>
+            </div>
+            <button class="accordion" *ngIf="layoutId!=5" [ngClass]="{'minus_btn':layoutId==5}" (click)="openContent(5)"></button>
+            <div class="minus position-static " *ngIf="layoutId==5" (click)="layoutId=-5"></div>
+        </div>
+    </div>
+
+    <div class="panel" [ngClass]="{'open_detail':layoutId==5}">
+        <form autocomplete="off" class="form-horizontal addNominee">
+            <p>The applicant would wish to make a nomination </p>
+
+            <div class="form-group">
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" disabled id="customRadioInline1" name="customRadioInline"
+                        [checked]="additionalDetail.isNominee=='Yes'" class="custom-control-input">
+                    <label class="custom-control-label" for="customRadioInline1">Yes</label>
+                </div>
+                <div class="custom-control custom-radio custom-control-inline">
+                    <input type="radio" disabled id="customRadioInline2" name="customRadioInline"
+                        [checked]="additionalDetail.isNominee=='No'" class="custom-control-input">
+                    <label class="custom-control-label" for="customRadioInline2">No</label>
+                </div>
+            </div>
+            <div  *ngIf="nomineeDetail && nomineeDetail?.length">
+                <div class="top-nav">
+                    <button class="nav_content" [ngClass]="{'active':isActive==0}"
+                        (click)="isActive=0">Nominee First</button>
+                    <button class="nav_content" *ngIf="nomineeDetail?.length > 1" [ngClass]="{'active':isActive==1}"
+                        (click)="isActive=1">Nominee Second</button>
+                    <button class="nav_content" *ngIf="nomineeDetail?.length > 2" [ngClass]="{'active':isActive==2}"
+                        (click)="isActive=2">Nominee Third</button>
+                </div>
+
+                <ng-container *ngFor="let data of nomineeDetail;let i = index; ">
+                <div *ngIf="isActive == i">
+                    <div class="d-flex justify-content-between">
+                        <h4>{{ i == 0 ? 'First Nomination Details' : i == 1 ? 'Second Nomination Details' : 'Third
+                        Nomination Details' }}</h4>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Name of Nominee</label>
+                                <input type="text" placeholder="Name of Nominee" [value]="data.nomineeName"
+                                    class="form-control" readonly>
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label class="d-block">Nominee DOB </label>
+                                <span class="form-control py-2">{{ data.dob}}</span>
+                                <!-- <input type="text" [value]="data.dob | date: 'dd/MM/yyyy'"
+                                    placeholder="Nominee DOB" class="form-control" readonly> -->
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Percentage(%) Sharing of Nominee </label>
+                                <input type="text" placeholder="Percentage(%) Sharing of Nominee" class="form-control"
+                                    readonly [value]="data.sharePercentage">
+                            </div>
+                        </div>
+                        <div class="col-sm-6" *ngIf="data.nomineeEmail">
+                            <div class="form-group">
+                                <label>Nominee Email </label>
+                                <input type="text" placeholder="Nominee Email" class="form-control" readonly
+                                    [value]="data.nomineeEmail">
+                            </div>
+                        </div>
+                        <div class="col-sm-6" *ngIf="data.nomineePhone">
+                            <div class="form-group">
+                                <label>Nominee Mobile </label>
+                                <input type="text" placeholder="Nominee Mobile" class="form-control" readonly
+                                    [value]="data.nomineePhone">
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Relationship of Applicant </label>
+                                <input type="text" placeholder="Relationship of Applicant" class="form-control" readonly
+                                    [value]="data.relationshipWithNominee">
+                            </div>
+                        </div>
+
+                        <div class="col-sm-6" *ngIf="data.nomineeDocumentType">
+                            <div class="form-group">
+                                <label>Nominee Document Type</label>
+                                <input type="text" placeholder="NomineeDocument Type" class="form-control" readonly
+                                    [value]="data.nomineeDocumentType">
+                            </div>
+                        </div>
+                        <div class="col-sm-6" *ngIf="data.nomineeDocumentNo">
+                            <div class="form-group">
+                                <label>Nominee Document No</label>
+                                <input type="text" placeholder="Nominee DocumentNo" class="form-control" readonly
+                                    [value]="data.nomineeDocumentNo">
+                            </div>
+                        </div>
+
+                        <div class="col-sm-12" *ngIf="data.addressSameAsAccountHolder=='Yes'">
+                            <h4>Same as applicant's address</h4>
+                        </div>
+                    </div>
+                    <div class="row" *ngIf="data.addressSameAsAccountHolder=='No'">
+                        <div class="col-sm-12">
+                            <h4>Address of nominee</h4>
+                        </div>
+
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>House No </label>
+                                <input type="text" class="form-control m-0 " [value]="data.nomineeAddress1"
+                                    placeholder="House No" readonly />
+
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Street</label>
+                                <input type="text" class="form-control" readonly placeholder="Street"
+                                    [value]="data.nomineeAddress2" />
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>Area</label>
+                                <input type="text" class="form-control" readonly placeholder="Area"
+                                    [value]="data.nomineeAddress3" />
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label>State </label>
+                                <input type="text" class="form-control" readonly [value]="data.nomineeState"
+                                    placeholder="State" />
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="first_name">City </label>
+                                <input type="text" class="form-control" readonly placeholder="City"
+                                    [value]="data.nomineeCity" />
+
+                            </div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="form-group">
+                                <label for="first_name">PIN CODE </label>
+                                <input type="text" class="form-control" readonly placeholder="Pin Code"
+                                    [value]="data.nomineePinCode" />
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+
+                        <div class="col-sm-12">
+                            <h4 *ngIf="data.isMinor">Nominee is minor</h4>
+                            <h4 *ngIf="!data.isMinor">Nominee is not minor</h4>
+                        </div>
+                    </div>
+                    <div class="isMinor" *ngIf="data.isMinor">
+                        <div class="row">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Name of guardian </label>
+                                    <input type="text" placeholder="Name of guardian"
+                                        [value]="data.guardiansName" class="form-control" readonly>
+
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Relationship of Nominee </label>
+                                    <input type="text" placeholder="Relationship of Nominee"
+                                        [value]="data.relationshipWithGuardian" class="form-control" readonly>
+
+                                </div>
+                            </div>
+                            <div class="col-sm-6" *ngIf="data.guardiansEmail || data.GuardiansEmail">
+                                <div class="form-group">
+                                    <label>Guardian Email </label>
+                                    <input type="text" placeholder="Guardian Email" class="form-control" readonly
+                                        [value]="data.guardiansEmail || data.GuardiansEmail">
+                                </div>
+                            </div>
+                            <div class="col-sm-6" *ngIf="data.guardiansPhone || data.GuardiansPhone">
+                                <div class="form-group">
+                                    <label>Guardian Mobile </label>
+                                    <input type="text" placeholder="Guardian Mobile" class="form-control" readonly
+                                        [value]="data.guardiansPhone || data.GuardiansPhone">
+                                </div>
+                            </div>
+                            <div class="col-sm-6" *ngIf="data.guardianDocumentType || data.GuardianDocumentType">
+                                <div class="form-group">
+                                    <label>Guardian Document Type</label>
+                                    <input type="text" placeholder="Document Type" class="form-control" readonly
+                                        [value]="data.guardianDocumentType || data.GuardianDocumentType">
+                                </div>
+                            </div>
+                            <div class="col-sm-6" *ngIf="data.guardianDocumentNo || data.GuardianDocumentNo">
+                                <div class="form-group">
+                                    <label>Guardian Document No</label>
+                                    <input type="text" placeholder="DocumentNo" class="form-control" readonly
+                                        [value]="data.guardianDocumentNo || data.GuardianDocumentNo">
+                                </div>
+                            </div>
+                            <div class="col-sm-12" *ngIf="(data.guardianAddressSameAsAccountHolder || data.GuardianAddressSameAsAccountHolder)=='Yes'">
+                                <h4>Same as applicant's address</h4>
+                            </div>
+                        </div>
+                        <div class="row" *ngIf="(data.guardianAddressSameAsAccountHolder || data.GuardianAddressSameAsAccountHolder)=='No'">
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>House No </label>
+                                    <input type="text" class="form-control m-0"
+                                        [value]="data.guardiansAddress1" placeholder="House No" />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Street</label>
+                                    <input type="text" [value]="data.guardiansAddress2 || data.GuardiansAddress2" class="form-control"
+                                        readonly placeholder="Street" />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>Area</label>
+                                    <input type="text" class="form-control" readonly
+                                        [value]="data.guardiansAddress3" placeholder="Area" />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label>State </label>
+                                    <input type="text" class="form-control" readonly
+                                        [value]="data.guardianState" placeholder="State" />
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="first_name">City </label>
+                                    <input type="text" class="form-control" readonly placeholder="City"
+                                        [value]="data.guardianCity" />
+
+                                </div>
+                            </div>
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="first_name">PIN CODE </label>
+                                    <input type="text" class="form-control" readonly placeholder="Pin Code"
+                                        [value]="data.guardianPinCode" />
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+</ng-container>
+         
+
+          
+
+                <!-- <div>
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Name of nominee">
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Share of nominee ">
+                    </div>
+
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Address of nominee">
+                    </div>
+
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Same as the applicant">
+                    </div>
+
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Different than the applicant">
+                    </div>
+
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Address">
+                    </div>
+
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Pin code">
+                    </div>
+
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="City">
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Relationship with the applicant">
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Date of birth">
+                    </div>
+
+                    <div class="col-sm-12">
+                        <input type="text" class="form-control" placeholder="Mobile Number of nominee">
+                    </div>
+
+                    <label class="control-label col-sm-12" for="pwd">Nominee Identification details (tick any one)</label>
+                    <div class="col-sm-12">
+                        <input type="checkbox" class="checkbox"> <label>Photograph and Signature</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="checkbox" class="checkbox">
+                        <label>PAN</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="checkbox" class="checkbox"> <label>Address proof</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="checkbox" class="checkbox"> <label>Proof of identity</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="checkbox" class="checkbox"> <label>Savings Bank Account Proof</label>
+                    </div>
+                    <div class="col-sm-12">
+                        <input type="checkbox" class="checkbox"> <label>Demat Account ID</label>
+                    </div>
+                </div> -->
+            </div>
+
+
+            <!-- <div class="form-group">        
+                <div class="col-sm-offset-2 col-sm-10">
+                    <button type="submit" class="btn btn-default">Submit</button>
+                </div>
+            </div> -->
+        </form>
+    </div>
+
+    <!-- <div class="accordina_bar">
+        <span>Details of Guardian</span>
+        <button [ngClass]="{'minus_btn':layoutId==6}" class="accordion" (click)="openContent(6)"></button>
+        <div class="minus" *ngIf="layoutId==6" (click)="layoutId=-6"></div>
+    </div> 
+    <div class="panel" [ngClass]="{'open_detail':layoutId==6}">
+        <form autocomplete="off"  class="form-horizontal">
+            <div class="form-group">      
+                <div class="col-sm-12">
+                    <input type="text" class="form-control" placeholder="Date of Birth of guardian">
+                </div>
+                <div class="col-sm-12">
+                    <input type="text" class="form-control" placeholder="Name of guardian">                      
+                </div>
+                <div class="col-sm-12">          
+                    <input type="text" class="form-control" placeholder="Address of guardian">
+                </div>
+                <div class="col-sm-12">          
+                    <input type="text" class="form-control" placeholder="Mobile Number of guardian">
+                </div>
+
+                <div class="col-sm-12">          
+                    <input type="text" class="form-control" placeholder="Email ID of guardian"> 
+                </div>
+                <div class="col-sm-12">          
+                    <input type="text" class="form-control" placeholder="Relationship of guardian with nominee">
+                </div>
+
+                <label class="control-label col-sm-12" for="pwd">Guardian Identification details (tick any one)</label>
+
+                <div class="col-sm-12">          
+                    <input type="checkbox" class="checkbox"> <label>Photograph and Signature</label>
+                </div>
+                <div class="col-sm-12">          
+                    <input type="checkbox" class="checkbox"> <label>PAN</label>
+                </div>
+                <div class="col-sm-12">          
+                    <input type="checkbox" class="checkbox"> <label>Address proof</label>
+                </div>
+                <div class="col-sm-12">          
+                    <input type="checkbox" class="checkbox"> <label>Proof of identity</label>
+                </div>
+                <div class="col-sm-12">          
+                    <input type="checkbox" class="checkbox"> <label>Savings Bank Account Proof</label>
+                </div>
+                <div class="col-sm-12">          
+                    <input type="checkbox" class="checkbox"> <label>Demat Account ID</label>
+                </div>
+            </div>
+            
+            <div class="form-group">        
+                <div class="col-sm-offset-2 col-sm-10">
+                <button type="submit" class="btn btn-default">Submit</button>
+                </div>
+            </div>
+        </form>
+    </div> -->
+
+    <div class="review-card__footer review-card__footer--bordered"
+        [hidden]="applicationId.statusId==2 || applicationId.status=='ReadyToDispatch' || applicationId.status=='Dispatched' || applicationId.status=='Authorized'">
+        <button type="submit" [disabled]="loader" (click)="checked(9)"
+            class="btn btn_form checked-btn">Checked
+            <span *ngIf="loader"
+            class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+            <span class="sr-only">Loading...</span>
+        </span>
+        </button>
+    </div>
+</section>
+
+
+
+
+
+
+
+<!-- 
+    
+    <div class="block_div">
+      <div class="head_top">FATCA/CRS Declaration – Self Certification</div>
+        <div class="head_top">
+            <fieldset class="form-group">
+                <label class="indicate_text" for="last_name">The applicant is a US person?</label>
+                <div class="input_feild">
+                    <input type="text" class="form-control" [readonly]="userType=='KYC'" id="last_name" name="last_name">
+                </div>
+                <div class="image_feild">
+                    <img class="remark_reject" src="/assets/images/chat.png" (click)="open(content)">
+                    <img class="remark_reject" *ngIf="cancelled" src="/assets/images/close.png">
+                    <img class="remark_reject" *ngIf="userType=='KYC'" src="/assets/images/error.png">
+                </div>
+            </fieldset>
+    
+            <fieldset class="form-group">
+    
+            <label class="indicate_text" for="last_name">The applicant's country of residence for tax purpose is</label>
+            <div class="input_feild">
+                <input type="text" class="form-control" [readonly]="userType=='KYC'" id="last_name" name="last_name">
+            </div>
+            <div class="image_feild_add">
+                <img class="remark_reject" src="/assets/images/chat.png" (click)="open(content)">
+                <img class="remark_reject" *ngIf="cancelled" src="/assets/images/close.png">
+                <img class="remark_reject" *ngIf="userType=='KYC'" src="/assets/images/error.png">
+            </div>
+            </fieldset>
+    
+            <fieldset class="form-group">
+            <label class="indicate_text" for="last_name">The application's country  of citizenship is</label>
+            <div class="input_feild">
+                <input type="text" class="form-control" [readonly]="userType=='KYC'" id="last_name" name="last_name">
+            </div>
+            <div class="image_feild_add">
+                <img class="remark_reject" src="/assets/images/chat.png" (click)="open(content)">
+                <img class="remark_reject" *ngIf="cancelled" src="/assets/images/close.png">
+                <img class="remark_reject" *ngIf="userType=='KYC'" src="/assets/images/error.png">
+            </div>
+            </fieldset>
+        </div>
+    </div>
+    <button type="submit" *ngIf="userType=='KYC'" (click)="changeToReview()" class="btn btn_form">Checked</button> -->
+<!-- <p-dialog [(visible)]="uploadDocs" [modal]="true"   [style]="{width: '850px', minWidth: '200px'}"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+
+    <ngx-imageviewer [src]="image"></ngx-imageviewer>
+    <p-footer>
+
+    </p-footer>
+</p-dialog> -->
+
+<app-remark #remarkModal></app-remark>

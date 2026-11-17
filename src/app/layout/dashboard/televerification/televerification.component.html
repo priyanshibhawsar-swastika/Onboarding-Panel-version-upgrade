@@ -1,0 +1,240 @@
+<h6 class="head">TELE VERIFICATION</h6>
+<button class="btn btn_form"  (click)="showNumber=true">
+  <!-- <img class="call_image"  src="/assets/images/phone.png">  -->
+  <i aria-hidden="true" class="fa fa-phone call_image"></i> INITIATE CALL TO TELEVERIFY</button>
+<h6 class="head_2">CALL SUMMARY </h6>
+<div class="table-responsive">
+  <!-- class="rect" <ul class="list-inline tel_list">
+    <li class="list-inline-item">DATE & TIME</li>
+    <li class="list-inline-item">RESPONSE</li>
+    <li class="list-inline-item">REMARKS</li>
+    <li class="list-inline-item">CALLBACKS</li>
+  </ul> -->
+  <table class="table table-striped app-data-table" [mfData]="callFeedbackDcs" #mf="mfDataTable" [mfRowsOnPage]="5">
+    <thead>
+      <tr>
+        <th style="width: 25%">
+          <mfDefaultSorter by="CreatedDate">DATE & TIME</mfDefaultSorter>
+        </th>
+        <th style="width: 25%">
+          <mfDefaultSorter by="Response">RESPONSE</mfDefaultSorter>
+        </th>
+        <th style="width: 25%">
+          <mfDefaultSorter by="Remarks">REMARKS</mfDefaultSorter>
+        </th>
+        <th style="width: 25%">
+          <mfDefaultSorter by="CallbackDateTime">CALLBACKS</mfDefaultSorter>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let item of mf.data">
+        <td>{{item.CreatedDate | date:'medium'}}</td>
+        <td>{{item.Response}}</td>
+        <td>{{item.Remarks}}</td>
+        <td>{{item.CallbackDateTime | date:'medium'}}</td>
+        <!-- <td class="text-right">{{item.age}}</td>
+        <td>{{item.city | uppercase}}</td> -->
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td class="pagination_section" colspan="4">
+          <mfBootstrapPaginator [rowsOnPageSet]="[5,10,25,50,100]"></mfBootstrapPaginator>
+        </td>
+      </tr>
+    </tfoot>
+  </table>
+</div>
+
+
+
+
+
+<button class="btn btn_form" (click)="openClientFeedback()">ENTER NEW CALL FEEDBACK</button>
+
+<div [hidden]="contact_details.status=='Authorized'">
+  <button class="btn btn_form green_shad" (click)="eKycAcceptedByAppId(6,11)" [disabled]="callFeedbackDcs.length==0" type="submit">FORM VERIFIED</button>
+  <button class="btn btn_form_REJECTED" (click)="openForm()" type="submit">REJECTED</button>
+</div>
+<div *ngIf="contact_details.status=='Authorized'" style="margin-top: 2%;">
+ <h4 class="successfully" style="color: green">Form Verified and Submitted Successfully!</h4>
+</div>
+<ng-template #content let-modal>
+  <form autocomplete="off"  [formGroup]="feedbackForm" (ngSubmit)="onSubmit()">
+    <div class="modal_style">
+      <div class="modal-header ">
+        <h6>Call Feedback</h6>
+        <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="customer_info">
+          <p>
+            <label>Customer:</label>&nbsp;
+            <span>{{contact_details.customerFullName}}</span>
+          </p>
+          <p>
+            <label>Date & Time:</label>&nbsp;
+            <span>{{SystemDateTime}}</span>
+          </p>
+          <div class="formField">
+            <form autocomplete="off"  (ngSubmit)="onSubmit(feedbackForm)" [formGroup]="feedbackForm">
+              <fieldset class="form-group">
+                <label class="indicate_text">RESPONSE</label>
+                <div class="input_feild">
+                  <select class="form-control" id="callbackresponseid1"
+                    (change)="GetCallbackRemarksByResponseId($event.target.value)" formControlName="callbackresponseid"
+                    required>
+                    <option *ngFor="let itemRes of callbackResponseDcs" [value]="itemRes.CallbackResponseId">
+                      {{itemRes.DisplayText}}</option>
+                  </select>
+                </div>
+              </fieldset>
+              <fieldset class="form-group">
+                <label class="indicate_text">REMARKS</label>
+                <div class="input_feild">
+                  <select class="form-control" id="callbackremarksid1" (change)="OnRemarksChange($event.target.value)"
+                    formControlName="callbackremarksid" required>
+                    <option *ngFor="let itemRmk of callbackRemarksDcs" [value]="itemRmk.CallbackRemarksId">
+                      {{itemRmk.DisplayText}}</option>
+                  </select>
+                </div>
+              </fieldset>
+              <fieldset class="form-group" [hidden]="OtherFieldSet==false">
+                <div class="input_feild">
+                  <input type="text" class="form-control" id="otherremarks" formControlName="otherremarks">
+                </div>
+              </fieldset>
+              <fieldset class="form-group">
+                <label class="indicate_text">CALLBACK DATE & TIME</label>
+                <div class="input_feild dateTime">
+                  <input type="date" class="date form-control width_dob dateTime1" placeholder="Date" id="date1"
+                    formControlName="date" required />
+                  <input type="time" class="time form-control width_dob dateTime2" placeholder="Time" id="time1"
+                    formControlName="time" required />
+                  <!-- min="9:00" max="18:00"
+                    <select class="time_formate form-control" id="ampmtype1" formControlName="ampmtype" required>
+                    <option>AM</option>
+                    <option>PM</option>
+                  </select> -->
+                </div>
+              </fieldset>
+              <p class="text-center">
+                <button class="btn btn_form green_shad" [disabled]="!feedbackForm.valid" type="submit">SAVE</button>
+              </p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+</ng-template>
+<p-dialog [(visible)]="openClientFeedbackPopup" [modal]="true"   [style]="{width: '350px', minWidth: '200px'}" [minY]="70" 
+        [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+        <form autocomplete="off"  >
+          <div class="modal_style">
+            <div class="modal-header ">
+              <h6>Call Feedback</h6>
+              <button type="button" class="close" aria-label="Close" >
+                <span aria-hidden="true">&times;</span>
+              </button>
+            </div>
+            <div class="modal-body">
+              <div class="customer_info">
+                <p>
+                  <label>Customer:</label>&nbsp;
+                  <span>{{contact_details.customerFullName}}</span>
+                </p>
+                <p>
+                  <label>Date & Time:</label>&nbsp;
+                  <span>{{SystemDateTime}}</span>
+                </p>
+                <div class="formField">
+                  <form autocomplete="off"  (ngSubmit)="onSubmit(feedbackForm)" [formGroup]="feedbackForm">
+                    <fieldset class="form-group">
+                      <label class="indicate_text">RESPONSE</label>
+                      <div class="input_feild">
+                        <select class="form-control" id="callbackresponseid1"
+                          (change)="GetCallbackRemarksByResponseId($event.target.value)" formControlName="callbackresponseid"
+                          required>
+                          <option *ngFor="let itemRes of callbackResponseDcs" [value]="itemRes.CallbackResponseId">
+                            {{itemRes.DisplayText}}</option>
+                        </select>
+                      </div>
+                    </fieldset>
+                    <fieldset class="form-group">
+                      <label class="indicate_text">REMARKS</label>
+                      <div class="input_feild">
+                        <select class="form-control" id="callbackremarksid1" (change)="OnRemarksChange($event.target.value)"
+                          formControlName="callbackremarksid" required>
+                          <option *ngFor="let itemRmk of callbackRemarksDcs" [value]="itemRmk.CallbackRemarksId">
+                            {{itemRmk.DisplayText}}</option>
+                        </select>
+                      </div>
+                    </fieldset>
+                    <fieldset class="form-group" [hidden]="OtherFieldSet==false">
+                      <div class="input_feild">
+                        <input type="text" class="form-control" id="otherremarks" formControlName="otherremarks">
+                      </div>
+                    </fieldset>
+                    <fieldset class="form-group" [hidden]="remark_status_id=='21'">
+                      <label class="indicate_text">CALLBACK DATE & TIME</label>
+                      <div class="input_feild dateTime">
+                        <input type="date" class="date form-control width_dob dateTime1" placeholder="Date" id="date1"
+                          formControlName="date" required />
+                        <input type="time" class="time form-control width_dob dateTime2" placeholder="Time" id="time1"
+                          formControlName="time" required />
+                        <!-- min="9:00" max="18:00"
+                          <select class="time_formate form-control" id="ampmtype1" formControlName="ampmtype" required>
+                          <option>AM</option>
+                          <option>PM</option>
+                        </select> -->
+                      </div>
+                    </fieldset>
+                    <p class="text-center">
+                      <button class="btn btn_form green_shad" [disabled]="!feedbackForm.valid && remark_status_id!='21'" type="submit">SAVE</button>
+                    </p>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </form>
+        <p-footer>
+       
+        </p-footer>
+</p-dialog>
+<p-dialog [(visible)]="openBox" [modal]="true"   [style]="{width: '350px', minWidth: '200px'}" [minY]="70" 
+        [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+        <form autocomplete="off" >
+          <div class="modal_style">
+            <div class="modal-header ">
+              <h6 class="modal-title" id="modal-basic-title">Are you sure you want to reject this application?
+                <!--Assign {{name}}’s application form to - -->
+              </h6>
+         
+      
+            </div>
+            <div class="modal-content">
+              <p>Make sure you have tried calling this customer at least 3 times in the last 2 days.</p>
+            </div>
+            <div class="modal-footer text-center">
+              <a class="btn grn_bor_btn" (click)="openBox=false">DON’T REJECT</a>
+              <a class="btn red_btn" (click)="eKycRejectedByAppId(4)">REJECT</a>
+            </div>
+          </div>
+        </form>
+        <p-footer>
+       
+        </p-footer>
+</p-dialog>
+
+<p-dialog [(visible)]="showNumber" [modal]="true"   [style]="{width: '350px', minWidth: '200px'}" [minY]="70" 
+        [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+        {{contact_details.customerFullName}} : {{contact_details.mobile}}
+</p-dialog>
+
+
+<ngx-ui-loader [loaderId]="'loaderFourteen'"></ngx-ui-loader>

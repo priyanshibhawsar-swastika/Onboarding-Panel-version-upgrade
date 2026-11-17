@@ -1,0 +1,104 @@
+/* Switch ========================================================================== */
+$switch-checked-lever-bg: #CBEFDA;
+$switch-bg-color: #00A53C;
+$switch-unchecked-lever-bg: #D7D7D7;
+$switch-radius: 15px;
+$switch-unchecked-bg: #858585;
+$input-disabled-solid-color: 1px solid #DDD;
+
+.switch,
+.switch * {
+    -webkit-tap-highlight-color: transparent;user-select: none;
+}
+.switch label {
+    cursor: pointer;margin: 0px;
+    font-size: font-size(15); color: #9d9d9d;
+}
+
+.switch label input[type=checkbox] {
+    opacity: 0;width: 0;height: 0;
+    +.lever{
+        &:after{
+            animation: switch-shadow 0.4s;
+        }    
+    }
+
+    &:checked+.lever {
+        background-color:$switch-checked-lever-bg;
+        &:before,
+            &:after {
+            left: 17px;
+        }
+        &:after {
+            background-color:$switch-bg-color;animation: switch-shadow-color 0.4s;
+        }
+    }
+}
+
+.switch label .lever {
+    content: "";display: inline-block;position: relative;width:37px;height:14px;background-color:$switch-unchecked-lever-bg;
+    border-radius: $switch-radius;transition: background 0.3s ease;vertical-align: middle;
+    &:before,&:after {
+        content: "";position:absolute;display:inline-block;width:20px;height:20px;
+        border-radius:50%;left:1px;top:50%;transform:translateY(-50%);
+        transition:left 0.3s ease, background .3s ease, box-shadow 0.1s ease, transform .1s ease;
+
+    }
+    &:after {
+        background-color: $switch-unchecked-bg;
+
+    }
+}
+// radio button and checkbox button    
+
+// Switch active style
+input[type=checkbox]:checked:not(:disabled)~.lever:active::before,
+input[type=checkbox]:checked:not(:disabled).tabbed:focus~.lever::before {
+    background-color: $switch-bg-color;
+}
+ 
+input[type=checkbox]:not(:disabled)~.lever:active:before,
+input[type=checkbox]:not(:disabled).tabbed:focus~.lever::before {
+    background-color: rgba(0, 0, 0, .08);
+}
+
+// Disabled Styles
+.switch input[type=checkbox][disabled]+.lever {
+    cursor: default;
+    background-color: rgba(0, 0, 0, .12);
+}
+
+.switch label input[type=checkbox][disabled]+.lever:after,
+.switch label input[type=checkbox][disabled]:checked+.lever:after {
+    background-color: $input-disabled-solid-color;
+}
+
+// like btn switch
+.check-btn{
+    label{
+        span{
+            display: block;padding: 8px 12px;border: 1px solid $border-color;border-radius:.2rem;text-transform: uppercase;cursor: pointer;font-family: $font-med;
+        }
+        &:first-child{
+            span{
+                border-top-right-radius: 0;border-bottom-right-radius: 0;
+            }            
+        }
+        &:last-child{
+            span{
+                border-top-right-radius: .2rem;border-bottom-right-radius: .2rem;
+            }              
+        }
+        +label{
+            span{
+                border-radius: 0; border-left: 0;
+            }
+        }
+        input:checked{
+            + span{
+                background: $green; color: $white;border-color: $white;
+                ;
+            }
+        }
+    }
+}

@@ -1,0 +1,1447 @@
+<div class="contentContainer">
+
+  <header class="adminHeader">
+    <mat-toolbar class="fix-nav mb-0">
+      <span class="nav-spacer"></span>
+      <a class="nav_content" [ngClass]="{'active':isActive=='RBH'}" (click)="OnStatusClick('RBH')">New Application</a>
+      <a class="nav_content" [ngClass]="{'active':isActive=='modification'}"
+        (click)="OnStatusClick('modification')">Modification</a>
+    </mat-toolbar>
+  </header>
+
+
+  <div class="tab-slider-container m-80">
+
+
+    <div class="tab-slider-body" *ngIf="isActive == 'RBH'">
+
+      <div class="btn_section">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="app-search-toggle">
+              <button type="button" class="app-search-toggle__button" *ngIf="!applicationSearchOpen"
+              (click)="applicationSearchOpen = true" aria-label="Open application search">
+              <i class="fa fa-search" aria-hidden="true"></i>
+              </button>
+              <div class="app-search-toggle__fields" *ngIf="applicationSearchOpen">
+            <div class="search-hero" style="text-align: left;">
+              <label>Search by keword</label>
+              <input class="form-control fa" type="text" name="search" [(ngModel)]="searchTextForkyc" autocomplete="off"
+              placeholder="PAN, Client Code, Name, Email, Mobile">
+              <!--  -->
+            </div>
+              <button type="button" class="app-search-toggle__button" (click)="applicationSearchOpen = false"
+              aria-label="Close application search">
+              <i class="fa fa-times" aria-hidden="true"></i>
+              </button>
+              </div>
+          </div>
+          <div class="col-md-9">
+            <div class="row searchDate">
+              <div class="col-md-3">
+                <div class="search-hero">
+                  <label>Select Status</label>
+                    <select class="form-control" [(ngModel)]="applicationStatus">
+                      <option value="0">All</option>
+                      <option value="2">In Process</option>
+                      <option value="5">Pending Authorization</option>
+                      <option value="4">Rejected</option>
+                      <option value="7">Review</option>
+                      <option value="8">Pending eSign</option>
+                      <option value="9">Ready to dispatch</option>
+                      <option value="10">Dispatched</option>
+                      <option value="6">Authorized</option>
+                    </select>
+                  <!--  -->
+                </div>
+              </div>
+              <div class="col-md-3">
+                <label>From Date</label>
+                <input type="date"  class="form-control" [max]="futureDate" placeholder="Start Date" [min]="minimumDate" [(ngModel)]="frmDate">
+              </div>
+
+              <div class="col-md-3">
+                <label>To Date</label>
+                <input type="date"  class="form-control" placeholder="End Date" [max]="futureDate" [min]="frmDate" [(ngModel)]="toDate">
+              </div>
+
+              <div class="col-md-3">
+                <div class="mt-1">
+                  <label class="d-block">&nbsp;</label>
+                  <button  (click)="searchByDate(applicationStatus ? applicationStatus : 0,1);" class="btn btn_form">Search</button>
+                  <button  (click)="resetForm();" class="btn btn_form ml-2">Reset</button>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+     
+
+
+
+      <!-- Load By default -->
+      <div *ngIf="searchByDateData">
+        <div class="downloadOption" >
+          <button type="button" class="btn btn_form m-0" [hidden]="statusId == 6"
+            (click)="sendReportToEmail();">send report to email</button>
+          <button type="button" class="btn btn_form m-0" *ngIf="statusId == 6"
+            (click)="SendAuthReportToEmail();">send report to email</button>
+        </div>
+        <!-- <div class="tab-slider-nav">
+          <ul class="tab-slider-tabs">
+            <li class="sub-tab-slider-trigger active" [class.active]="subViewMode == 'subtab2'" rel="subtab2"
+              (click)="subViewMode ='subtab2';getAllekycbyRBH(2, 1); page=1">
+              In-Process</li>
+            <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab5'" rel="subtab5"
+              (click)="subViewMode ='subtab5';getAllekycbyRBH(5, 1); page=1">
+              Pending Authorization</li>
+            <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab4'" rel="subtab4"
+              (click)="subViewMode ='subtab4';getAllekycbyRBH(4, 1); page=1">
+              Rejected</li>
+            <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab7'" rel="subtab7"
+              (click)="subViewMode ='subtab7';getAllekycbyRBH(7, 1); page=1">
+              Review</li>
+            <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab8'" rel="subtab8"
+              (click)="subViewMode ='subtab8';getAllekycbyRBH(8, 1); page=1">
+              Pending eSign</li>
+            <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab9'" rel="subtab9"
+              (click)="subViewMode ='subtab9';getAllekycbyRBH(9, 1); page=1">
+              Ready to dispatch</li>
+
+            <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab10'" rel="subtab10"
+              (click)="subViewMode ='subtab10';getAllekycbyRBH(10, 1); page=1">
+              Dispatched</li>
+            <li class="sub-tab-slider-trigger" [class.active]="subViewMode == 'subtab6'" rel="subtab6"
+              (click)="subViewMode ='subtab6';getAllekycbyRBH(6, 1); page=1">
+              Authorized</li>
+          </ul>
+        </div> -->
+
+        <div class="tab-slider-container" [ngSwitch]="subViewMode">
+          <div id="subtab2" class="tab-slider-body-new" *ngSwitchCase="'subtab2'">
+            <form autocomplete="off"  class="form-horizontal table-responsive">
+              <table class="table table-striped app-data-table" [mfData]="searchByDateData" #mf="mfDataTable" [mfRowsOnPage]="1000">
+                <thead>
+                  <tr>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="custMobile">Mobile</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerEmail">Email</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="PanNumber">PAN Number</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">KYC</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="BranchName">Branch</mfDefaultSorter>
+                    </th>
+
+
+
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerCreatedDate">Date/Time</mfDefaultSorter>
+                    </th>
+
+
+                    <!-- <th style="width: 10%">
+                        <mfDefaultSorter by="pdf">Rejected Remarks</mfDefaultSorter>
+                      </th> -->
+                    <!-- <th style="width: 10%">
+                      Lead Transfer
+                    </th>
+                    <th style="width: 10%">
+                      Delete KYC
+                    </th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item_employee of mf.data;let i = index">
+                    <td>{{item_employee.CustomerName}}</td>
+                    <td>{{item_employee.ClientCode}}</td>
+                    <td>{{item_employee.custMobile}}</td>
+                    <td>{{item_employee.CustomerEmail}}</td>
+                    <td>{{item_employee.PanNumber}}</td>
+                    <td>{{item_employee.RMName}}</td>
+                    <td>{{item_employee.KYCName}}</td>
+                    <td>{{item_employee.BranchName}}</td>
+                    <td>{{item_employee.CustomerCreatedDate}}</td>
+                    <!-- <td (click)="viewAllRemark(item_employee,item_employee.StatusId)"><img
+                        style="margin-left: 30px;cursor: pointer;width: 25px;"
+                        src="./../../../assets/images/comment.png" title="Remarks"></td> -->
+                    <!-- <td class="text-center" (click)="transferToKycByAdmin(item_employee,item_employee.StatusId)"><img
+                        style="cursor: pointer; ;" src="./../../../assets/images/transfer_kyc.png"
+                        title="Lead Transfer"></td>
+                    <td class="text-center" (click)="deleteModal(item_employee)">
+                      <img style="cursor: pointer;" src="./../../../assets/images/delete.png" title="Delete KYC"></td> -->
+                  </tr>
+
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="pagination_section" colspan="10">
+                      <div class="CustomPagination">
+                        <nav aria-label="Page navigation example">
+                          <ul class="pagination">
+                            <!-- <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountArray">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="getAllekycbyRBH(2,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li> -->
+                              <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountSearchArrayDate">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="searchByDate(2,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </form>
+          </div>
+
+          <div id="subtab5" class="tab-slider-body-new" *ngSwitchCase="'subtab5'">
+            <form autocomplete="off"  class="form-horizontal">
+              <!-- <div class="btn_section">
+              <div class="row">
+                <div class="col-md-6">
+                  <div class="search-hero" style="text-align: left;">
+                    <input class="form-control fa" type="text" name="search" [(ngModel)]="searchText" autocomplete="off"
+                      placeholder="&#61442;  Start searching for a User">
+                  </div>
+                </div>
+              </div>
+            </div> -->
+              <div class="table-responsive">
+
+                <table class="table table-striped app-data-table" [mfData]="searchByDateData" #mf="mfDataTable">
+                  <thead>
+                    <tr>
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter>
+                      </th>
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                      </th>
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="PanNumber">PAN Number</mfDefaultSorter>
+                      </th>
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                      </th>
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="RMName">KYC</mfDefaultSorter>
+                      </th>
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="BranchName">Branch</mfDefaultSorter>
+                      </th>
+
+
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="CustomerCreatedDate">Date/Time</mfDefaultSorter>
+                      </th>
+
+
+                      <!-- <th style="width: 10%">
+                          <mfDefaultSorter by="pdf">Rejected Remarks</mfDefaultSorter>
+                        </th> -->
+                      <!-- <th style="width: 10%">
+                        Lead Transfer
+                      </th>
+                      <th style="width: 10%">
+                        Delete KYC
+                      </th> -->
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item_employee of mf.data;let i = index">
+                      <td>{{item_employee.CustomerName}}</td>
+                      <td>{{item_employee.ClientCode}}</td>
+                      <td>{{item_employee.PanNumber}}</td>
+                      <td>{{item_employee.RMName}}</td>
+                      <td>{{item_employee.KYCName}}</td>
+                      <td>{{item_employee.BranchName}}</td>
+                      <td>{{item_employee.CustomerCreatedDate}}</td>
+                      <!-- <td (click)="viewAllRemark(item_employee,item_employee.StatusId)"><img
+                          style="margin-left: 30px;cursor: pointer;width: 25px;"
+                          src="./../../../assets/images/comment.png" title="Remarks"></td> -->
+                      <!-- <td class="text-center" (click)="transferToKycByAdmin(item_employee,item_employee.StatusId)"><img
+                          style="cursor: pointer; ;" src="./../../../assets/images/transfer_kyc.png"
+                          title="Lead Transfer"></td>
+                      <td class="text-center" (click)="deleteModal(item_employee)">
+                        <img style="cursor: pointer;" src="./../../../assets/images/delete.png" title="Delete KYC"></td> -->
+                    </tr>
+
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td class="pagination_section" colspan="10">
+                        <div class="CustomPagination">
+                          <nav aria-label="Page navigation example">
+                            <ul class="pagination">
+                              <!-- <li class="page-item" [ngClass]="{'active': page==pagination}"
+                                *ngFor="let pagination of pageCountArray">
+                                <a class="page-link" href="javascript:void(0)"
+                                  (click)="getAllekycbyRBH(5,pagination); page=pagination">
+                                  {{pagination}}
+                                </a></li> -->
+                                <li class="page-item" [ngClass]="{'active': page==pagination}"
+                                *ngFor="let pagination of pageCountSearchArrayDate">
+                                <a class="page-link" href="javascript:void(0)"
+                                  (click)="searchByDate(5,pagination); page=pagination">
+                                  {{pagination}}
+                                </a></li>
+                            </ul>
+                          </nav>
+                        </div>
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </div>
+            </form>
+          </div>
+
+
+          <!-- --------------------------------------------- -->
+
+          <div id="subtab8" class="tab-slider-body-new" *ngSwitchCase="'subtab8'">
+            <form autocomplete="off"  class="form-horizontal table-responsive">
+              <table class="table table-striped app-data-table" [mfData]="searchByDateData" #mf="mfDataTable" [mfRowsOnPage]="25">
+                <thead>
+                  <tr>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="PanNumber">PAN Number</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">KYC</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="BranchName">Branch</mfDefaultSorter>
+                    </th>
+
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerCreatedDate">Date/Time</mfDefaultSorter>
+                    </th>
+
+
+                    <!-- <th style="width: 10%">
+                        <mfDefaultSorter by="pdf">Rejected Remarks</mfDefaultSorter>
+                      </th> -->
+                    <!-- <th style="width: 10%">
+                      Lead Transfer
+                    </th>
+                    <th style="width: 10%">
+                      Delete KYC
+                    </th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item_employee of mf.data;let i = index">
+                    <td>{{item_employee.CustomerName}}</td>
+                    <td>{{item_employee.ClientCode}}</td>
+                    <td>{{item_employee.PanNumber}}</td>
+                    <td>{{item_employee.RMName}}</td>
+                    <td>{{item_employee.KYCName}}</td>
+                    <td>{{item_employee.BranchName}}</td>
+                    <td>{{item_employee.CustomerCreatedDate}}</td>
+                    <!-- <td (click)="viewAllRemark(item_employee,item_employee.StatusId)"><img
+                        style="margin-left: 30px;cursor: pointer;width: 25px;"
+                        src="./../../../assets/images/comment.png" title="Remarks"></td> -->
+                    <!-- <td class="text-center" (click)="transferToKycByAdmin(item_employee,item_employee.StatusId)"><img
+                        style="cursor: pointer; ;" src="./../../../assets/images/transfer_kyc.png"
+                        title="Lead Transfer"></td>
+                    <td class="text-center" (click)="deleteModal(item_employee)">
+                      <img style="cursor: pointer;" src="./../../../assets/images/delete.png" title="Delete KYC"></td> -->
+                  </tr>
+
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="pagination_section" colspan="10">
+                      <div class="CustomPagination">
+                        <nav aria-label="Page navigation example">
+                          <ul class="pagination">
+                            <!-- <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountArray">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="getAllekycbyRBH(8,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li> -->
+                              <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountSearchArrayDate">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="searchByDate(8,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </form>
+          </div>
+
+          <div id="subtab9" class="tab-slider-body-new" *ngSwitchCase="'subtab9'">
+            <form autocomplete="off"  class="form-horizontal table-responsive">
+              <table class="table table-striped app-data-table" [mfData]="searchByDateData" #mf="mfDataTable" [mfRowsOnPage]="25">
+                <thead>
+                  <tr>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="PanNumber">PAN Number</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">KYC</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="BranchName">Branch</mfDefaultSorter>
+                    </th>
+
+
+
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerCreatedDate">Date/Time</mfDefaultSorter>
+                    </th>
+
+
+                    <!-- <th style="width: 10%">
+                        <mfDefaultSorter by="pdf">Rejected Remarks</mfDefaultSorter>
+                      </th> -->
+                    <!-- <th style="width: 10%">
+                      Lead Transfer
+                    </th>
+                    <th style="width: 10%">
+                      Delete KYC
+                    </th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item_employee of mf.data;let i = index">
+                    <td>{{item_employee.CustomerName}}</td>
+                    <td>{{item_employee.ClientCode}}</td>
+                    <td>{{item_employee.PanNumber}}</td>
+                    <td>{{item_employee.RMName}}</td>
+                    <td>{{item_employee.KYCName}}</td>
+                    <td>{{item_employee.BranchName}}</td>
+                    <td>{{item_employee.CustomerCreatedDate}}</td>
+                    <!-- <td (click)="viewAllRemark(item_employee,item_employee.StatusId)"><img
+                        style="margin-left: 30px;cursor: pointer;width: 25px;"
+                        src="./../../../assets/images/comment.png" title="Remarks"></td> -->
+                    <!-- <td class="text-center" (click)="transferToKycByAdmin(item_employee,item_employee.StatusId)"><img
+                        style="cursor: pointer; ;" src="./../../../assets/images/transfer_kyc.png"
+                        title="Lead Transfer"></td>
+                    <td class="text-center" (click)="deleteModal(item_employee)">
+                      <img style="cursor: pointer;" src="./../../../assets/images/delete.png" title="Delete KYC"></td> -->
+                  </tr>
+
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="pagination_section" colspan="10">
+                      <div class="CustomPagination">
+                        <nav aria-label="Page navigation example">
+                          <ul class="pagination">
+                            <!-- <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountArray">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="getAllekycbyRBH(9,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li> -->
+                              <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountSearchArrayDate">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="searchByDate(9,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </form>
+          </div>
+
+          <!-- ------------------------- -->
+
+          <div id="subtab4" class="tab-slider-body-new" *ngSwitchCase="'subtab4'">
+            <form autocomplete="off"  class="form-horizontal table-responsive">
+              <table class="table table-striped app-data-table" [mfData]="searchByDateData" #mf="mfDataTable" [mfRowsOnPage]="25">
+                <thead>
+                  <tr>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="PanNumber">PAN Number</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">KYC</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="BranchName">Branch</mfDefaultSorter>
+                    </th>
+
+
+
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerCreatedDate">Date/Time</mfDefaultSorter>
+                    </th>
+
+
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="pdf">Rejected Remarks</mfDefaultSorter>
+                    </th>
+                    <!-- <th style="width: 10%">
+                      Lead Transfer
+                    </th>
+                    <th style="width: 10%">
+                      Delete KYC
+                    </th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item_employee of mf.data;let i = index">
+                    <td>{{item_employee.CustomerName}}</td>
+                    <td>{{item_employee.ClientCode}}</td>
+                    <td>{{item_employee.PanNumber}}</td>
+                    <td>{{item_employee.RMName}}</td>
+                    <td>{{item_employee.KYCName}}</td>
+                    <td>{{item_employee.BranchName}}</td>
+                    <td>{{item_employee.CustomerCreatedDate}}</td>
+                    <td (click)="viewAllRemark(item_employee,item_employee.StatusId)"><img
+                        style="margin-left: 30px;cursor: pointer;width: 25px;"
+                        src="./../../../assets/images/comment.png" title="View Remarks"></td>
+                    <!-- <td class="text-center" (click)="transferToKycByAdmin(item_employee,item_employee.StatusId)"><img
+                        style="cursor: pointer; ;" src="./../../../assets/images/transfer_kyc.png"
+                        title="Lead Transfer"></td>
+                    <td class="text-center" (click)="deleteModal(item_employee)">
+                      <img style="cursor: pointer;" src="./../../../assets/images/delete.png" title="Delete KYC"></td> -->
+                  </tr>
+
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="pagination_section" colspan="10">
+                      <div class="CustomPagination">
+                        <nav aria-label="Page navigation example">
+                          <ul class="pagination">
+                            <!-- <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountArray">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="getAllekycbyRBH(4,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li> -->
+                              <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountSearchArrayDate">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="searchByDate(4,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </form>
+          </div>
+          
+          <div id="subtab7" class="tab-slider-body-new" *ngSwitchCase="'subtab7'">
+            <form autocomplete="off"  class="form-horizontal table-responsive">
+              <table class="table table-striped app-data-table" [mfData]="searchByDateData" #mf="mfDataTable" [mfRowsOnPage]="25">
+                <thead>
+                  <tr>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="PanNumber">PAN Number</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">KYC</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="BranchName">Branch</mfDefaultSorter>
+                    </th>
+
+
+
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerCreatedDate">Date/Time</mfDefaultSorter>
+                    </th>
+
+
+                    <!-- <th style="width: 10%">
+                        <mfDefaultSorter by="pdf">Rejected Remarks</mfDefaultSorter>
+                      </th> -->
+                    <!-- <th style="width: 10%">
+                      Lead Transfer
+                    </th>
+                    <th style="width: 10%">
+                      Delete KYC
+                    </th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item_employee of mf.data;let i = index">
+                    <td>{{item_employee.CustomerName}}</td>
+                    <td>{{item_employee.ClientCode}}</td>
+                    <td>{{item_employee.PanNumber}}</td>
+                    <td>{{item_employee.RMName}}</td>
+                    <td>{{item_employee.KYCName}}</td>
+                    <td>{{item_employee.BranchName}}</td>
+                    <td>{{item_employee.CustomerCreatedDate}}</td>
+                    <!-- <td (click)="viewAllRemark(item_employee,item_employee.StatusId)"><img
+                        style="margin-left: 30px;cursor: pointer;width: 25px;"
+                        src="./../../../assets/images/comment.png" title="Remarks"></td> -->
+                    <!-- <td class="text-center" (click)="transferToKycByAdmin(item_employee,item_employee.StatusId)"><img
+                        style="cursor: pointer; ;" src="./../../../assets/images/transfer_kyc.png"
+                        title="Lead Transfer"></td>
+                    <td class="text-center" (click)="deleteModal(item_employee)">
+                      <img style="cursor: pointer;" src="./../../../assets/images/delete.png" title="Delete KYC"></td> -->
+                  </tr>
+
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="pagination_section" colspan="10">
+                      <div class="CustomPagination">
+                        <nav aria-label="Page navigation example">
+                          <ul class="pagination">
+                            <!-- <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountArray">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="getAllekycbyRBH(7,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li> -->
+                              <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountSearchArrayDate">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="searchByDate(7,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </form>
+          </div>
+
+          <div id="subtab10" class="tab-slider-body-new" *ngSwitchCase="'subtab10'">
+            <form autocomplete="off"  class="form-horizontal table-responsive">
+              <table class="table table-striped app-data-table" [mfData]="searchByDateData" #mf="mfDataTable" [mfRowsOnPage]="25">
+                <thead>
+                  <tr>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="PanNumber">PAN Number</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">KYC</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="BranchName">Branch</mfDefaultSorter>
+                    </th>
+
+
+
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerCreatedDate">Date/Time</mfDefaultSorter>
+                    </th>
+
+
+                    <!-- <th style="width: 10%">
+                        <mfDefaultSorter by="pdf">Rejected Remarks</mfDefaultSorter>
+                      </th> -->
+                    <!-- <th style="width: 10%">
+                      Lead Transfer
+                    </th>
+                    <th style="width: 10%">
+                      Delete KYC
+                    </th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item_employee of mf.data;let i = index">
+                    <td>{{item_employee.CustomerName}}</td>
+                    <td>{{item_employee.ClientCode}}</td>
+                    <td>{{item_employee.PanNumber}}</td>
+                    <td>{{item_employee.RMName}}</td>
+                    <td>{{item_employee.KYCName}}</td>
+                    <td>{{item_employee.BranchName}}</td>
+                    <td>{{item_employee.CustomerCreatedDate}}</td>
+                    <!-- <td (click)="viewAllRemark(item_employee,item_employee.StatusId)"><img
+                        style="margin-left: 30px;cursor: pointer;width: 25px;"
+                        src="./../../../assets/images/comment.png" title="Remarks"></td> -->
+                    <!-- <td class="text-center" (click)="transferToKycByAdmin(item_employee,item_employee.StatusId)"><img
+                        style="cursor: pointer; ;" src="./../../../assets/images/transfer_kyc.png"
+                        title="Lead Transfer"></td>
+                    <td class="text-center" (click)="deleteModal(item_employee)">
+                      <img style="cursor: pointer;" src="./../../../assets/images/delete.png" title="Delete KYC"></td> -->
+                  </tr>
+
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="pagination_section" colspan="10">
+                      <div class="CustomPagination">
+                        <nav aria-label="Page navigation example">
+                          <ul class="pagination">
+                            <!-- <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountArray">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="getAllekycbyRBH(10,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li> -->
+                              <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountSearchArrayDate">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="searchByDate(10,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </form>
+          </div>
+
+          <div id="subtab6" class="tab-slider-body-new" *ngSwitchCase="'subtab6'">
+            <form autocomplete="off"  class="form-horizontal table-responsive">
+              <table class="table table-striped app-data-table" [mfData]="searchByDateData" #mf="mfDataTable" [mfRowsOnPage]="25">
+                <thead>
+                  <tr>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="PanNumber">PAN Number</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">KYC</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="BranchName">Branch</mfDefaultSorter>
+                    </th>
+
+
+
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerCreatedDate">Date/Time</mfDefaultSorter>
+                    </th>
+
+
+                    <!-- <th style="width: 10%">
+                        <mfDefaultSorter by="pdf">Rejected Remarks</mfDefaultSorter>
+                      </th> -->
+                    <!-- <th style="width: 10%">
+                        Lead Transfer
+                      </th>
+                      <th style="width: 10%">
+                        Delete KYC
+                      </th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item_employee of mf.data;let i = index">
+                    <td>{{item_employee.CustomerName}}</td>
+                    <td>{{item_employee.ClientCode}}</td>
+                    <td>{{item_employee.PanNumber}}</td>
+                    <td>{{item_employee.RMName}}</td>
+                    <td>{{item_employee.KYCName}}</td>
+                    <td>{{item_employee.BranchName}}</td>
+                    <td>{{item_employee.CustomerCreatedDate}}</td>
+                    <!-- <td (click)="viewAllRemark(item_employee,item_employee.StatusId)"><img
+                        style="margin-left: 30px;cursor: pointer;width: 25px;"
+                        src="./../../../assets/images/comment.png" title="Remarks"></td> -->
+                    <!-- <td class="text-center" (click)="transferToKycByAdmin(item_employee,item_employee.StatusId)"><img style="cursor: pointer; ;"
+                          src="./../../../assets/images/transfer_kyc.png" title="Lead Transfer"></td> -->
+                    <!-- <td class="text-center" (click)="deleteModal(item_employee)">
+                        <img style="cursor: pointer;" src="./../../../assets/images/delete.png"
+                          title="Delete KYC"></td> -->
+                  </tr>
+
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="pagination_section" colspan="10">
+                      <div class="CustomPagination">
+                        <nav aria-label="Page navigation example">
+                          <ul class="pagination">
+                            <!-- <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountArray">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="getAllekycbyRBH(6,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li> -->
+                              <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountSearchArrayDate">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="searchByDate(6,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </form>
+          </div>
+
+          <div  id="subtab0" class="tab-slider-body-new" *ngSwitchCase="'subtab0'">
+            <form autocomplete="off"  class="form-horizontal table-responsive">
+              <table class="table table-striped app-data-table" [mfData]="searchByDateData" #mf="mfDataTable">
+                <thead>
+                  <tr>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerName">Customer Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="custMobile">Mobile</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerEmail">Email</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="PanNumber">PAN Number</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">KYC</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="RMName">Status</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="BranchName">Branch</mfDefaultSorter>
+                    </th>
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="CustomerCreatedDate">Date/Time</mfDefaultSorter>
+                    </th>
+    
+    
+                    <th style="width: 10%">
+                      <mfDefaultSorter by="pdf">Rejected Remarks</mfDefaultSorter>
+                    </th>
+                    <!-- <th style="width: 10%">
+                      Lead Transfer
+                    </th>
+                    <th style="width: 10%">
+                      Delete KYC
+                    </th> -->
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr *ngFor="let item_employee of mf.data;let i = index">
+                    <td>{{item_employee.CustomerName}}</td>
+                    <td>{{item_employee.ClientCode}}</td>
+                    <td><span *ngIf="item_employee.StatusId==2">{{item_employee.custMobile}}</span></td>
+                    <td><span *ngIf="item_employee.StatusId==2">{{item_employee.CustomerEmail}}</span></td>
+                    <td>{{item_employee.PanNumber}}</td>
+                    <td>{{item_employee.RMName}}</td>
+                    <td>{{item_employee.KYCName}}</td>
+                    <td>{{item_employee.StatusName}}</td>
+                    <td>{{item_employee.BranchName}}</td>
+                    <td>{{item_employee.CustomerCreatedDate}}</td>
+                    <td (click)="viewAllRemark(item_employee,item_employee.StatusId)">
+                      <img *ngIf="item_employee.Remark !==null" style="margin-left: 30px;cursor: pointer;width: 25px;"
+                        src="./../../../assets/images/comment.png" title="View Remarks"></td>
+                    <!-- <td class="text-center" (click)="transferToKycByAdmin(item_employee,item_employee.StatusId)"><img
+                        style="cursor: pointer;" *ngIf="item_employee.StatusId ==2" src="./../../../assets/images/transfer_kyc.png" title="Lead Transfer">
+                    </td>
+                    <td class="text-center" *ngIf="item_employee.StatusId ==2" (click)="deleteModal(item_employee)">
+                      <img style="cursor: pointer;" src="./../../../assets/images/delete.png" title="Delete KYC"></td> -->
+                  </tr>
+    
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td class="pagination_section" colspan="10">
+                      <div class="CustomPagination">
+                        <nav aria-label="Page navigation example">
+                          <ul class="pagination">
+                            <!-- <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountSearchArrayDate">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="searchByDate(pagination); page=pagination">
+                                {{pagination}}
+                              </a></li> -->
+                              <li class="page-item" [ngClass]="{'active': page==pagination}"
+                              *ngFor="let pagination of pageCountSearchArrayDate">
+                              <a class="page-link" href="javascript:void(0)"
+                                (click)="searchByDate(0,pagination); page=pagination">
+                                {{pagination}}
+                              </a></li>
+                          </ul>
+                        </nav>
+                      </div>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </form>
+    
+          </div>
+        </div>
+
+
+
+      </div>
+
+
+      <div *ngIf="!searchByDateData" class="w-100 alert alert-danger text-center">Data not found</div>
+
+      <!-- search by date -->
+      
+
+    </div>
+
+    <!-- Modification -->
+    <div class="tab-slider-body" *ngIf="isActive == 'modification'">
+
+      <div class="btn_section">
+        <div class="row">
+          <div class="col-md-3">
+            <div class="app-search-toggle">
+              <button type="button" class="app-search-toggle__button" *ngIf="!modificationSearchOpen"
+                (click)="modificationSearchOpen = true" aria-label="Open modification search">
+                <i class="fa fa-search" aria-hidden="true"></i>
+              </button>
+              <div class="app-search-toggle__fields" *ngIf="modificationSearchOpen">
+            <div class="search-hero" style="text-align: left;">
+              <label>Search by keword</label>
+              <input class="form-control fa" type="text" name="search" [(ngModel)]="searchTextForModify"
+                autocomplete="off" placeholder="Search" (keyup.enter)="onSearchChangeforModify($event.target.value)"
+                (blur)="onSearchChangeforModify($event.target.value)">
+              <!--  -->
+            </div>
+              <button type="button" class="app-search-toggle__button" (click)="modificationSearchOpen = false"
+                aria-label="Close modification search">
+                <i class="fa fa-times" aria-hidden="true"></i>
+              </button>
+              </div>
+          </div>
+          <div class="col-md-9">
+            <div class="row searchDate">
+              <div class="col-md-4">
+                <label>From Date</label>
+                <input type="date" class="form-control" placeholder="Start Date" [(ngModel)]="frmDateModify">
+              </div>
+
+              <div class="col-md-4">
+                <label>To Date</label>
+                <input type="date" class="form-control" placeholder="End Date" [(ngModel)]="toDateModify">
+              </div>
+
+              <div class="col-md-4">
+                <label class="d-block">&nbsp;</label>
+                <button [disabled]="!searchTextForModify && !frmDateModify" (click)="searchByDateModify();" class="btn btn_form mr-2">Search</button>
+                <button [disabled]="!searchTextForModify && !frmDateModify" (click)="resetFormModify();" class="btn btn_form">Reset</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div [hidden]="searchlengthM==0 || serchByDateResultModify">
+        <form autocomplete="off"  class="form-horizontal">
+
+          <table class="table table-striped app-data-table" [mfData]="searchdataM" #mf="mfDataTable" [mfRowsOnPage]="25">
+            <thead>
+              <tr>
+                <th style="width: 2%">
+                  <mfDefaultSorter by="srno">#</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                  <mfDefaultSorter by="ClientCode">Name</mfDefaultSorter>
+                </th>
+
+                <th style="width: 10%">
+                  <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                  <mfDefaultSorter by="ClientCode">Branch</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                  <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                </th>
+
+                <th style="width: 10%">
+                  <mfDefaultSorter by="RMName">Date Time</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                  <mfDefaultSorter by="Status">Status</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                  <mfDefaultSorter by="RMName">Type of modifications</mfDefaultSorter>
+                </th>
+
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item_employee of mf.data;let i = index">
+                <td>{{i + 1}}</td>
+                <td>{{item_employee.CustomerName}}</td>
+                <td>{{item_employee.ClientCode}}</td>
+                <td>{{item_employee.RMBranchName}}</td>
+                <td>{{item_employee.RMName}}</td>
+                <td>{{item_employee.RequestDate}}</td>
+                <td>{{item_employee.Status}}</td>
+                <td>{{item_employee.RequestTypeName}}</td>
+              </tr>
+
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="pagination_section" colspan="4">
+                  <mfBootstrapPaginator [rowsOnPageSet]="[25,50,100,200]"></mfBootstrapPaginator>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </form>
+
+      </div>
+
+      <div class="" [hidden]="searchlengthM>0 || serchByDateResultModify">
+
+        <div>
+
+
+          <div class="tab-slider-nav">
+            <ul class="tab-slider-tabs">
+              <li class="sub-tab-slider-trigger active" [class.active]="subViewModemodification == 'submtab11'" rel="submtab11"
+                (click)="subViewModemodification ='submtab11';getAllModification('open')">
+                Open</li>
+              <li class="sub-tab-slider-trigger" [class.active]="subViewModemodification == 'submtab12'" rel="submtab12"
+                (click)="subViewModemodification ='submtab12';getAllModification('Reject')">
+                Rejected</li>
+              <li class="sub-tab-slider-trigger active" [class.active]="subViewModemodification == 'submtab13'" rel="submtab13"
+                (click)="subViewModemodification ='submtab13';getAllModification('ReOpen')">
+                Re-open</li>
+              <li class="sub-tab-slider-trigger" [class.active]="subViewModemodification == 'submtab14'" rel="submtab14"
+                (click)="subViewModemodification ='submtab14';getAllModification('complete')">
+                Completed</li>
+
+            </ul>
+          </div>
+
+          <div class="tab-slider-container" [ngSwitch]="subViewModemodification">
+            <div id="submtab11" class="tab-slider-body-new" *ngSwitchCase="'submtab11'">
+              <form autocomplete="off"  class="form-horizontal">
+
+
+                <table class="table table-striped app-data-table" [mfData]=" modifyData" #mf="mfDataTable" [mfRowsOnPage]="15">
+                  <thead>
+                    <tr>
+                      <th style="width: 2%">
+                        <mfDefaultSorter by="srno">#</mfDefaultSorter>
+                      </th>
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="ClientCode">Name</mfDefaultSorter>
+                      </th>
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                      </th>
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="ClientCode">Branch</mfDefaultSorter>
+                      </th>
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                      </th>
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="RMName">Date Time</mfDefaultSorter>
+                      </th>
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="RMName"> Modification Type</mfDefaultSorter>
+                      </th>
+
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item_employee of mf.data;let i = index">
+                      <td>{{i + 1}}</td>
+                      <td>{{item_employee.CustomerName}}</td>
+                      <td>{{item_employee.ClientCode}}</td>
+                      <td>{{item_employee.RMBranchName}}</td>
+                      <td>{{item_employee.RMName}}</td>
+                      <td>{{item_employee.RequestDate}}</td>
+                      <td>{{item_employee.RequestTypeName}}</td>
+                    </tr>
+
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td class="pagination_section" colspan="4">
+                        <mfBootstrapPaginator [rowsOnPageSet]="[25,50,100,200]"></mfBootstrapPaginator>
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </form>
+            </div>
+
+            <div id="submtab13" class="tab-slider-body-new" *ngSwitchCase="'submtab13'">
+              <form autocomplete="off"  class="form-horizontal">
+
+
+                <table class="table table-striped app-data-table" [mfData]=" modifyData" #mf="mfDataTable" [mfRowsOnPage]="15">
+                  <thead>
+                    <tr>
+                      <th style="width: 2%">
+                        <mfDefaultSorter by="srno">#</mfDefaultSorter>
+                      </th>
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="ClientCode">Name</mfDefaultSorter>
+                      </th>
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                      </th>
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="ClientCode">Branch</mfDefaultSorter>
+                      </th>
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                      </th>
+
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="RMName">Date Time</mfDefaultSorter>
+                      </th>
+                      <th style="width: 10%">
+                        <mfDefaultSorter by="RMName"> Modification Type</mfDefaultSorter>
+                      </th>
+
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr *ngFor="let item_employee of mf.data;let i = index">
+                      <td>{{i + 1}}</td>
+                      <td>{{item_employee.CustomerName}}</td>
+                      <td>{{item_employee.ClientCode}}</td>
+                      <td>{{item_employee.RMBranchName}}</td>
+                      <td>{{item_employee.RMName}}</td>
+                      <td>{{item_employee.RequestDate}}</td>
+                      <td>{{item_employee.RequestTypeName}}</td>
+                    </tr>
+
+                  </tbody>
+                  <tfoot>
+                    <tr>
+                      <td class="pagination_section" colspan="4">
+                        <mfBootstrapPaginator [rowsOnPageSet]="[25,50,100,200]"></mfBootstrapPaginator>
+                      </td>
+                    </tr>
+                  </tfoot>
+                </table>
+              </form>
+            </div>
+
+            <div id="submtab14" class="tab-slider-body-new" *ngSwitchCase="'subtab14'">
+              <form autocomplete="off"  class="form-horizontal">
+                <div class="table-responsive">
+                  <table class="table table-striped app-data-table" [mfData]=" modifyData" #mf="mfDataTable" [mfRowsOnPage]="15">
+                    <thead>
+                      <tr>
+                        <th style="width: 2%">
+                          <mfDefaultSorter by="srno">#</mfDefaultSorter>
+                        </th>
+
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="ClientCode">Name</mfDefaultSorter>
+                        </th>
+
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                        </th>
+
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="ClientCode">Branch</mfDefaultSorter>
+                        </th>
+
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                        </th>
+
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="RMName">Date Time</mfDefaultSorter>
+                        </th>
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="RMName"> Modification Type</mfDefaultSorter>
+                        </th>
+
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item_employee of mf.data;let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{item_employee.CustomerName}}</td>
+                        <td>{{item_employee.ClientCode}}</td>
+                        <td>{{item_employee.RMBranchName}}</td>
+                        <td>{{item_employee.RMName}}</td>
+                        <td>{{item_employee.RequestDate}}</td>
+                        <td>{{item_employee.RequestTypeName}}</td>
+                      </tr>
+
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td class="pagination_section" colspan="4">
+                          <mfBootstrapPaginator [rowsOnPageSet]="[25,50,100,200]"></mfBootstrapPaginator>
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </form>
+            </div>
+
+            <div id="submtab12" class="tab-slider-body-new" *ngSwitchCase="'submtab12'">
+              <form autocomplete="off"  class="form-horizontal">
+                <div class="table-responsive">
+                  <table class="table table-striped app-data-table" [mfData]="modifyData " #mf="mfDataTable" [mfRowsOnPage]="25">
+                    <thead>
+                      <tr>
+                        <th style="width: 2%">
+                          <mfDefaultSorter by="srno">#</mfDefaultSorter>
+                        </th>
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="ClientCode">Name</mfDefaultSorter>
+                        </th>
+
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                        </th>
+
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="ClientCode">Branch</mfDefaultSorter>
+                        </th>
+
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                        </th>
+
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="RMName">Date Time</mfDefaultSorter>
+                        </th>
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="Remark">Remark</mfDefaultSorter>
+                        </th>
+                        <th style="width: 10%">
+                          <mfDefaultSorter by="RMName">Modification Type</mfDefaultSorter>
+                        </th>
+
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr *ngFor="let item_employee of mf.data;let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{item_employee.CustomerName}}</td>
+                        <td>{{item_employee.ClientCode}}</td>
+                        <td>{{item_employee.RMBranchName}}</td>
+                        <td>{{item_employee.RMName}}</td>
+                        <td>{{item_employee.RequestDate}}</td>
+                        <td>{{item_employee.Remark}}</td>
+                        <td>{{item_employee.RequestTypeName}}</td>
+                      </tr>
+
+                    </tbody>
+                    <tfoot>
+                      <tr>
+                        <td class="pagination_section" colspan="4">
+                          <mfBootstrapPaginator [rowsOnPageSet]="[25,50,100,200]"></mfBootstrapPaginator>
+                        </td>
+                      </tr>
+                    </tfoot>
+                  </table>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+
+      <div *ngIf="serchByDateResultModify">
+        <form autocomplete="off"  class="form-horizontal">
+
+          <table class="table table-striped app-data-table" [mfData]="searchByDateDataM" #mf="mfDataTable" [mfRowsOnPage]="15">
+            <thead>
+              <tr>
+                <th style="width: 2%">
+                  <mfDefaultSorter by="srno">#</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                  <mfDefaultSorter by="ClientCode">Name</mfDefaultSorter>
+                </th>
+
+                <th style="width: 10%">
+                  <mfDefaultSorter by="ClientCode">Client Code</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                  <mfDefaultSorter by="ClientCode">Branch</mfDefaultSorter>
+                </th>
+                <th style="width: 10%">
+                  <mfDefaultSorter by="RMName">RM Name</mfDefaultSorter>
+                </th>
+
+                <th style="width: 10%">
+                  <mfDefaultSorter by="RMName">Date Time</mfDefaultSorter>
+                </th>
+
+                <th style="width: 10%">
+                  <mfDefaultSorter by="RMName">Status</mfDefaultSorter>
+                </th>
+
+                <th style="width: 10%">
+                  <mfDefaultSorter by="RMName">Type of modification status</mfDefaultSorter>
+                </th>
+
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let item_employee of mf.data;let i = index">
+                <td>{{i + 1}}</td>
+                <td>{{item_employee.CustomerName}}</td>
+                <td>{{item_employee.ClientCode}}</td>
+                <td>{{item_employee.RMBranchName}}</td>
+                <td>{{item_employee.RMName}}</td>
+                <td>{{item_employee.RequestDate}}</td>
+                <td>{{item_employee.Status}}</td>
+                <td>{{item_employee.RequestTypeName}}</td>
+              </tr>
+
+            </tbody>
+            <tfoot>
+              <tr>
+                <td class="pagination_section" colspan="4">
+                  <mfBootstrapPaginator [rowsOnPageSet]="[25,50,100,200]"></mfBootstrapPaginator>
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- <ngx-ui-loader [loaderId]="'loaderOne'"></ngx-ui-loader> -->
+
+
+<p-dialog [(visible)]="viewRemark" [modal]="true" [responsive]="true" [style]="{width: '850px', minWidth: '200px'}"
+  [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+  <table class="table table-bordered table-striped remarkTable">
+    <thead>
+      <tr>
+        <th>Date</th>
+        <th>Remark</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let remark of viewremarks">
+        <td>{{remark.RemarkDate}}</td>
+        <td>{{remark.Remark}}</td>
+      </tr>
+
+      <!-- <tr>
+      <td>02/02/2020</td>
+      <td>Reference site about  a random Lipsum generator.</td>
+    </tr> -->
+    </tbody>
+  </table>
+</p-dialog>
+
+
+

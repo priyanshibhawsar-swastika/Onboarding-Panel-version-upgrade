@@ -1,0 +1,8 @@
+@import '../layout/payments/scss/variables/variables';
+*,:host{
+    
+    font-family: $font-family;
+}
+*,:host,body{
+    background-color: #F0F3F6 !important;
+}

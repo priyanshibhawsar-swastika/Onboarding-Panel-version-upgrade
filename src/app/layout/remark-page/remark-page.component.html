@@ -1,0 +1,119 @@
+<div class="remark-page-shell">
+<header class="remark-page-header">
+  <mat-toolbar class="fix-nav remark-page-nav">
+    <button type="button" mat-icon-button class="visible-md" (click)="toggleSidebar()">
+      <mat-icon aria-label="Side nav toggle icon">menu</mat-icon>
+    </button>
+
+    <div class="remark-page-title">Remarks</div>
+    <span class="nav-spacer"></span>
+    <ng-container *ngIf="!filter">
+      <a class="nav_content" [ngClass]="{'active':isActive==2}" (click)="getAllRemarkList(2)">In-Process</a>
+      <a class="nav_content" [ngClass]="{'active':isActive==5}" (click)="getAllRemarkList(5)">Pending Authorization</a>
+      <a class="nav_content" [ngClass]="{'active':isActive==4}" (click)="getAllRemarkList(4)">Rejected</a>
+      <a class="nav_content" [ngClass]="{'active':isActive==6}" (click)="getAllRemarkList(6)">Authorized</a>
+    </ng-container>
+
+    <div class="custom-search-form nav_content position-relative p-0 ml-3">
+      <div class="filter-icon text-right position-relative">
+        <a href="javascript:void(0)" title="Search remarks" (click)="openSearch()">
+          <i class="fa fa-search" *ngIf="!filter" aria-hidden="true"></i>
+        </a>
+        
+      </div>
+    </div>
+    <div class="custom-search-form nav_content remark-search" *ngIf="filter">
+      <input id="search" [(ngModel)]="searchText" (keypress)="Helper.omitSpecialChar($event)" type="text"
+        placeholder="Search remarks" aria-label="Search remarks">
+        <a href="javascript:void(0)" title="Close search" (click)="closeSearch()">
+          <i class="fa fa-times fa-search" *ngIf="filter" aria-hidden="true"></i>
+        </a>
+    </div>
+  </mat-toolbar>
+
+  <mat-toolbar class="fix_filter panel-heading remark-table-header">
+    <div class="filter_nav remark-table-columns">
+      <div class="row remark-table-column-row">
+        <div class="col-md-2"></div>
+        <div class="col-md-3">
+          <span class="filter_content_kyc">CUSTOMER</span>
+        </div>
+        <div class="col-md-3">
+          <span class="filter_content_kyc">FORM FIELD</span>
+        </div>
+        <div class="col-md-1">
+          <span class="filter_content_kyc">REMARK</span>
+        </div>
+        <div class="col-md-2">
+          <span class="filter_content_kyc">DATE / TIME</span>
+        </div>
+        <div class="remark-expand-heading"></div>
+      </div>
+    </div>
+  </mat-toolbar>
+</header>
+
+<div class="remark_content form_content remark-table">
+  <div *ngFor="let remark of reviewData;let i = index;" class="position-relative">
+
+    <div class="row remark-summary-row">
+      <div class="col-md-2 remark-owner">
+        <i aria-hidden="true" class="fa fa-comment-o comment_box comment_green"
+          [ngClass]="getDynamicClasses(remark)"></i> {{remark.remarkByUserType=='KYC' ? 'KYC' : 'RM'}}
+      </div>
+      <div class="col-md-3 remark-customer">
+        <p class="remark_text">{{remark.customerName}}</p>
+      </div>
+      <div class="col-md-3 text-justify remark-field">
+        <span class="remark_text" *ngIf="remarkId!=i">{{remark.remark_field_name_map}}</span>
+        <select class="form-control" [(ngModel)]="remark.remark_field"
+          (change)="getRemarkDetail(remark.eKYCId,$event.target.value)" *ngIf="openRemarkData && remarkId==i">
+          <option *ngFor="let feildList of remark_feild_list" [value]="feildList.remark_field">
+            {{feildList.remark_field_name}}</option>
+        </select>
+      </div>
+      <div class="col-md-2 remark">
+        <b>{{remark.remarks}}</b>
+      </div>
+      <div class="col-md-2 pl-1 remark-date">{{remark.remark_date}}</div>
+      <div class="open-remark-btn remark-expand"
+        (click)="openRemark(i, openRemarkData && remarkId==i ? false : true);getRemarkDetail(remark.eKYCId,remark.remark_field)">
+        <i class="fa" [ngClass]="{'fa-angle-up' : openRemarkData && remarkId==i, 'fa-angle-down' : remarkId!=i}"></i>
+      </div>
+    </div>
+
+    <div class="row content_row remark-detail" *ngIf="openRemarkData==true && remarkId==i">
+      <div class="msg_content" *ngFor="let remark_data of remarks">
+        <div class="row">
+          <div class="col-md-2">
+            <i aria-hidden="true" class="remarkBullate "
+              [ngClass]="getDynamicClasses(remark_data)"></i> {{remark_data.department_name=='KYC' ? 'KYC' : 'RM'}}
+          </div>
+          <div _ngcontent-c12="" class="col-md-7">{{remark_data.remarks}} </div>
+          <div class="col-md-2 time pl-0">{{remark_data.remark_date }}</div>
+        </div>
+      </div>
+
+      <div class="col-md-12 addRemark">
+        <div class="row">
+          <div class="col-md-2">
+            <i aria-hidden="true" class="remarkBullate green_bullate"></i>
+            <span>KYC</span>
+          </div>
+          <div _ngcontent-c12="" class="col-md-8">
+            <!-- <form [formGroup]="remarkForm"> -->
+            <input type="text" name="remark"  [(ngModel)]="remarksSend" (keypress)="Helper.omitSpecialChar($event)"
+              (keyup.enter)="sendRemarkMsg(remarksSend,remark.eKYCId,remark.remark_field)"
+              placeholder="Write your remark…">
+          <!-- </form> -->
+          </div>
+          <div class="col-md-2 time"><button class="fa fa-paper-plane"
+              (click)="sendRemarkMsg(remarksSend,remark.eKYCId,remark.remark_field)" type="submit"></button></div>
+        </div>
+      </div>
+
+    </div>
+    </div>
+  </div>
+
+</div>

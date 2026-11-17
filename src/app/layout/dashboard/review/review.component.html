@@ -1,0 +1,660 @@
+
+<div *ngIf="review_data.ekycFormType == 'ESign'" class="max_width550">
+  <div *ngIf="unlockEsign==false">
+    <h6 style="font-weight: 300">E-FORM</h6>
+
+    <div *ngIf="DownloadSignedFromForKYC.esignName"><strong>Esign Name: </strong> <span> {{DownloadSignedFromForKYC.esignName}}</span></div>
+    <div class="download_field d-flex my-3 align-items-center" *ngIf="review_data.status == 'Review'">
+      <a class="dw_btn m-0" target="_blank" (click)="CRS.getKycDocumentsNew(unSignedFromForKYC, 'updatedForm',review_data.eKycId)"><i
+          class="fa fa-cloud-download" aria-hidden="true"></i> Download updated Form</a>
+          <div class="customerID custome mt-0 rID--mt40 ml-3">
+            <p class="m-0">Client ID: <span class="cus_id">{{review_data.clientCode}}</span></p>
+          </div>
+    </div>
+    <div class="d-flex my-3 align-items-center" *ngIf="review_data.status != 'Review'">
+      <div class="download_field" >
+        <a  class="dw_btn m-0 mr-2" target="_blank" (click)="CRS.getKycDocumentsNew(SignedFromForKYC, 'eSignForm',review_data.eKycId)"><i
+            class="fa fa-cloud-download" aria-hidden="true"></i> Download Signed Form</a>
+        <a href="javascript:void(0);" (click)="openKraForm($event, item_employee)" class="dw_btn m-0">Generate KRA
+          PDF</a>
+      </div>
+      <div class="customerID custome mt-0 rID--mt40 ml-2">
+        <p class="m-0">Client ID: <span class="cus_id">{{review_data.clientCode}}</span></p>
+      </div>
+    </div>
+
+    <h4 style="margin-top: 3%;text-align: center;color: red;" *ngIf="review_data.status == 'PendingEsign'">This
+      Application is pending for e-Sign.</h4>
+      <!-- *ngIf="IsBtnStageChecked==false &&  review_data.status != 'PendingEsign'" -->
+    <div>
+      <span *ngIf="IsAnyrejected==false"><button *ngIf="review_data.status != 'Authorized'" type="submit" [disabled]="verified" class="btn btn_form mr-3"
+          (click)="review_data.status === 'Review' ?  checked(10) : confirmAuthorize()">FORM
+          VERIFIED   <span *ngIf="verified"  class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+            <span class="sr-only">Loading...</span>
+        </span></button></span>
+          <button type="submit"  *ngIf="IsAnyrejected==true" class="btn red_btn reject ml-0 text-uppercase"
+        (click)="openRejectedFrom(content)">Reject</button>
+
+      <!-- <button type="submit" [hidden]="review_data.status=='Authorized'" class="btn btn_form_REJECTED ml-0"
+        (click)="openRejectedFrom(content)">REJECTED</button> -->
+    </div>
+  </div>
+
+  <div *ngIf="unlockEsign==true">
+    <div class="check_boxField">
+      <input type="checkbox" (change)="toggleEditable($event)" id="test1">
+      <label for="test1">
+        <p>I have checked the form again.</p>
+        <p> After clicking on form verified, <b>e-Sign</b> will be unlocked.</p>
+      </label>
+    </div>
+    <button class="btn btn_form" (click)="acceptEkycId()" [disabled]="!buttonDisable" type="submit">Unlock
+      e-Sign</button>
+    <button class="btn btn_form_REJECTED" *ngIf="IsAnyrejected==true" (click)="openRejectedFrom(content)" type="submit">REJECTED</button>
+  </div>
+
+  <p-dialog [(visible)]="modalKraPDF" [modal]="true"   [style]="{width: '850px', minWidth: '200px'}"
+    [minY]="70" [maximizable]="true" [baseZIndex]="10000" [draggable]="false">
+    <div class="modal_style" style="max-width: 300px;">
+      <div class="modal-header p-0 border-0">
+        <h6>Generate KRA signed PDF</h6>
+      </div>
+      <!-- <p class="mb-3">{{ kraUserData.CustomerName }}</p> -->
+      <form autocomplete="off"  [formGroup]="kraForm" (ngSubmit)="submitKraForm()">
+        <fieldset class="form-group">
+          <label class="indicate_text m-0">Enter page number:</label>
+          <div class="input_feild">
+            <input type="text" class="form-control"
+              [ngClass]="{'is-invalid': kraForm.controls.pageNumber.invalid && (kraForm.controls.pageNumber.dirty || kraForm.controls.pageNumber.touched)}"
+              formControlName="pageNumber" />
+            <div class="invalid-feedback"
+              *ngIf="kraForm.controls.pageNumber.invalid && (kraForm.controls.pageNumber.dirty || kraForm.controls.pageNumber.touched)">
+              Please enter valid page number
+            </div>
+            <small>Note: Please enter comma separated number (Eg. 1,2,3,4)</small>
+          </div>
+        </fieldset>
+        <fieldset class="form-group">
+          <button type="submit" class="btn btn_form grayDisable" *ngIf="!kraForm.value.loading"
+            [disabled]="kraForm.invalid">Submit</button>
+          <button class="btn btn_form " *ngIf="kraForm.value.loading" [disabled]="true">Loading...</button>
+          <a href="javascript:void(0)" (click)="CRS.getKycDocumentsNew(kraPDFUrl, 'eSignForm',review_data.eKycId)" class="btn btn_form grayDisable mt-3" style="height: auto !important;"
+            *ngIf="kraPDFData.ResponseStatus && kraPDFUrl !==''">View generated PDF</a>
+        </fieldset>
+      </form>
+    </div>
+  </p-dialog>
+
+</div>
+
+<div class="" *ngIf="review_data.ekycFormType == 'Manual' && review_data.status != 'Dispatched'">
+  <h5>Review Offline Application</h5>
+  <div class="d-flex my-3 align-items-center">
+  <a class="dw_btn mt-0" target="_blank" (click)="openOfflinedoc(openimageviewver)"><i
+      class="fa fa-cloud-download" aria-hidden="true"></i> Verify Offline Documents</a>
+
+  <div class="vMalign image_feild">
+    <div class="rit_icon_section comment_icon my-0" (click)="open(contentRemarks, '43',false)"><i class="fa fa-comment-o"
+        [ngClass]="getSidebarClass(43)" aria-hidden="true"></i></div>
+   
+    <div class="customerID top7">
+      <p>Client ID: <span class="cus_id">{{review_data.clientCode}}</span></p>
+    </div>
+  </div>
+  </div>
+
+  <div>
+    <button type="submit" class="btn btn_form green_shad m-0 mr-3" *ngIf="IsAnyrejected==false" (click)="readyToDispatch()">Ready
+      to Dispatch</button>
+
+    <button type="submit" class="btn btn_form_REJECTED m-0" *ngIf="IsAnyrejected==true"
+      (click)="eKycRejectedByAppId()">REJECTED</button>
+  </div>
+</div>
+
+
+<div class="" *ngIf="review_data.ekycFormType == 'Manual' && review_data.status == 'Dispatched'">
+  <h6>Review</h6>
+  <div>
+    <!-- <pdf-viewer [(page)]="pageNo"  [autoresize]="true"  [src]="viewUnsignedPdf" [render-text]="true" ></pdf-viewer> -->
+    <div>
+      <div style="display: inline-block;vertical-align: middle;">
+        <div class="vMalign">
+          <img src="/assets/images/919_Equity_Form-5.jpg" height="100">
+        </div>
+
+        <a class="vMalign dw_btn" target="_blank" (click)="openInNew(viewUnsignedPdf)" download="viewUnsignedPdf"
+          style="margin: 7px 30px;">
+          <i class="fa fa-cloud-download" aria-hidden="true"></i> Download Form
+        </a>
+        <div class="vMalign image_feild">
+          <div class="rit_icon_section comment_icon" (click)="open(contentRemarks, '44',false)"><i
+              class="fa fa-comment-o" [ngClass]="getSidebarClass(44)" aria-hidden="true"></i></div>
+          <!-- <div class="rit_icon_section close_icon closeTrue" *ngIf="this.pan_rejected==true" (click)="open(content,'11',true)"><i class="fa fa-times-circle-o" aria-hidden="true"></i></div> -->
+          <!-- <div class="rit_icon_section close_icon"   (click)="open(contentRemarks,'44',true)"><i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(44)" aria-hidden="true"></i></div>
+      <div class="rit_icon_section rit_icon"><i class="fa fa-check-circle-o"  aria-hidden="true" [ngClass]="getSidebarAccepted(44)" (click)="resolveStatus(44)"></i></div> -->
+        </div>
+        <div class="customerID customerID--mt40">
+          <p>Client ID: <span class="cus_id">{{review_data.clientCode}}</span></p>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top: 10%;">
+      <div style="display: inline-block">
+        <img [src]="dispatchProof" height="100">
+      </div>
+      <div style="display: inline-block;vertical-align: middle;">
+        <a class="dw_btn" target="_blank" style="margin-top: 5%;margin-left: 20%;" (click)="openInNew(dispatchProof)"><i
+            class="fa fa-cloud-download" aria-hidden="true"></i> Download Courier Slip</a>
+      </div>
+      <div style="display: inline-block;vertical-align: middle;">
+        <a class="dw_btn" target="_blank" style="margin-top: 5%;margin-left: 30%;" (click)="openDispatchDetails=true"><i
+            class="fa fa-cloud-download" aria-hidden="true"></i> Dispatch Details</a>
+      </div>
+    </div>
+
+    <div style="margin-top: 10%;">
+      <button type="submit" class="btn btn_form green_shad"  [disabled]="verified" *ngIf="IsAnyrejected==false" (click)="confirmAuthorize()">Form
+        Verified <span *ngIf="verified"  class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+          <span class="sr-only">Loading...</span></span></button>
+
+      <button type="submit" class="btn btn_form_REJECTED" *ngIf="IsAnyrejected==true" (click)="eKycRejectedByAppId()">REJECT</button>
+    </div>
+  </div>
+</div>
+
+
+<section class="review-card" aria-labelledby="review-summary-title">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">APPLICATION SUMMARY</span>
+      <h2 id="review-summary-title">Review application</h2>
+      <p>Confirm the customer's submitted details before authorization.</p>
+    </div>
+  </div>
+<div class="reviewData">
+  <ul class="list-unstyled">
+    <li class="list-group-item">
+      <span class="title">
+        NAME
+      </span>
+      <span class="image_review">
+          {{ review_data.customerFullName }}
+      </span>
+  </li>
+  <li class="list-group-item">
+    <span class="title">
+      MOBILE NUMBER
+    </span>
+    <span class="image_review">
+        {{ leadDetail.mobile}}
+    </span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    EMAIL ADDRESS
+  </span>
+  <span class="image_review">
+    {{ leadDetail.email}}
+  </span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    PAN NUMBER
+  </span>
+  <span class="image_review">
+    {{ basicDetails.panNumber}}
+  </span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    MARITAL STATUS
+  </span>
+  <span class="image_review">
+    {{ basicDetails.maritalstatus}}
+  </span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    gender
+  </span>
+  <span class="image_review">
+    {{ basicDetails.gender}}
+  </span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    FATHER’S/SPOUSE’S NAME
+  </span>
+  <span class="image_review">
+    {{ basicDetails.fathername}}
+  </span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    MOTHER’S NAME
+  </span>
+  <span class="image_review">
+    {{ basicDetails.mothername}}
+  </span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+   Address
+  </span>
+  <span class="image_review">
+    {{ekyAddress.address1}} {{ekyAddress.address2}} {{ekyAddress.address3}} {{ekyAddress.city}} {{ekyAddress.statename}} - {{ekyAddress.pincode}}
+  </span>
+</li>
+</ul>
+<ul class="list-unstyled" *ngIf="!leadDetail.isReKra">
+<li class="list-group-item">
+  <span class="title">
+    Account Holder Name
+   </span>
+   <span class="image_review">
+    {{bankDetail.accountHolderName}}
+</span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    Bank Name
+   </span>
+   <span class="image_review">
+    {{bankDetail.bankName}}
+</span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    Branch Name
+   </span>
+   <span class="image_review">
+    {{bankDetail.bankBranch}}
+</span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    Account Number
+   </span>
+   <span class="image_review">
+    {{bankDetail.accountNumber}}
+  </span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    Ifsc Code
+   </span>
+   <span class="image_review">
+    {{bankDetail.ifscCode}}
+</span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    MICR
+   </span>
+   <span class="image_review">
+    {{bankDetail.micr}}
+</span>
+</li>
+</ul>
+<ul class="list-unstyled">
+<li class="list-group-item">
+  <span class="title">
+    ANNUAL INCOME
+   </span>
+   <span class="image_review">
+    {{regulatoryDetails.incomeName}}
+</span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    OCCUPATION
+   </span>
+   <span class="image_review">
+   {{regulatoryDetails.occupationName}}
+</span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    ARE YOU AFFILIATED TO ANY POLITICAL PARTY
+   </span>
+   <span class="image_review">
+    {{regulatoryDetails.isPoliticallyExposed? ' Yes' : 'No'}}
+   </span>
+   
+   
+</li>
+<li class="list-group-item">
+  <span class="title">
+    HOW LONG HAVE YOU BEEN TRADING
+   </span>
+   <span class="image_review">
+    {{regulatoryDetails.experienceName}}
+ </span>
+</li>
+<li class="list-group-item" *ngIf="!leadDetail.isReKra">
+  <span class="title">
+      KRA
+  </span>
+  <span class="image_review">
+      {{ ekyAddress.isKRA ? "Yes" : "No" }}
+  </span>
+</li>
+<li class="list-group-item" *ngIf="!leadDetail.isReKra">
+  <span class="title">
+    Penny Drop
+  </span>
+  <span class="image_review">
+      {{ bankDetail.isPennyDrop ? "Verified" : "Not Verified" }}
+  </span>
+</li>
+  <li class="list-group-item">
+    <span class="title">
+      DigiLocker
+    </span>
+    <span class="image_review">
+        {{ ekyAddress.isDigiLockerStatus ? "Yes" : "No" }}
+    </span>
+</li>
+  
+  <li class="list-group-item" *ngIf="!leadDetail.isReKra">
+    <span class="title">
+        DDPI
+    </span>
+    <span class="image_review">
+      {{ segmentDetails.IsDDPI ? "Yes" : "No" }}
+    </span>
+</li>
+    <li class="list-group-item" *ngIf="!leadDetail.isReKra">
+      <span class="title">
+          SELECTED DEMAT PLAN
+      </span>
+      <span class="image_review">
+          {{ plan ? plan : 'Standard' }}
+      </span>
+  </li>
+
+  <li class="list-group-item" *ngIf="!leadDetail.isReKra">
+      <span class="title">
+          SELECTED SEGMENTS
+      </span>
+      <span class="image_review d-flex justify-content-between align-items-center">
+          <ol class="selected-segments mr-2">
+              <li *ngIf="segment1">{{ segment1 }}</li>
+              <li *ngIf="segment2">{{ segment2 }}</li>
+              <li *ngIf="segment3">{{ segment3 }}</li>
+          </ol>
+      </span>
+  </li>
+  <li class="list-group-item" *ngIf="basicDetails.ReeKYCReason">
+    <span class="title">
+       Re-eKYC Reason
+    </span>
+    <span class="image_review d-flex justify-content-between align-items-center">
+      {{ basicDetails.ReeKYCReason }}
+    </span>
+</li>
+  </ul>
+</div>
+</section>
+
+<!--Guardian Details-->
+<section class="review-card" *ngIf="leadDetail.AccountType === 'MINOR'" aria-labelledby="review-guardian-title">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">GUARDIAN SUMMARY</span>
+      <h2 id="review-guardian-title">Guardian details</h2>
+      <p>Guardian information submitted for this minor application.</p>
+    </div>
+  </div>
+<div class="reviewData">
+<ul class="list-unstyled">
+<li class="list-group-item">
+  <span class="title">
+    GUARDIAN NAME
+  </span>
+  <span class="image_review">
+    {{ guardianBasicDetails.guardianName }}
+  </span>
+</li>
+
+
+
+<li class="list-group-item">
+  <span class="title">
+    PAN NUMBER
+  </span>
+  <span class="image_review">
+    {{ guardianPanDetail.guardianPan }}
+  </span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+    DATE OF BIRTH
+  </span>
+  <span class="image_review">
+    {{ guardianPanDetail.dobDisplay }}
+  </span>
+</li>
+<li class="list-group-item">
+  <span class="title">
+   Address
+  </span>
+  <span class="image_review">
+    {{guardianAddressDetails.address1}} {{guardianAddressDetails.address2}} {{guardianAddressDetails.address3}} {{guardianAddressDetails.city}} {{guardianAddressDetails.statename}} - {{guardianAddressDetails.pincode}}
+  </span>
+</li>
+</ul>
+</div>
+</section>
+
+<!--Brokerage-->
+<section class="review-card" *ngIf="!leadDetail.isReKra" aria-labelledby="review-brokerage-title">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">BROKERAGE PLAN</span>
+      <h2 id="review-brokerage-title">Brokerage</h2>
+      <p>Brokerage plan applied across segments.</p>
+    </div>
+  </div>
+  <div class="review-card__fields singalField">
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">STOCK</label>
+      </div>
+      <div class="review-card__detail-row">
+        <span>Delivery</span>
+        <strong>{{stock_delivery}} {{stock_delivery_slot}}</strong>
+      </div>
+      <div class="review-card__detail-row">
+        <span>Intraday</span>
+        <strong>{{stock_intraday}} {{stock_intraday_slot}}</strong>
+      </div>
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">DERIVATIVES</label>
+      </div>
+      <div class="review-card__detail-row">
+        <span>Futures</span>
+        <strong>{{brokerage_future}} {{brokerage_future_slot}}</strong>
+      </div>
+      <div class="review-card__detail-row">
+        <span>Options</span>
+        <strong>Rs. {{brokerage_option}} {{brokerage_option_slot}}</strong>
+      </div>
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">CURRENCY DERIVATIVES</label>
+      </div>
+      <div class="review-card__detail-row">
+        <span>Futures</span>
+        <strong>{{currency_future}} {{currency_future_slot}}</strong>
+      </div>
+      <div class="review-card__detail-row">
+        <span>Options</span>
+        <strong>Rs. {{currency_option}} {{currency_option_slot}}</strong>
+      </div>
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">COMMODITY DERIVATIVES</label>
+      </div>
+      <div class="review-card__detail-row">
+        <span>Futures</span>
+        <strong>{{commodities_future}} {{commodities_future_slot}}</strong>
+      </div>
+      <div class="review-card__detail-row">
+        <span>Options</span>
+        <strong>Rs. {{commodities_option}} {{commodities_option_slot}}</strong>
+      </div>
+    </section>
+  </div>
+</section>
+
+
+<ng-template #content let-modal>
+  <form autocomplete="off" class="reject-confirmation">
+    <div class="reject-confirmation__header">
+      <span class="fa fa-exclamation-circle reject-confirmation__icon" aria-hidden="true"></span>
+      <div class="reject-confirmation__heading">
+        <h2 id="modal-basic-title">Reject this application?</h2>
+        <p>This action will change the application status.</p>
+      </div>
+      <button type="button" class="reject-confirmation__close" aria-label="Close"
+        (click)="modal.dismiss('Cross click')">
+        <span aria-hidden="true">&times;</span>
+      </button>
+    </div>
+    <div class="reject-confirmation__message">
+      <p>Make sure you have tried calling this customer at least 3 times in the last 2 days.</p>
+    </div>
+    <div class="reject-confirmation__actions">
+      <button type="button" class="reject-confirmation__cancel"
+        (click)="modal.dismiss('Cross click')">Don’t reject</button>
+      <button type="button" [disabled]="loader" class="reject-confirmation__submit"
+        (click)="eKycRejectedByAppId()">
+        Reject
+        <span *ngIf="loader" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+          <span class="sr-only">Loading...</span>
+        </span>
+      </button>
+    </div>
+  </form>
+</ng-template>
+
+
+
+
+
+
+  <p-dialog 
+  [(visible)]="openDispatchDetails" 
+   
+  [style]="{width: '1000px', minWidth: '1000px'}"
+  [minY]="70" 
+  [maximizable]="true">
+  <h6>Courier Details</h6>
+  <p>Courier Name: <b>{{couriername}}</b></p>
+  <p>Tracking Id: <b>{{TrackingId}}</b></p>
+  <p>Note: <b>{{Note}}</b></p>
+</p-dialog>
+
+
+<ng-template #contentRemarks let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title" id="modal-basic-title">Remarks{{messages}}</h4>
+    <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="mesgs">
+    <div class="total_msgs">
+      <div class="msg_history" *ngFor="let message of remarkList;let i=index">
+        <div class="rec_msg incoming_msg" *ngIf="userName!=message.from">
+          <div class="received_msg">
+            <div class="row">
+              <div class="col-md-3">
+                <div *ngIf="message.team=='KYC'" class="name class_inline">KYC</div>
+                <div *ngIf="message.team=='SALES'" class="name class_inline">RM</div>
+              </div>
+              <div class="col-md-6">
+                <!--div class="received_withd_msg class_inline">-->
+                <p>{{message.remarks}}</p>
+              </div>
+              <div class="col-md-3 text-right">
+                <span class="time_date"> {{message.date}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="outgoing_msg" *ngIf="userName==message.from">
+          <div class="row">
+            <div class="col-md-3">
+              <div *ngIf="message.team=='KYC'" class="name_sent class_inline_sent">KYC</div>
+              <div *ngIf="message.team=='SALES'" class="name_sent class_inline_sent">RM</div>
+            </div>
+            <div class="col-md-6">
+              <div class="sent_msg card">
+                <p>{{message.remarks}}</p>
+              </div>
+            </div>
+            <div class="col-md-3 text-right">
+              <span class="time_date"> {{message.date}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="type_msg">
+      <div class="input_msg_write">
+        <input type="text" class="write_msg" (keypress)="Helper.omitSpecialChar($event)" [(ngModel)]="remarksSend" (keyup.enter)="sendMsg(remarksSend)"
+          placeholder="Write your remark" />
+        <button class="msg_send_btn" (click)="sendMsg(remarksSend)" [disabled]="remarksSend==''" type="submit"><i
+            class="fa fa-paper-plane-o" aria-hidden="true"></i></button>
+      </div>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Modal -->
+<div class="modal fade" id="accoutAuthorized" tabindex="-1" role="dialog" ria-labelledby="exampleModalLabel"
+aria-hidden="true" data-backdrop="static" data-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLongTitle">Account Authorization
+        </h5>
+      </div>
+      <div class="modal-body text-center">
+        <p class="mb-0 text-danger" style="
+        white-space: normal;
+        word-break: break-all;">{{authorizMessage}}</p>
+        <button type="button" class="btn btn_form larg_btn checked-btn w-auto mb-0" (click)="accountAuthorize()" data-dismiss="modal">Ok</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="modal fade" id="confirmAuthorize" tabindex="-1" role="dialog" ria-labelledby="exampleModalLabel"
+  aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+      <div class="modal-content">
+        <div class="modal-header border-0 justify-content-center">
+          <h5 class="modal-title" id="exampleModalLongTitle">Are you sure you want verify this form?</h5>
+        </div>
+        <div class="modal-body text-center">
+          <div class="d-flex align-items-center justify-content-center">
+            <button type="button" class="btn sign last-checked py-2 mt-0 mr-2" (click)="checked(10)" data-dismiss="modal">Yes</button>
+            <button type="button" class="btn py-2" data-dismiss="modal">No</button>
+          </div>
+        </div>
+      </div>
+    </div>
+</div>

@@ -1,0 +1,129 @@
+<section class="review-card" aria-labelledby="review-card-title">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">REGULATORY INFORMATION</span>
+      <h2 id="review-card-title">Regulatory details</h2>
+      <p>Review the customer's income, occupation and trading profile.</p>
+    </div>
+  </div>
+
+  <div class="review-card__fields">
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">ANNUAL INCOME</label>
+      </div>
+      <input class="form-control review-card__value" readonly [value]="basic.incomeName">
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">OCCUPATION</label>
+        <div class="review-card__actions" *ngIf="basic.StatusId==2" aria-label="Occupation actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for occupation"
+            (click)="openRemark( '22',false, 'OCCUPATION')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(22)" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="review-card__actions" [hidden]="basic.StatusId==2" aria-label="Occupation actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for occupation"
+            (click)="openRemark( '22',false, 'OCCUPATION')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(22)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            [hidden]=" basic.status=='Authorized' || basic.status=='ReadyToDispatch' || basic.status=='Dispatched'"
+            aria-label="Reject occupation"
+            (click)="openRemark('22',true, 'OCCUPATION')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(22)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            [hidden]=" basic.status=='Authorized' || basic.status=='ReadyToDispatch' || basic.status=='Dispatched'"
+            aria-label="Mark occupation as accepted"
+            (click)="CRMS.resolveRemark(22, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(22)" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <input class="form-control review-card__value" readonly [value]="basic.occupationName" />
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">ARE YOU AFFILIATED TO ANY POLITICAL PARTY?</label>
+        <div class="review-card__actions" *ngIf="basic.StatusId==2" aria-label="Political affiliation actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for political affiliation"
+            (click)="openRemark( '23',false, 'ARE YOU AFFILIATED TO ANY POLITICAL PARTY?')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(23)" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="review-card__actions" [hidden]="basic.StatusId==2" aria-label="Political affiliation actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for political affiliation"
+            (click)="openRemark( '23',false, 'ARE YOU AFFILIATED TO ANY POLITICAL PARTY?')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(23)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            [hidden]=" basic.status=='Authorized' || basic.status=='ReadyToDispatch' || basic.status=='Dispatched'"
+            aria-label="Reject political affiliation"
+            (click)="openRemark('23',true, 'ARE YOU AFFILIATED TO ANY POLITICAL PARTY?')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(23)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            [hidden]=" basic.status=='Authorized' || basic.status=='ReadyToDispatch' || basic.status=='Dispatched'"
+            aria-label="Mark political affiliation as accepted"
+            (click)="CRMS.resolveRemark(23, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(23)" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <input class="form-control select2 review-card__value" readonly [value]="basic.politicallyAffiliated == 1 ? 'Yes' : 'No'">
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label class="indicate_text">HOW LONG HAVE YOU BEEN TRADING?</label>
+        <div class="review-card__actions" *ngIf="basic.StatusId==2" aria-label="Trading experience actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for trading experience"
+            (click)="openRemark( '24',false, 'HOW LONG HAVE YOU BEEN TRADING?')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(24)" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="review-card__actions" [hidden]="basic.StatusId==2" aria-label="Trading experience actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for trading experience"
+            (click)="openRemark( '24',false, 'HOW LONG HAVE YOU BEEN TRADING?')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(24)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            [hidden]=" basic.status=='Authorized' || basic.status=='ReadyToDispatch' || basic.status=='Dispatched'"
+            aria-label="Reject trading experience"
+            (click)="openRemark('24',true, 'HOW LONG HAVE YOU BEEN TRADING?')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(24)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            [hidden]=" basic.status=='Authorized' || basic.status=='ReadyToDispatch' || basic.status=='Dispatched'"
+            aria-label="Mark trading experience as accepted"
+            (click)="CRMS.resolveRemark(24, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" [ngClass]="getSidebarAccepted(24)" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+      <input class="form-control review-card__value" disabled [value]="basic.experienceName" />
+    </section>
+  </div>
+
+  <div class="review-card__footer review-card__footer--bordered"
+    [hidden]="commonInfo.statusId==2 || commonInfo.status=='ReadyToDispatch' || commonInfo.status=='Dispatched' || commonInfo.status=='Authorized'">
+    <button type="button" [disabled]="loader" (click)="checked(5)" class="btn btn_form checked-btn">
+      Checked
+      <span *ngIf="loader" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+        <span class="sr-only">Loading...</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<app-remark #remarkModal></app-remark>

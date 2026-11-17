@@ -1,0 +1,444 @@
+<div class="contentContainer auditor-page app-themed-page">
+  <header class="w-100">
+    <mat-toolbar class="fix-nav">
+
+      <a class="nav_content" [ngClass]="{'active':tabActive=='accountOpen'}"
+        (click)="OnStatusClick('accountOpen')">New Account</a>
+      <a class="nav_content" [ngClass]="{'active':tabActive=='Modification'}"
+        (click)="tabActive!='Modification' ? OnStatusClick('Modification') : ''">Modification</a>
+      <a class="nav_content" [ngClass]="{'active':tabActive=='acReport'}"
+        (click)="OnStatusClick('acReport')">Account Report</a>
+      <a class="nav_content" [ngClass]="{'active':tabActive=='mdReport'}"
+        (click)="OnStatusClick('mdReport')">Modification Report</a>
+    </mat-toolbar>
+  </header>
+
+
+  <div class="app-themed-content tab-slider-body">
+  
+  <!--account open-->
+  <div *ngIf="tabActive=='accountOpen'">
+    <div class="app-themed-card auditor-section">
+    <div class="app-themed-toolbar auditor-toolbar">
+      <div class="app-themed-heading">
+        <span class="user-list-heading__eyebrow">ACCOUNT REVIEW</span>
+        <h2>New Account Applications</h2>
+        <!-- <p>Review approved customer accounts and supporting documents.</p> -->
+      </div>
+      <!-- <ul class="tab-slider-tabs w-auto" *ngIf="!searchlength">
+        <li class="tab-slider-trigger" [class.active]="viewMode == 'tab4'" rel="tab4"
+          (click)="viewMode ='tab4';getAuditorData(6,1,25);p = 1">
+          Authorized</li>
+      </ul> -->
+      <div class="custom-search-form app-themed-actions app-search-toggle">
+        <button type="button" class="app-search-toggle__button" *ngIf="!accountSearchOpen"
+          (click)="accountSearchOpen = true" aria-label="Open account search" title="Search applications">
+          <i class="fa fa-search" aria-hidden="true"></i>
+        </button>
+        <div class="app-search-toggle__fields" *ngIf="accountSearchOpen">
+          <input type="text" (keypress)="Helper.omitSpecialChar($event)" name="search"
+            [(ngModel)]="searchText" autocomplete="off" placeholder="Search applications"
+            aria-label="Search applications" (keyup.enter)="onSearchChange(searchText)">
+          <button type="button" class="app-search-toggle__button" *ngIf="searchText"
+            (click)="searchText = ''; onSearchChange('')" aria-label="Clear account search" title="Clear search">
+            <i class="fa fa-times" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="app-search-toggle__button"
+            (click)="accountSearchOpen = false; searchText = ''; onSearchChange('')"
+            aria-label="Close account search" title="Close search">
+          <i class="fa fa-times" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab1" class="app-data-table-scroll">
+        <table class="table table-striped mb-0 app-data-table">
+          <thead>
+            <tr>
+              <!-- <th style="width: 2%">
+                #
+              </th> -->
+              <th style="width: 15%">
+                Customer Name
+              </th>
+              <th style="width: 15%">
+                PAN Number
+              </th>
+              <th style="width: 15%">
+                Penny Drop
+              </th>
+              <th style="width: 15%">
+                RM Name
+              </th>
+              <th style="width: 15%">
+                KYC Person Name
+              </th>
+              <th style="width: 10%">
+                Branch
+              </th>
+              <th style="width: 10%">
+                Esign Name
+              </th>
+              <th style="width: 10%" *ngIf="searchlength">
+                Status
+              </th>
+              <th style="width: 10%">
+                PDF
+              </th>
+              <th style="width: 10%">
+                Documents
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let item_employee of ekycData | paginate: {itemsPerPage: pageSize, id: 'page', currentPage: p, totalItems: pageCount };let i = index ">
+              <!-- <td>{{i + 1}}</td> -->
+              <td>{{item_employee.CustomerName}}
+
+                 <span *ngIf="item_employee.IsRekyc && !item_employee.IsDormant" class="text-danger d-block">Re-eKYC</span>
+                  <span *ngIf="item_employee.IsRekyc && item_employee.IsDormant" class="text-danger d-block">Dormant</span>
+                  <span *ngIf="item_employee.IsFamilyMember" class="text-danger d-block familyMemberStatus">Family Member</span>
+                  <span *ngIf="item_employee.IsReKra" class="text-danger d-block">Re-KRA</span>
+              </td>
+              <td>{{item_employee.PanNumber}}</td>
+              <td>
+                <span *ngIf="item_employee.PennyDropStatus" class="text-success">Yes</span>
+                <span *ngIf="!item_employee.PennyDropStatus" class="text-danger">No</span>
+              </td>
+              <td>{{item_employee.RMName}}</td>
+              <td>{{item_employee.KYCName}}</td>
+              <td>{{item_employee.BranchName}}</td>
+              <td>{{item_employee.EsignName}}</td>
+              <td *ngIf="searchlength"
+                [ngClass]="{'text-success': item_employee.StatusId == 6, 'text-warning': item_employee.StatusId == 2, 'text-danger': item_employee.StatusId == 4, 'text-primary': item_employee.StatusId == 5}">
+                {{item_employee.StatusName}}</td>
+              <td>
+                <img (click)="downloadAccountDoc(item_employee.PdfUrl, 'KYC', item_employee.eKycApplicationId)" *ngIf="item_employee.PdfUrl!=''"
+                  style="width: 25px;margin-left: 10px;cursor: pointer;" src="./../../../assets/images/pdf.png"
+                  title="DOWNLOAD PDF"><img *ngIf="item_employee.PdfUrl==''"
+                  style="width: 25px;margin-left: 10px;cursor: pointer;" src="./../../../assets/images/pdf-disable.png"
+                  title="DOWNLOAD PDF">
+              </td>
+              <td>
+                <a href="javascript:void(0)" (click)="getDocuments(item_employee)">
+                  <i class="fa fa-eye"></i>
+                </a>
+              </td>
+            </tr>
+            <!--notfound data-->
+            <tr *ngIf="!ekycData.length">
+              <td colspan="10 text-center">
+                <p class="text-danger text-center mb-0">Data not found</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row m-0 align-items-center bg-white" *ngIf="!searchlength">
+        <div class="col-sm-3 pagination_section">
+          <form autocomplete="off" class="form-inline m-0 text-13">
+            <label class="my-1 mr-2 text-dark text-13" for="auditorPageSize"> RECORDS: </label>
+            <select class="custom-select my-1 mr-sm-2 lead-select-options text-13" id="auditorPageSize"
+              (change)="getAuditorData(statusId,1,$event.target.value)">
+              <option class="text-13" value="25">25</option>
+              <option class="text-13" value="50">50</option>
+              <option class="text-13" value="100">100</option>
+            </select>
+          </form>
+        </div>
+        <div class="pagination_section col-sm-9 text-right text-13 mb-2">
+          <pagination-controls (pageChange)="getAuditorData(statusId,$event,pageSize); p=$event"
+            id="page"></pagination-controls>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- account modification-->
+  <div *ngIf="tabActive=='Modification'">
+    <div class="app-themed-card auditor-section">
+      <div class="app-themed-toolbar auditor-toolbar">
+        <div class="app-themed-heading">
+          <span class="user-list-heading__eyebrow">CUSTOMER SERVICE</span>
+          <h2>Modification Requests</h2>
+          <!-- <p>Review completed customer modification requests.</p> -->
+        </div>
+        <div class="auditor-modification-filters">
+          <div class="auditor-client-search app-search-toggle">
+            <button type="button" class="app-search-toggle__button" *ngIf="!clientCodeSearchOpen"
+              (click)="clientCodeSearchOpen = true" aria-label="Open client code search" title="Search client code">
+            </button>
+            <div class="app-search-toggle__fields" *ngIf="clientCodeSearchOpen">
+              <input id="auditorClientCodeSearch" class="form-control" (keypress)="Helper.omitSpecialChar($event)"
+                [(ngModel)]="searchKey" type="text" placeholder="Search by client code">
+              <button type="button" class="app-search-toggle__button" (click)="clientCodeSearchOpen = false"
+                aria-label="Close client code search">
+                <i class="fa fa-times" aria-hidden="true"></i>
+              </button>
+            </div>
+          </div>
+          <select class="form-control auditor-request-type" [(ngModel)]="modificationRequestType"
+            aria-label="Select request type">
+            <option value="0">Select Request Type</option>
+            <option *ngFor="let item of CRS.reqTypeList" [value]="item.id" [hidden]="item.id=='0'">
+              {{ item.name }}
+            </option>
+          </select>
+          <button [disabled]="!modificationRequestType && !searchKey"
+            (click)="getModification(1,25); submitted=true" class="btn btn_form app-themed-button">Search</button>
+          <button [disabled]="!modificationRequestType && !searchKey" (click)="resetMoData();getModification(1,25)"
+            class="btn btn_form app-themed-button">Reset</button>
+        </div>
+      </div>
+
+      <div class="app-data-table-scroll">
+        <table class="table table-striped mb-0 app-data-table">
+          <thead>
+            <tr>
+              <th style="width: 15%">
+               Client Code
+              </th>
+              <th style="width: 15%">
+                Branch
+              </th>
+              <th style="width: 15%">
+                RM
+              </th>
+              <th style="width: 15%">
+                Modification Type
+              </th>
+              <th style="width: 15%">
+                Date/Time
+              </th>
+              <th style="width: 15%">
+                Document
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr
+              *ngFor="let data of modificationData | paginate: {itemsPerPage: mPageSize, id: 'Mpage', currentPage: p, totalItems: modpageCount };let i = index ">
+              <!-- <td>{{i + 1}}</td> -->
+              <td> {{data.ClientCode}}</td>
+              <td>{{data.RMBranch}}</td>
+              <td>{{data.RMFullName}}</td>
+              <td> {{data.RequestTypeName}}</td>
+              <td> {{data.RequestDate}}</td>
+               <td>
+                <img (click)="CRS.getKycDocuments(data.PdfSignedUrlPath)" *ngIf="data.PdfSignedUrlPath"
+                  style="width: 25px;margin-left: 10px;cursor: pointer;" src="./../../../assets/images/pdf.png"
+                  title="DOWNLOAD PDF"><img *ngIf="!data.PdfSignedUrlPath"
+                  style="width: 25px;margin-left: 10px;cursor: pointer;" src="./../../../assets/images/pdf-disable.png"
+                  title="DOWNLOAD PDF">
+              </td>
+            </tr>
+            <!--notfound data-->
+            <tr *ngIf="!modificationData?.length">
+              <td colspan="10 text-center">
+                <p class="text-danger text-center mb-0">Data not found</p>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="row m-0 align-items-center bg-white">
+        <div class="col-sm-3 pagination_section">
+          <form autocomplete="off" class="form-inline m-0 text-13">
+            <label class="my-1 mr-2 text-dark text-13" for="auditorModificationPageSize"> RECORDS: </label>
+            <select class="custom-select my-1 mr-sm-2 lead-select-options text-13" id="auditorModificationPageSize"
+              (change)="getModification(1,$event.target.value)">
+              <option class="text-13" value="25">25</option>
+              <option class="text-13" value="50">50</option>
+              <option class="text-13" value="100">100</option>
+            </select>
+          </form>
+        </div>
+        <div class="pagination_section col-sm-9 text-right text-13 mb-2">
+          <pagination-controls (pageChange)="getModification($event,mPageSize); p=$event"
+            id="Mpage"></pagination-controls>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Modification-report-->
+  <div *ngIf="tabActive=='mdReport' || tabActive=='acReport'">
+    <div class="app-themed-card auditor-section">
+      <div class="app-themed-toolbar auditor-toolbar auditor-report-header">
+        <div class="app-themed-heading">
+          <span class="user-list-heading__eyebrow">REPORTS</span>
+          <h2>{{tabActive == 'mdReport' ? 'Modification Report' : 'Account Report'}}</h2>
+          <!-- <p>Choose the report criteria and export the results.</p> -->
+        </div>
+      </div>
+      <div class="auditor-report-body">
+        <div class="auditor-report-filters">
+          <div class="auditor-report-field" *ngIf="tabActive=='mdReport'">
+            <label for="auditorReportType">Request type</label>
+            <select id="auditorReportType" class="form-control" [(ngModel)]="reportRequestType">
+              <option *ngFor="let item of CRS.reqTypeList" [value]="item.id"
+                [hidden]="item.id=='0' || item.id=='1' || item.id=='2'">{{ item.name }}</option>
+            </select>
+            <span class="invalid-feedback d-block" *ngIf="submitted && !reportRequestType">
+              Please select request type
+            </span>
+          </div>
+          <div class="auditor-report-field">
+            <label for="auditorFromDate">From date</label>
+            <input id="auditorFromDate" [max]="Helper.disabledFutureDate()" type="date" class="form-control"
+              placeholder="Start Date" [(ngModel)]="frmDateReport">
+            <span class="invalid-feedback d-block" *ngIf="submitted && !frmDateReport">
+              Please select From date
+            </span>
+          </div>
+
+          <div class="auditor-report-field">
+            <label for="auditorToDate">To date</label>
+            <input id="auditorToDate" type="date" [disabled]="!frmDateReport"
+              [max]="Helper.disabledFutureDate()" [min]="frmDateReport" class="form-control"
+              placeholder="End Date" [(ngModel)]="toDateReport">
+            <span class="invalid-feedback d-block" *ngIf="submitted && !toDateReport">
+              Please select To date
+            </span>
+          </div>
+        </div>
+
+        <div class="auditor-report-actions">
+          <button [disabled]="(tabActive=='mdReport' && !reportRequestType) || !frmDateReport || !toDateReport"
+            (click)="downloadReport(tabActive); submitted=true" class="btn btn_form app-themed-button">
+            Export report
+          </button>
+          <button [disabled]="!reportRequestType && !frmDateReport && !toDateReport" (click)="resetForm();"
+            class="btn btn_form app-themed-button">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  </div>
+
+
+</div>
+
+
+
+<div class="modal fade custom-modal" id="openDocNew" tabindex="-1" role="dialog" aria-labelledby="openDocLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title" id="exampleModalLabel">{{customerName}}</h6>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body text-center p-0 pt-3">
+
+        <ngx-imageviewer *ngIf="filePath && fileType != 'pdf'" [src]="filePath"
+          [style]="{width: '450px', height:'350px'}"></ngx-imageviewer>
+        <ngx-doc-viewer *ngIf="filePath && fileType == 'pdf'" [url]="filePath" viewer="url" [googleCheckContentLoaded]="true"
+          loaded="google only" style="width:100%;height:550px;">
+        </ngx-doc-viewer>
+        <div class="" *ngIf="docList.length">
+          <b>{{docList[currentInd].documentType}}</b>
+        </div>
+        <ul class="d-flex list-unstyled justify-content-center mt-3">
+          <li *ngFor="let data of docList; let i = index" class="mr-2">
+            <a href="javascript:void(0)" class="text-reset" [ngClass]="{'active': currentInd === i}"
+              (click)="CRS.getKycDocumentsNew(data.documentUrl, 'Auditor',docEkycid); currentInd = i">{{i+1}}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- <div class="modal fade custom-modal" id="openDoc" tabindex="-1" role="dialog" aria-labelledby="openDocLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title" id="exampleModalLabel">{{customerName}}</h6>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body text-center p-0 pt-3">
+        <div id="blogCarousel" class="carousel slide" data-ride="carousel">
+          <div class="carousel-inner mt4">
+            <div class="carousel-item item_slider" [ngClass]="{'active': i == 1}"
+              *ngFor="let data of docList; let i = index">
+              <ngx-imageviewer *ngIf="data.Extension !== 'pdf' && data.Extension !== 'mp4'"
+                [src]="data.documentBaseUrl + data.documentUrl"
+                [style]="{width: '450px', height:'350px'}"></ngx-imageviewer>
+
+              <ngx-doc-viewer *ngIf="data.Extension == 'pdf'" [url]="data.documentBaseUrl + data.documentUrl"
+                viewer="url" [googleCheckContentLoaded]="true" loaded="google only" style="width:100%;height:370px;">
+              </ngx-doc-viewer>
+
+              <video *ngIf="data.Extension == 'mp4'" width="400" height="300" controls style="background-color: #000;">
+                <source [src]="data.documentBaseUrl + data.documentUrl" type="video/mp4">
+              </video>
+              <div class="carousel-caption d-none d-md-block">
+                <h5>{{data.documentType}} <a target="_blank" class="ml-3 text-white"
+                    [href]="data.documentBaseUrl + data.documentUrl" [download]="data.documentType"
+                    rel="noopener noreferrer">
+                    <i class="fa fa-download"></i>
+                  </a>
+                </h5>
+              </div>
+            </div>
+          </div>
+          <a class="carousel-control-prev" href="#blogCarousel" role="button" data-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="sr-only">Previous</span>
+          </a>
+          <a class="carousel-control-next" href="#blogCarousel" role="button" data-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="sr-only">Next</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<div class="modal fade custom-modal" id="IPVModal" tabindex="-1" role="dialog" aria-labelledby="openDocLabel"
+  aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h6 class="modal-title" id="exampleModalLabel">{{ IPVDetails.CustomerName }}</h6>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <i class="fa fa-times"></i>
+        </button>
+      </div>
+      <div class="modal-body ">
+        <h5>IPV Details</h5>
+        <ul class="p-0 list-unstyle" style="list-style: none">
+          <li>
+            <strong>Latitude:</strong> <span class="ml-3">{{ IPVDetails.Latitude }}</span>
+          </li>
+          <li>
+            <strong>Longitude:</strong> <span class="ml-3">{{ IPVDetails.Longitude }}</span>
+          </li>
+          <li>
+            <strong>OTP:</strong> <span class="ml-3">{{ IPVDetails.OTP }}</span>
+          </li>
+          <!-- <li>
+            <strong>IPV Type:</strong> <span class="ml-3">{{ IPVDetails.DigioIPVtype }}</span>
+          </li> -->
+          <!-- <li>
+              <strong>Address:</strong> <span class="ml-3"> {{ IPVDetails.DigioIPVAddress }}</span>
+            </li> -->
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<ngx-ui-loader [loaderId]="'loaderEleven'"></ngx-ui-loader>

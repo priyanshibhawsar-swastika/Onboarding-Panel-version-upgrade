@@ -1,0 +1,233 @@
+<section class="review-card" aria-labelledby="basic-review-title">
+  <div class="review-card__header">
+    <div>
+      <span class="review-card__eyebrow">KYC INFORMATION</span>
+      <h2 id="basic-review-title">Basic details</h2>
+      <p>Review the applicant's personal and contact information.</p>
+    </div>
+  </div>
+
+  <div class="review-card__fields">
+    <section class="review-card__field review-card__field--full">
+      <div class="review-card__field-heading">
+        <label for="first_name" class="indicate_text">NAME</label>
+        <div class="review-card__actions" aria-label="Name actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for name"
+            (click)="openRemark('1', false, 'NAME')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(1)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *appAccessPermission="customerBasicDetails.statusId"
+            aria-label="Reject name"
+            (click)="openRemark('1', true, 'NAME')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(1)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="customerBasicDetails.statusId"
+            aria-label="Mark name as accepted"
+            (click)="CRMS.resolveRemark(1, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" aria-hidden="true" [ngClass]="getSidebarAccepted(1)"></i>
+          </button>
+          <button type="button" class="basic-review__thumbnail" (click)="onNavigate1()" *ngIf="pan_front"
+            aria-label="View PAN document">
+            <img class="pan_image" [src]="pan_front" alt="PAN document">
+          </button>
+          <button type="button" class="basic-review__thumbnail" (click)="onNavigate2()" *ngIf="aadhar"
+            aria-label="View Aadhaar document">
+            <img class="pan_image" [src]="aadhar" alt="Aadhaar document">
+          </button>
+        </div>
+      </div>
+      <input id="first_name" type="text" class="form-control review-card__value" readonly
+        [value]="customerBasicDetails.customerFullName" name="first_name">
+      <div class="review-card__kra-message" *ngIf="customerBasicDetails.isKRA">
+        <i class="fa fa-check-circle" aria-hidden="true"></i>
+        KRA full name: {{customerBasicDetails.krA_FullName}}
+      </div>
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label for="father_name" class="indicate_text">FATHER'S/SPOUSE'S NAME</label>
+        <div class="review-card__actions" *ngIf="customerBasicDetails.statusId == 2" aria-label="Father's/spouse's name actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for father's/spouse's name"
+            (click)="openRemark('4', false, 'FATHER/SPOUSE NAME')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(4)" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="review-card__actions" [hidden]="customerBasicDetails.statusId == 2" aria-label="Father's/spouse's name actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for father's/spouse's name"
+            (click)="openRemark('4', false, 'FATHER/SPOUSE NAME')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(4)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *appAccessPermission="customerBasicDetails.statusId"
+            aria-label="Reject father's/spouse's name"
+            (click)="openRemark('4', true, 'FATHER/SPOUSE NAME')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(4)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="customerBasicDetails.statusId"
+            aria-label="Mark father's/spouse's name as accepted"
+            (click)="CRMS.resolveRemark(4, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" aria-hidden="true" [ngClass]="getSidebarAccepted(4)"></i>
+          </button>
+        </div>
+      </div>
+      <input id="father_name" type="text" class="form-control review-card__value" readonly
+        [value]="customerBasicDetails.fathername">
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label for="mother_name" class="indicate_text">MOTHER'S NAME</label>
+        <div class="review-card__actions" *ngIf="customerBasicDetails.statusId == 2" aria-label="Mother's name actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for mother's name"
+            (click)="openRemark('5', false, 'MOTHER NAME')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(5)" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="review-card__actions" [hidden]="customerBasicDetails.statusId == 2" aria-label="Mother's name actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for mother's name"
+            (click)="openRemark('5', false, 'MOTHER NAME')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(5)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *appAccessPermission="customerBasicDetails.statusId"
+            aria-label="Reject mother's name"
+            (click)="openRemark('5', true, 'MOTHER NAME')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(5)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="customerBasicDetails.statusId"
+            aria-label="Mark mother's name as accepted"
+            (click)="CRMS.resolveRemark(5, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" aria-hidden="true" [ngClass]="getSidebarAccepted(5)"></i>
+          </button>
+        </div>
+      </div>
+      <input id="mother_name" type="text" class="form-control review-card__value" [readonly]="userType == 'KYC'"
+        name="mother_name" [value]="customerBasicDetails.mothername">
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label for="marital_status" class="indicate_text">MARITAL STATUS</label>
+        <div class="review-card__actions" *ngIf="customerBasicDetails.statusId == 2" aria-label="Marital status actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for marital status"
+            (click)="openRemark('10', false, 'MARITAL STATUS')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(10)" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="review-card__actions" [hidden]="customerBasicDetails.statusId == 2" aria-label="Marital status actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for marital status"
+            (click)="openRemark('10', false, 'MARITAL STATUS')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(10)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *appAccessPermission="customerBasicDetails.statusId"
+            aria-label="Reject marital status"
+            (click)="openRemark('10', true, 'MARITAL STATUS')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(10)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="customerBasicDetails.statusId"
+            aria-label="Mark marital status as accepted"
+            (click)="CRMS.resolveRemark(10, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" aria-hidden="true" [ngClass]="getSidebarAccepted(10)"></i>
+          </button>
+        </div>
+      </div>
+      <input id="marital_status" type="text" class="form-control review-card__value" readonly
+        [value]="customerBasicDetails.maritalstatus">
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label for="gender" class="indicate_text">GENDER</label>
+        <div class="review-card__actions" *ngIf="customerBasicDetails.statusId == 2" aria-label="Gender actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for gender"
+            (click)="openRemark('9', false, 'GENDER')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(9)" aria-hidden="true"></i>
+          </button>
+        </div>
+        <div class="review-card__actions" [hidden]="customerBasicDetails.statusId == 2" aria-label="Gender actions">
+          <button type="button" class="review-card__icon-button comment_icon"
+            aria-label="Add a remark for gender"
+            (click)="openRemark('9', false, 'GENDER')">
+            <i class="fa fa-comment-o" [ngClass]="getSidebarClass(9)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button close_icon"
+            *appAccessPermission="customerBasicDetails.statusId"
+            aria-label="Reject gender"
+            (click)="openRemark('9', true, 'GENDER')">
+            <i class="fa fa-times-circle-o" [ngClass]="getSidebarClassRejected(9)" aria-hidden="true"></i>
+          </button>
+          <button type="button" class="review-card__icon-button"
+            *appAccessPermission="customerBasicDetails.statusId"
+            aria-label="Mark gender as accepted"
+            (click)="CRMS.resolveRemark(9, commonInfo.eKycId)">
+            <i class="fa fa-check-circle-o" aria-hidden="true" [ngClass]="getSidebarAccepted(9)"></i>
+          </button>
+        </div>
+      </div>
+      <input id="gender" type="text" class="form-control review-card__value" readonly
+        [value]="customerBasicDetails.gender">
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label for="email" class="indicate_text">EMAIL</label>
+      </div>
+      <input id="email" type="text" class="form-control review-card__value" [readonly]="userType == 'KYC'"
+        name="email" [value]="customerBasicDetails.email">
+      <div class="review-card__kra-message" *ngIf="customerBasicDetails.isKRA">
+        <i class="fa fa-check-circle" aria-hidden="true"></i>
+        KRA email: {{customerBasicDetails.krA_Email}}
+      </div>
+    </section>
+
+    <section class="review-card__field">
+      <div class="review-card__field-heading">
+        <label for="mobile" class="indicate_text">MOBILE</label>
+      </div>
+      <input id="mobile" type="text" class="form-control review-card__value" [readonly]="userType == 'KYC'"
+        name="mobile" [value]="customerBasicDetails.mobile">
+      <div class="review-card__kra-message" *ngIf="customerBasicDetails.isKRA">
+        <i class="fa fa-check-circle" aria-hidden="true"></i>
+        KRA mobile number: {{customerBasicDetails.krA_Mobile}}
+      </div>
+    </section>
+  </div>
+
+  <div class="review-card__footer review-card__footer--bordered"
+    *ngIf="customerBasicDetails.statusId == 5 || customerBasicDetails.statusId == 7">
+    <button [disabled]="loader" type="button" (click)="checked(3)" class="btn btn_form checked-btn">
+      <span *ngIf="!loader">checked</span>
+      <span *ngIf="loader" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
+        <span class="sr-only">Loading...</span>
+      </span>
+    </button>
+  </div>
+</section>
+
+<app-remark #remarkModal></app-remark>
+
+<p-dialog [(visible)]="pan" [modal]="true" [style]="{width: '850px', minWidth: '200px'}" [minY]="70"
+  [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+  <ngx-imageviewer [src]="pan_front"></ngx-imageviewer>
+  <p-footer></p-footer>
+</p-dialog>
+<p-dialog [(visible)]="aadhar_image" [modal]="true" [style]="{width: '850px', minWidth: '200px'}" [minY]="70"
+  [maximizable]="true" [baseZIndex]="10000" [draggable]="true">
+  <ngx-imageviewer [src]="aadhar"></ngx-imageviewer>
+  <p-footer></p-footer>
+</p-dialog>

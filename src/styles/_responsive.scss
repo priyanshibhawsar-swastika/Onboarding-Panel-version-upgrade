@@ -1,0 +1,203 @@
+@import '../app/layout/payments/scss/variables/variables';
+@media screen and (max-width: 992px) {
+    .main-container {
+        left: 0px;
+    }
+}
+@media screen and (max-width: 992px) {
+    .push-right {
+        #sidebar {
+            left: 0 !important;
+        }
+    }
+}
+
+
+/* custom responsive */
+
+@media (max-width: 1360px){
+    .max_width550{
+        max-width: 550px;
+    }
+    .rect{
+        width: 540px;
+    }
+    .modal-content{
+        box-shadow: none;
+        padding: 15px;
+    }
+    .btn{
+        display: inline-block;
+        float: none;
+    }
+    .grn_bor_btn{
+        border: 1px solid $light-green;
+        color: $light-green !important;
+    }
+    .red_btn{
+        border: 1px solid $light-red;
+        background: $red;
+        color: $white;
+    }
+    .modal-footer{
+        width: 100%;
+        display: inline-block;
+    }
+    .dw_btn{
+        border: 1px solid $border-color;
+        padding: 15px 20px;
+        display: inline-block;
+        vertical-align: top;
+        margin-bottom: 10px;
+        font-size: font-size(12);
+        color: #454545;
+        min-width: 224px;
+        text-align: center;
+        border-radius: 3px;
+        text-decoration: none;
+    }
+    .dw_btn i{
+        color: #D9DADE;
+        transition: all 0.2s ease-in-out;
+        margin-right: 5px;
+    }
+    .dw_btn:hover i{
+        color: $white;
+    }
+    .dw_btn:hover{
+        border-color: #1DC4E9;
+        background-image: linear-gradient(#1DC4E9,#1DE9B6); 
+        color: $white;
+    }
+    .modal-content{
+        box-shadow: none;
+        padding: 15px;
+        width: 70%;
+    }
+    .modal_style{
+        width:70%
+    }
+}
+@media (max-width: 1200px){
+    :root {
+        --app-main-column-width: 74%;
+        --app-header-column-width: 68.5%;
+    }
+    .card .box{
+        right: 25px;
+    }
+    .text_20{
+        font-size: font-size(16);
+    }
+    app-form-desc{
+        max-width: 65%;
+    }
+    .btn.btn_form{
+        padding: 5px 15px;
+    }
+    .leads  .text_20_l{
+        font-size: font-size(16);
+    }
+    .rect {
+        width: 100%;
+    }
+    .margins {
+        margin: 15px;
+        // width: 100%;
+    }
+    .tel_list li{
+        font-size: font-size(12);
+    }
+    .btn.blueBTN {
+        padding: 3px 15px;
+    }
+}
+@media (max-width: 992px){
+    .main-container{
+        display: block;
+        margin:20px auto;
+        width: 100%;
+    }
+    header{
+        margin: 0px;
+        width: 100%;
+        padding: 0px;
+    }
+    .adminHeader {
+        margin: 0;
+        width: 100%;
+        padding: 0;
+    }
+    .containerContent, .content_container{
+        margin-left: 0px;
+        width: 100%;
+        margin-top: 130px;
+    }
+    .main-cont{
+        width: 100%;
+    }
+    body .container {
+        max-width: 100%;
+    }
+    app-form-desc{
+        display: inline-block;
+        max-width: 525px;
+    }    
+    app-form-desc form{
+        display: inline-block;
+        max-width: 455px;
+    }
+    .btn_form{
+        width: auto;
+    }
+    .rect{
+        width: 480px !important;
+    }
+    .modal_style {
+        width: 100%;
+    }
+    .modal-content{
+        width: 100%;
+    }
+    .main-container.fullWIdth {
+        padding-right: 15px;
+        padding-left: 15px;
+    }
+    app-dashboard .margin_20{
+        margin-right: 15px;
+    }
+}
+@media (max-width: 768px){
+    .card{
+       right: auto;
+       left: 50%;
+       margin-left: -150px;
+   }
+    .visible-sm {
+        display: block;
+    }
+    .nav-brand {
+        width: 100%;
+    }
+    .visible-md {
+         display: block;
+    }
+    header,
+    .adminHeader {
+        position: relative;
+        z-index: 999;
+        top: auto;
+        left: auto;
+        margin: 0;
+        width: 100%;
+    }
+    .containerContent,
+    .content_container {
+        margin-top: 16px;
+    }
+}
+@media (max-width: 767px){
+    .ui-dropdown {
+        min-width: 100%;
+    }
+}
