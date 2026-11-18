@@ -16,6 +16,7 @@ import {FormsModule, ReactiveFormsModule} from '@angular/forms';
 // import {MatslideToggleModule} from '@angular/material/button-toggle';
 import {NgxPaginationModule} from 'ngx-pagination';
 import {MatSlideToggleModule} from '@angular/material/slide-toggle';
+import { DataTableModule } from 'src/app/shared/modules/data-table/data-table.module';
 @NgModule({
   imports: [
     CommonModule,
@@ -32,7 +33,8 @@ import {MatSlideToggleModule} from '@angular/material/slide-toggle';
     MatToolbarModule,
     MatSlideToggleModule,
     ReactiveFormsModule,
-    NgxPaginationModule
+    NgxPaginationModule,
+    DataTableModule
   ],
   declarations: [UserAdminComponent,
     ],
