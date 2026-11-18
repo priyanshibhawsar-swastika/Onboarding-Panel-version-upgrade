@@ -5,7 +5,7 @@ import { NgModule } from '@angular/core';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import { BrowserModule } from '@angular/platform-browser';
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { HttpClientModule, HttpClient, HTTP_INTERCEPTORS } from '@angular/common/http';
+import { HttpClient, HTTP_INTERCEPTORS, provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { TranslateModule, TranslateLoader } from '@ngx-translate/core';
 import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
@@ -30,14 +30,11 @@ export const createTranslateLoader = (http: HttpClient) => {
     return new TranslateHttpLoader(http, './assets/i18n/', '.json');
 };
 
-@NgModule({
-    declarations: [AppComponent, SortPipe],
-    imports: [
-        BrowserModule,
+@NgModule({ declarations: [AppComponent, SortPipe],
+    bootstrap: [AppComponent], imports: [BrowserModule,
         AppRoutingModule,
         BrowserAnimationsModule,
         OverlayModule,
-        HttpClientModule,
         FormsModule,
         NgxUiLoaderModule,
         ReactiveFormsModule,
@@ -53,12 +50,9 @@ export const createTranslateLoader = (http: HttpClient) => {
             }
         }),
         ToastrModule.forRoot(),
-        ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production })
-    ],
-    bootstrap: [AppComponent],
-    providers: [
-        {provide: HTTP_INTERCEPTORS, useClass: HttpTokenInterceptorService, multi: true},
-        {provide: HTTP_INTERCEPTORS, useClass: ApiPrifixInterceptorService, multi: true},
-    ]
-})
+        ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production })], providers: [
+        { provide: HTTP_INTERCEPTORS, useClass: HttpTokenInterceptorService, multi: true },
+        { provide: HTTP_INTERCEPTORS, useClass: ApiPrifixInterceptorService, multi: true },
+        provideHttpClient(withInterceptorsFromDi()),
+    ] })
 export class AppModule {}
