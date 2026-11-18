@@ -67,18 +67,18 @@
         "serve": {
           "builder": "@angular-devkit/build-angular:dev-server",
           "options": {
-            "browserTarget": "Ekyc-OnboardingPanel-WebApp-V16:build"
+            "buildTarget": "Ekyc-OnboardingPanel-WebApp-V16:build"
           },
           "configurations": {
             "production": {
-              "browserTarget": "Ekyc-OnboardingPanel-WebApp-V16:build:production"
+              "buildTarget": "Ekyc-OnboardingPanel-WebApp-V16:build:production"
             }
           }
         },
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "Ekyc-OnboardingPanel-WebApp-V16:build"
+            "buildTarget": "Ekyc-OnboardingPanel-WebApp-V16:build"
           }
         },
         "test": {
