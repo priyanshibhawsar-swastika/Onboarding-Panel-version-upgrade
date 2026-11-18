@@ -7,10 +7,10 @@
     src: url('../assets/fonts/FontinSans/Fontin_Sans_R.otf') format('opentype');
 }
 
-$custom-typography: mat.define-typography-config(
+$custom-typography: mat.m2-define-typography-config(
     $font-family: 'Fontil Sans, monospace',
-    $headline-1: mat.define-typography-level(32px, 48px, 700),
-    $body-1: mat.define-typography-level(16px, 24px, 500)
+    $headline-1: mat.m2-define-typography-level(32px, 48px, 700),
+    $body-1: mat.m2-define-typography-level(16px, 24px, 500)
 );
 @include mat.typography-hierarchy($custom-typography);
 
