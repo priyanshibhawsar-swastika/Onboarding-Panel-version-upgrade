@@ -1349,8 +1349,8 @@
                         </div>
                     </fieldset>
                     <div class="input-md regional-branch form-group flex-wrap">
-                        <label>Regional Branch:</label>
-                        <select name="departmentId" [(ngModel)]="bind_branch_edit_id" required
+                        <label class="indicate_text mb-2" for="regional-branch-edit">Regional Branch:</label>
+                        <select id="regional-branch-edit" name="departmentId" [(ngModel)]="bind_branch_edit_id" required
                             class="form-control input-lg">
                             <option *ngFor="let bindBranchName of bindBranch" value="{{bindBranchName.id}}">
                                 {{bindBranchName.branch_name}}</option>
@@ -1383,7 +1383,7 @@
                 <div class="formField">
 
                     <div class="input-md">
-                        <label>Select Branch:</label>
+                        <label class="indicate_text mb-2">Select Branch:</label>
                         <select name="departmentId" [(ngModel)]="branch_transfer"
                             (change)="getRmfromBranch($event,branch_transfer)" required class="form-control input-lg">
                             <option *ngFor="let bindBranchName of bindBranch" [ngValue]="bindBranchName">
@@ -1392,7 +1392,7 @@
                     </div>
 
                     <div class="input-md" *ngIf="rmdetails?.length>0">
-                        <label>Select RM:</label>
+                        <label class="indicate_text mb-2">Select RM:</label>
                         <select name="departmentId" [(ngModel)]="rm_transfer" required class="form-control input-lg">
                             <option *ngFor="let rmname of rmdetails" value="{{rmname.id}}"> {{rmname.rmname}}</option>
                         </select>
@@ -1419,7 +1419,7 @@
 
 
                     <div class="input-md">
-                        <label>Select Branch:</label>
+                        <label class="indicate_text mb-2">Select Branch:</label>
                         <select name="departmentId" [(ngModel)]="kyc_branch_transfer"
                             (change)="getkycfromBranch('selectedBranch',kyc_branch_transfer)" required
                             class="form-control input-lg">
@@ -1429,7 +1429,7 @@
                     </div>
 
                     <div class="input-md" *ngIf="kycdetails?.length>0">
-                        <label>Select KYC Person:</label>
+                        <label class="indicate_text mb-2">Select KYC Person:</label>
                         <select name="departmentId" [(ngModel)]="kyc_transfer" required class="form-control input-lg">
                             <option *ngFor="let kycname of kycdetails" value="{{kycname.KycUserId}}">
                                 {{kycname.KycUserName}}</option>

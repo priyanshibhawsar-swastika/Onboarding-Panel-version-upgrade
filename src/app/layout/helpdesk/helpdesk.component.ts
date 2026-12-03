@@ -8,9 +8,10 @@ import { RequestEnumService } from 'src/app/shared/services/request-enum.service
 declare var $: any;
 
 @Component({
-  selector: 'app-helpdesk',
-  templateUrl: './helpdesk.component.html',
-  styleUrls: ['./helpdesk.component.scss']
+    selector: 'app-helpdesk',
+    templateUrl: './helpdesk.component.html',
+    styleUrls: ['./helpdesk.component.scss'],
+    standalone: false
 })
 export class HelpdeskComponent implements OnInit {
 

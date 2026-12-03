@@ -10,9 +10,10 @@ import { AuthenticationService } from 'src/app/building-blocks/authentication/au
 import { HelperService } from 'src/app/shared/services/helper.service';
 
 @Component({
-  selector: 'app-bm',
-  templateUrl: './bm.component.html',
-  styleUrls: ['./bm.component.scss']
+    selector: 'app-bm',
+    templateUrl: './bm.component.html',
+    styleUrls: ['./bm.component.scss'],
+    standalone: false
 })
 export class BmComponent implements OnInit {
 

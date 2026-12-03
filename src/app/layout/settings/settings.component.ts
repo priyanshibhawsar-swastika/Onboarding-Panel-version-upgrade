@@ -7,9 +7,10 @@ import { CommonRequestService } from 'src/app/shared/services/common-request.ser
 import { RequestEnumService } from 'src/app/shared/services/request-enum.service';
 
 @Component({
-  selector: 'app-settings',
-  templateUrl: './settings.component.html',
-  styleUrls: ['./settings.component.scss']
+    selector: 'app-settings',
+    templateUrl: './settings.component.html',
+    styleUrls: ['./settings.component.scss'],
+    standalone: false
 })
 export class SettingsComponent implements OnInit {
   totpQrCode = '';

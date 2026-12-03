@@ -6,9 +6,10 @@ import { RequestEnumService } from 'src/app/shared/services/request-enum.service
 import { ToastrService } from 'ngx-toastr';
 import { environment } from 'src/environments/environment';
 @Component({
-  selector: 'app-remark-page',
-  templateUrl: './remark-page.component.html',
-  styleUrls: ['./remark-page.component.scss']
+    selector: 'app-remark-page',
+    templateUrl: './remark-page.component.html',
+    styleUrls: ['./remark-page.component.scss'],
+    standalone: false
 })
 export class RemarkPageComponent implements OnInit {
 

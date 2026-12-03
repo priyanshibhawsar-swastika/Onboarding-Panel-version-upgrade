@@ -2,8 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, Directive, Host, Input, NgModule, Optional, SkipSelf } from '@angular/core';
 
 @Directive({
-  selector: 'table[mfData]',
-  exportAs: 'mfDataTable'
+    selector: 'table[mfData]',
+    exportAs: 'mfDataTable',
+    standalone: false
 })
 export class DataTableDirective {
   data: any[] = [];
@@ -84,12 +85,13 @@ export class DataTableDirective {
 }
 
 @Component({
-  selector: 'mfDefaultSorter',
-  template: '<ng-content></ng-content>',
-  host: {
-    '(click)': 'sort()',
-    '[style.cursor]': '"pointer"'
-  }
+    selector: 'mfDefaultSorter',
+    template: '<ng-content></ng-content>',
+    host: {
+        '(click)': 'sort()',
+        '[style.cursor]': '"pointer"'
+    },
+    standalone: false
 })
 export class DefaultSorterComponent {
   @Input() by = '';
@@ -104,8 +106,8 @@ export class DefaultSorterComponent {
 }
 
 @Component({
-  selector: 'mfBootstrapPaginator',
-  template: `
+    selector: 'mfBootstrapPaginator',
+    template: `
     <div class="mf-bootstrap-paginator" *ngIf="table">
       <label>
         Rows per page
@@ -117,7 +119,8 @@ export class DefaultSorterComponent {
       <span>{{ table.activePage }} / {{ table.totalPages }}</span>
       <button type="button" [disabled]="table.activePage >= table.totalPages" (click)="setPage(table.activePage + 1)">Next</button>
     </div>
-  `
+  `,
+    standalone: false
 })
 export class BootstrapPaginatorComponent {
   @Input() rowsOnPageSet: number[] = [10, 25, 50];

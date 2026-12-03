@@ -1,7 +1,8 @@
 import { Directive, HostListener } from '@angular/core';
 
 @Directive({
-  selector: '[appDisableCopyPaste]'
+    selector: '[appDisableCopyPaste]',
+    standalone: false
 })
 export class DisableCopyPasteDirective {
   @HostListener('keydown', ['$event'])

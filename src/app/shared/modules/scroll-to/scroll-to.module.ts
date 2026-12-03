@@ -8,7 +8,8 @@ export class ScrollToService {
 }
 
 @Directive({
-  selector: '[scrollTo]'
+    selector: '[scrollTo]',
+    standalone: false
 })
 export class ScrollToDirective {
   @Input() scrollTo: HTMLElement | null | undefined;

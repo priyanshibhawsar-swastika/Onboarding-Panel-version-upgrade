@@ -9,9 +9,10 @@ import { RemarkComponent } from '../remark/remark.component';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-guardian-details',
-  templateUrl: './guardian-details.component.html',
-  styleUrls: ['./guardian-details.component.scss', './../dashboard_form.css']
+    selector: 'app-guardian-details',
+    templateUrl: './guardian-details.component.html',
+    styleUrls: ['./guardian-details.component.scss', './../dashboard_form.css'],
+    standalone: false
 })
 export class GuardianDetailsComponent implements OnInit {
   @ViewChild('remarkModal', { static: false }) remarkModal!: RemarkComponent;

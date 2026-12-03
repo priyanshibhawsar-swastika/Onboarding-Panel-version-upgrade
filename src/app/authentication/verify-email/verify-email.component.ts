@@ -9,9 +9,10 @@ import { environment } from 'src/environments/environment';
 import { v1 as uuidv1 } from 'uuid';
 
 @Component({
-  selector: 'app-verify-email',
-  templateUrl: './verify-email.component.html',
-  styleUrls: ['./verify-email.component.scss']
+    selector: 'app-verify-email',
+    templateUrl: './verify-email.component.html',
+    styleUrls: ['./verify-email.component.scss'],
+    standalone: false
 })
 export class VerifyEmailComponent implements OnInit {
   baseURL = environment.jarvisBaseURL;

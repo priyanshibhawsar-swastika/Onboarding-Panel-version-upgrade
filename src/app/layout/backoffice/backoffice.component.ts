@@ -18,7 +18,8 @@ const AES256 = require('aes-everywhere');
 @Component({
     selector: 'app-backoffice',
     templateUrl: './backoffice.component.html',
-    styleUrls: ['./backoffice.component.scss']
+    styleUrls: ['./backoffice.component.scss'],
+    standalone: false
 })
 export class BackofficeComponent implements OnInit {
     baseURL = environment.jarvisBaseURL;

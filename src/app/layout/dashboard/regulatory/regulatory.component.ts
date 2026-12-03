@@ -10,9 +10,10 @@ import { RemarkComponent } from '../remark/remark.component';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-regulatory',
-  templateUrl: './regulatory.component.html',
-  styleUrls: ['./regulatory.component.scss', './../dashboard_form.css']
+    selector: 'app-regulatory',
+    templateUrl: './regulatory.component.html',
+    styleUrls: ['./regulatory.component.scss', './../dashboard_form.css'],
+    standalone: false
 })
 export class RegulatoryComponent implements OnInit {
   @ViewChild('remarkModal', { static: false }) remarkModal!: RemarkComponent;

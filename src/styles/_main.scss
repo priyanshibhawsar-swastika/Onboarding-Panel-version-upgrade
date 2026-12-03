@@ -3,6 +3,19 @@
 :root {
     --app-main-column-width: 77%;
     --app-header-column-width: 71.3%;
+    --p-dialog-header-gap: 8px;
+    --p-dialog-border-radius: 10px;
+    --p-dialog-shadow: 0 16px 48px #112d4b33;
+    --p-dialog-background: #fff;
+    --p-dialog-border-color: #e2e2e2;
+    --p-dialog-color: #393c40;
+    --p-dialog-content-padding: 8px;
+    --p-dialog-header-padding: 10px;
+    --p-dialog-title-font-weight: 600;
+    --p-dialog-title-font-size: font-size(14);
+    --p-button-text-secondary-color: $primary-blue;
+    --bs-btn-disabled-border-color: #{$primary-blue};
+    --bs-btn-disabled-color: #{white};
 }
 
 html, body {
@@ -1381,6 +1394,23 @@ ul.ngx-pagination {
   }
 }
 
+.pagination_section form.form-inline {
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 8px;
+
+    label {
+        margin: 0;
+        white-space: nowrap;
+    }
+
+    select {
+        width: auto;
+        flex: 0 0 auto;
+    }
+}
+
 .ngx-pagination .current {
     background-image: $primary-blue !important;
 }
@@ -1455,4 +1485,15 @@ ul.ngx-pagination {
 }
 .material-icons{
     font-size: font-size(20);
+}
+.ngx-foreground-spinner {
+    color: #3b77ed !important;
+}
+
+.ngx-foreground-spinner .sk-ball-spin-clockwise > div {
+    background-color: #3b77ed !important;
+}
+.ngx-progress-bar {
+    background-color: #3b77ed !important;
+    color: #3b77ed !important;
 }

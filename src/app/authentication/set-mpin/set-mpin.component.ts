@@ -8,9 +8,10 @@ import { RequestEnumService } from 'src/app/shared/services/request-enum.service
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-set-mpin',
-  templateUrl: './set-mpin.component.html',
-  styleUrls: ['./set-mpin.component.scss']
+    selector: 'app-set-mpin',
+    templateUrl: './set-mpin.component.html',
+    styleUrls: ['./set-mpin.component.scss'],
+    standalone: false
 })
 export class SetMpinComponent implements OnInit {
   baseURL = environment.jarvisBaseURL;

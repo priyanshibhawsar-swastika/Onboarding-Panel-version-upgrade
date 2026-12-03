@@ -10,7 +10,8 @@ import { CustomService } from 'src/app/shared/services/custom.service';
 @Component({
     selector: 'app-leads',
     templateUrl: './leads.component.html',
-    styleUrls: ['./leads.component.scss']
+    styleUrls: ['./leads.component.scss'],
+    standalone: false
 })
 export class LeadsComponent implements OnInit {
     modificationReq: any;

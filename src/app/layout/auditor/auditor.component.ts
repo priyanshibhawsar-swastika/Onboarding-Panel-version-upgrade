@@ -9,9 +9,10 @@ import { HttpClient } from '@angular/common/http';
 import {environment} from 'src/environments/environment'
 declare var $: any;
 @Component({
-  selector: 'app-auditor',
-  templateUrl: './auditor.component.html',
-  styleUrls: ['./auditor.component.scss']
+    selector: 'app-auditor',
+    templateUrl: './auditor.component.html',
+    styleUrls: ['./auditor.component.scss'],
+    standalone: false
 })
 export class AuditorComponent implements OnInit {
   @Input() searchText;

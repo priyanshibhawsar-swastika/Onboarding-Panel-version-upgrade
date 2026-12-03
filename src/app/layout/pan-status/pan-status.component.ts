@@ -7,9 +7,10 @@ import { HelperService } from 'src/app/shared/services/helper.service';
 import { RequestEnumService } from 'src/app/shared/services/request-enum.service';
 
 @Component({
-  selector: 'app-pan-status',
-  templateUrl: './pan-status.component.html',
-  styleUrls: ['./pan-status.component.css']
+    selector: 'app-pan-status',
+    templateUrl: './pan-status.component.html',
+    styleUrls: ['./pan-status.component.css'],
+    standalone: false
 })
 export class PanStatusComponent implements OnInit {
   constructor(private FB:FormBuilder,public Helper:HelperService,private datePipe: DatePipe,

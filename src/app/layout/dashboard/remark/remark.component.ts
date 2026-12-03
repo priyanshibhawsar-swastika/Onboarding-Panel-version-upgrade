@@ -14,7 +14,8 @@ import { HelperService } from 'src/app/shared/services/helper.service';
 @Component({
     selector: 'app-remark',
     templateUrl: './remark.component.html',
-    styleUrls: ['./remark.component.scss', './../dashboard_form.css']
+    styleUrls: ['./remark.component.scss', './../dashboard_form.css'],
+    standalone: false
 })
 
 export class RemarkComponent implements OnInit {

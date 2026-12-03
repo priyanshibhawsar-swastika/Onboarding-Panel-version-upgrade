@@ -10,9 +10,10 @@ import { environment } from 'src/environments/environment';
 import { CommonRequestService } from 'src/app/shared/services/common-request.service';
 import { RequestEnumService } from 'src/app/shared/services/request-enum.service';
 @Component({
-  selector: 'app-verify-mpin',
-  templateUrl: './verify-mpin.component.html',
-  styleUrls: ['./verify-mpin.component.scss']
+    selector: 'app-verify-mpin',
+    templateUrl: './verify-mpin.component.html',
+    styleUrls: ['./verify-mpin.component.scss'],
+    standalone: false
 })
 export class VerifyMpinComponent implements OnInit {
   baseURL = environment.jarvisBaseURL;

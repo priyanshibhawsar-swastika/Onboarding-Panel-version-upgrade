@@ -10,9 +10,10 @@ import { RemarkComponent } from '../remark/remark.component';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-additional-detail',
-  templateUrl: './additional-detail.component.html',
-  styleUrls: ['./additional-detail.component.scss']
+    selector: 'app-additional-detail',
+    templateUrl: './additional-detail.component.html',
+    styleUrls: ['./additional-detail.component.scss'],
+    standalone: false
 })
 export class AdditionalDetailComponent implements OnInit {
   @ViewChild('remarkModal', { static: false }) remarkModal!: RemarkComponent;

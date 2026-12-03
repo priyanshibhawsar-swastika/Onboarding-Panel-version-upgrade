@@ -9,9 +9,10 @@ import { Router } from '@angular/router';
 import { AuthenticationService } from 'src/app/building-blocks/authentication/authentication.service';
 
 @Component({
-  selector: 'app-master-user',
-  templateUrl: './master-user.component.html',
-  styleUrls: ['./master-user.component.scss']
+    selector: 'app-master-user',
+    templateUrl: './master-user.component.html',
+    styleUrls: ['./master-user.component.scss'],
+    standalone: false
 })
 export class MasterUserComponent implements OnInit {
 

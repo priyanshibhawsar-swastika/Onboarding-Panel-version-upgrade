@@ -14,9 +14,10 @@ import { RemarkComponent } from '../remark/remark.component';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-basic-details',
-  templateUrl: './basic-details.component.html',
-  styleUrls: ['./basic-details.component.scss', './../dashboard_form.css']
+    selector: 'app-basic-details',
+    templateUrl: './basic-details.component.html',
+    styleUrls: ['./basic-details.component.scss', './../dashboard_form.css'],
+    standalone: false
 })
 export class BasicDetailsComponent implements OnInit {
   @ViewChild('remarkModal', { static: false }) remarkModal!: RemarkComponent;

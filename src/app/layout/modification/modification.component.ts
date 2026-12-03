@@ -14,9 +14,10 @@ import { CustomService } from 'src/app/shared/services/custom.service';
 // import { runInThisContext } from 'vm';
 
 @Component({
-  selector: 'app-modification',
-  templateUrl: './modification.component.html',
-  styleUrls: ['./modification.component.scss']
+    selector: 'app-modification',
+    templateUrl: './modification.component.html',
+    styleUrls: ['./modification.component.scss'],
+    standalone: false
 })
 export class ModificationComponent implements OnInit {
   p: number = 1;

@@ -8,9 +8,10 @@ import { RequestEnumService } from 'src/app/shared/services/request-enum.service
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-verify-otp',
-  templateUrl: './verify-otp.component.html',
-  styleUrls: ['./verify-otp.component.scss']
+    selector: 'app-verify-otp',
+    templateUrl: './verify-otp.component.html',
+    styleUrls: ['./verify-otp.component.scss'],
+    standalone: false
 })
 export class VerifyOtpComponent implements OnInit {
   baseURL = environment.jarvisBaseURL;

@@ -12,7 +12,8 @@ import { RequestEnumService } from 'src/app/shared/services/request-enum.service
 @Component({
     selector: 'app-contact-details',
     templateUrl: './contact-details.component.html',
-    styleUrls: ['./contact-details.component.scss', './../dashboard_form.css']
+    styleUrls: ['./contact-details.component.scss', './../dashboard_form.css'],
+    standalone: false
 })
 export class ContactDetailsComponent implements OnInit {
     private dashboardData = [];

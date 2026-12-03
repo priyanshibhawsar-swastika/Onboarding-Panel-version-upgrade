@@ -5,9 +5,10 @@ import { Router, NavigationEnd } from '@angular/router';
 import { AuthenticationService } from 'src/app/building-blocks/authentication/authentication.service';
 import { HelperService } from 'src/app/shared/services/helper.service';
 @Component({
-  selector: 'app-televerificationscreen',
-  templateUrl: './televerificationscreen.component.html',
-  styleUrls: ['./televerificationscreen.component.scss', '../../../styles/_responsive.scss']
+    selector: 'app-televerificationscreen',
+    templateUrl: './televerificationscreen.component.html',
+    styleUrls: ['./televerificationscreen.component.scss', '../../../styles/_responsive.scss'],
+    standalone: false
 })
 export class TeleverificationscreenComponent implements OnInit {
 

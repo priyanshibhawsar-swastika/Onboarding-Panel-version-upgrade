@@ -16,9 +16,10 @@ import { ShowFormService } from '../show-form.service';
 import { CommonRequestService } from 'src/app/shared/services/common-request.service';
 //import { GlobalStageArrayService } from 'src/app/shared/services/globalservice';
 @Component({
-  selector: 'app-televerification',
-  templateUrl: './televerification.component.html',
-  styleUrls: ['./televerification.component.scss']
+    selector: 'app-televerification',
+    templateUrl: './televerification.component.html',
+    styleUrls: ['./televerification.component.scss'],
+    standalone: false
 })
 export class TeleverificationComponent implements OnInit {
   showNumber;

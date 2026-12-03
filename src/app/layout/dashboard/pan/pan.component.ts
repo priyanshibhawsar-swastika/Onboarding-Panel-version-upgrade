@@ -13,9 +13,10 @@ import { RemarkComponent } from '../remark/remark.component';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-pan',
-  templateUrl: './pan.component.html',
-  styleUrls: ['./pan.component.scss', './../dashboard_form.css', '../../../../styles/remarks_custom.css']
+    selector: 'app-pan',
+    templateUrl: './pan.component.html',
+    styleUrls: ['./pan.component.scss', './../dashboard_form.css', '../../../../styles/remarks_custom.css'],
+    standalone: false
 })
 export class PanComponent implements OnInit {
   @ViewChild('remarkModal', { static: false }) remarkModal!: RemarkComponent;

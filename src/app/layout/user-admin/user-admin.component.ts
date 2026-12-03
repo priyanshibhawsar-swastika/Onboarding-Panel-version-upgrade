@@ -17,7 +17,8 @@ declare var $: any;
 @Component({
     selector: 'app-user-admin',
     templateUrl: './user-admin.component.html',
-    styleUrls: ['./user-admin.component.scss']
+    styleUrls: ['./user-admin.component.scss'],
+    standalone: false
 })
 export class UserAdminComponent implements OnInit {
     @Input() searchText;
@@ -199,6 +200,7 @@ export class UserAdminComponent implements OnInit {
         } else {
             if (this.userDept != 'RBH') {
                 this.viewMode = 'tab1';
+                this.isActive = 2;
                 this.getAllPrifix();
                 this.getEmployeeDetail();
                 this.getBindBranchDetail();

@@ -2,7 +2,10 @@ import { Directive, Input, TemplateRef, ViewContainerRef } from '@angular/core';
 
 const RESTRICTED_STATUS_IDS = [2, 3,6, 4];
 
-@Directive({ selector: '[appAccessPermission]' })
+@Directive({
+    selector: '[appAccessPermission]',
+    standalone: false
+})
 export class AccessPermissionDirective {
 
   @Input('appAccessPermission')

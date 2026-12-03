@@ -2,9 +2,9 @@ import { CommonModule } from '@angular/common';
 import { Component, Input, NgModule } from '@angular/core';
 
 @Component({
-  selector: 'ngx-imageviewer',
-  template: '<img *ngIf="src" [src]="src" [ngStyle]="style" alt="Uploaded document">',
-  styles: [`
+    selector: 'ngx-imageviewer',
+    template: '<img *ngIf="src" [src]="src" [ngStyle]="style" alt="Uploaded document">',
+    styles: [`
     :host {
       display: block;
       max-width: 100%;
@@ -16,7 +16,8 @@ import { Component, Input, NgModule } from '@angular/core';
       max-height: 100%;
       object-fit: contain;
     }
-  `]
+  `],
+    standalone: false
 })
 export class ImageViewerComponent {
   @Input() src: string | null | undefined;

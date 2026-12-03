@@ -13,9 +13,10 @@ import { RequestEnumService } from 'src/app/shared/services/request-enum.service
 import { RemarkComponent } from '../remark/remark.component';
 import { environment } from 'src/environments/environment';
 @Component({
-  selector: 'app-brokrage',
-  templateUrl: './brokrage.component.html',
-  styleUrls: ['./brokrage.component.scss', './../dashboard_form.css']
+    selector: 'app-brokrage',
+    templateUrl: './brokrage.component.html',
+    styleUrls: ['./brokrage.component.scss', './../dashboard_form.css'],
+    standalone: false
 })
 export class BrokrageComponent implements OnInit {
   @ViewChild('remarkModal', { static: false }) remarkModal!: RemarkComponent;

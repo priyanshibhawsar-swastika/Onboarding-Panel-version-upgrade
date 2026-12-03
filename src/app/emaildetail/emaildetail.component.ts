@@ -5,9 +5,10 @@ import { HttpClient } from '@angular/common/http';
 import { AuthenticationService } from '../building-blocks/authentication/authentication.service';
 
 @Component({
-  selector: 'app-emaildetail',
-  templateUrl: './emaildetail.component.html',
-  styleUrls: ['./emaildetail.component.scss']
+    selector: 'app-emaildetail',
+    templateUrl: './emaildetail.component.html',
+    styleUrls: ['./emaildetail.component.scss'],
+    standalone: false
 })
 export class EmaildetailComponent implements OnInit {
   param1: any;

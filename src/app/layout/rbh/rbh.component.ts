@@ -10,9 +10,10 @@ import { AuthenticationService } from 'src/app/building-blocks/authentication/au
 import { HelperService } from 'src/app/shared/services/helper.service';
 
 @Component({
-  selector: 'app-rbh',
-  templateUrl: './rbh.component.html',
-  styleUrls: ['./rbh.component.scss']
+    selector: 'app-rbh',
+    templateUrl: './rbh.component.html',
+    styleUrls: ['./rbh.component.scss'],
+    standalone: false
 })
 
 export class RBHComponent implements OnInit {

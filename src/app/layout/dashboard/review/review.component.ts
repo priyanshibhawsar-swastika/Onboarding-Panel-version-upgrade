@@ -15,9 +15,10 @@ import { CommonRemarkService } from 'src/app/shared/services/common-remark.servi
 import { environment } from 'src/environments/environment';
 declare var $: any;
 @Component({
-  selector: 'app-review',
-  templateUrl: './review.component.html',
-  styleUrls: ['./review.component.scss', '../upload-doc/upload-doc.component.scss', './../dashboard_form.css']
+    selector: 'app-review',
+    templateUrl: './review.component.html',
+    styleUrls: ['./review.component.scss', '../upload-doc/upload-doc.component.scss', './../dashboard_form.css'],
+    standalone: false
 })
 
 export class ReviewComponent implements OnInit {

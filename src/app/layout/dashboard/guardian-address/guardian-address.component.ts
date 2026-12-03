@@ -14,9 +14,10 @@ import { RemarkComponent } from '../remark/remark.component';
 import { environment } from 'src/environments/environment';
 MarkedService
 @Component({
-  selector: 'app-guardian-address',
-  templateUrl: './guardian-address.component.html',
-  styleUrls: ['./guardian-address.component.scss', './../dashboard_form.css']
+    selector: 'app-guardian-address',
+    templateUrl: './guardian-address.component.html',
+    styleUrls: ['./guardian-address.component.scss', './../dashboard_form.css'],
+    standalone: false
 })
 export class GuardianAddressComponent implements OnInit {
   @ViewChild('remarkModal', { static: false }) remarkModal!: RemarkComponent;

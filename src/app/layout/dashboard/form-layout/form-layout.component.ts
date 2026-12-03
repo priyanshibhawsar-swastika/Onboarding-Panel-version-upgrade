@@ -10,11 +10,12 @@ import { MarkedService } from '../marked.service';
 import { CommonRequestService } from 'src/app/shared/services/common-request.service';
 
 @Component({
-  providers: [PanComponent, BasicDetailsComponent],
-  selector: 'app-form-layout',
-  templateUrl: './form-layout.component.html',
-  styleUrls: ['./form-layout.component.scss'],
-  changeDetection: ChangeDetectionStrategy.OnPush
+    providers: [PanComponent, BasicDetailsComponent],
+    selector: 'app-form-layout',
+    templateUrl: './form-layout.component.html',
+    styleUrls: ['./form-layout.component.scss'],
+    changeDetection: ChangeDetectionStrategy.OnPush,
+    standalone: false
 })
 export class FormLayoutComponent implements OnInit, OnDestroy {
   message: string;

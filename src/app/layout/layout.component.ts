@@ -7,7 +7,8 @@ import { ShowFormService } from './dashboard/show-form.service';
 @Component({
     selector: 'app-layout',
     templateUrl: './layout.component.html',
-    styleUrls: ['./layout.component.scss']
+    styleUrls: ['./layout.component.scss'],
+    standalone: false
 })
 export class LayoutComponent implements OnInit {
     constructor(private CRS:CommonRequestService, private DRS:DepartmentRedirectionService,private SFS:ShowFormService) { 

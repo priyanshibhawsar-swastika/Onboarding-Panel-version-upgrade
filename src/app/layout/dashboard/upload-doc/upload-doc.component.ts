@@ -11,9 +11,10 @@ import { RequestEnumService } from 'src/app/shared/services/request-enum.service
 import { RemarkComponent } from '../remark/remark.component';
 import { environment } from 'src/environments/environment';
 @Component({
-  selector: 'app-upload-doc',
-  templateUrl: './upload-doc.component.html',
-  styleUrls: ['./upload-doc.component.scss', './../dashboard_form.css']
+    selector: 'app-upload-doc',
+    templateUrl: './upload-doc.component.html',
+    styleUrls: ['./upload-doc.component.scss', './../dashboard_form.css'],
+    standalone: false
 })
 export class UploadDocComponent implements OnInit {
   @ViewChild('remarkModal', { static: false }) remarkModal!: RemarkComponent;

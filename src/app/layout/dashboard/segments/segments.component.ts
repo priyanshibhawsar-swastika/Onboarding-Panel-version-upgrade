@@ -11,9 +11,10 @@ import { RemarkComponent } from '../remark/remark.component';
 import { environment } from 'src/environments/environment';
 
 @Component({
-  selector: 'app-segments',
-  templateUrl: './segments.component.html',
-  styleUrls: ['./segments.component.scss', './../dashboard_form.css']
+    selector: 'app-segments',
+    templateUrl: './segments.component.html',
+    styleUrls: ['./segments.component.scss', './../dashboard_form.css'],
+    standalone: false
 })
 export class SegmentsComponent implements OnInit {
   @ViewChild('remarkModal', { static: false }) remarkModal!: RemarkComponent;
