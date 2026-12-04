@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { AuthGuard } from './shared/guard/auth.guard';
-import { AuthCustomerGuard } from './shared/auth-customer.guard';
+import { AuthGuard } from './core/guards/route-guards/auth.guard';
+import { AuthCustomerGuard } from './core/guards/route-guards/auth-customer.guard';
 
 const routes: Routes = [
     {
@@ -20,12 +20,12 @@ const routes: Routes = [
     */
     {
         path: 'ekyc/login',
-        loadChildren: () => import('./authentication/authentication.module').then(m => m.AuthenticationModule) //'./authentication/authentication.module#AuthenticationModule'
+        loadChildren: () => import('./features/authentication/authentication.module').then(m => m.AuthenticationModule)
     },
     
     {
         path: 'yourdetail',
-        loadChildren: () => import('./emaildetail/emaildetail.module').then(m => m.EmaildetailModule),// './emaildetail/emaildetail.module#EmaildetailModule'
+        loadChildren: () => import('./features/email-detail/emaildetail.module').then(m => m.EmaildetailModule),
     }
 ];
 

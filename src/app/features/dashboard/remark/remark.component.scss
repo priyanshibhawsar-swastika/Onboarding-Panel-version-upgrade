@@ -1,0 +1,285 @@
+@import '../../payments/scss/variables/variables';
+.remark-modal {
+    .modal-content {
+        overflow: hidden;
+        border: 0;
+        border-radius: 12px;
+        box-shadow: 0 16px 48px rgba(17, 45, 75, 0.2);
+    }
+
+    .modal-header {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        padding: 18px 18px 15px;
+        border-bottom: 1px solid #e7edf3;
+        background: $white;
+    }
+
+    .modal-body {
+        padding: 0;
+        background: #f6f8fb;
+    }
+
+    .remark-heading {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .remark-heading__eyebrow {
+        margin-bottom: 5px;
+        color: #6c8298;
+        font-size: font-size(10);
+        font-weight: font-weight(600);
+        letter-spacing: 1.1px;
+    }
+
+    .modal-title {
+        color: #173754;
+        font-size: font-size(18);
+        font-weight: font-weight(600);
+    }
+
+    .remark-heading__count {
+        margin-top: 5px;
+        color: #71849a;
+        font-size: font-size(12);
+    }
+
+    .remark-close {
+        margin: -3px -5px 0 12px;
+        color: #71849a;
+        font-size: 26px;
+        opacity: 0.8;
+        text-shadow: none;
+        border: none;
+        background: none;
+
+        &:hover {
+            color: #173754;
+            opacity: 1;
+        }
+    }
+
+    .total_msgs {
+        min-height: 250px;
+        max-height: 390px;
+        height: inherit;
+        padding: 22px 26px;
+        overflow-y: auto;
+    }
+
+    .msg_history + .msg_history {
+        margin-top: 16px;
+    }
+
+    .remark-message {
+        display: flex;
+        align-items: flex-start;
+        width: 100%;
+        gap: 10px;
+    }
+
+    .remark-message--outgoing {
+        flex-direction: row-reverse;
+
+        .remark-message__content {
+            border-color: #d8e5f1;
+            background: #edf4fb;
+        }
+
+        // .remark-message__meta {
+        //     justify-content: flex-end;
+        // }
+    }
+
+    .remark-message--incoming .remark-message__content {
+        border-color: #e4eaf0;
+        background: $white;
+    }
+
+    .name {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        border-radius: border(50);
+        background: $button-theme-gradient;
+        color: $white;
+        font-size: font-size(10);
+        font-weight: font-weight(600);
+    }
+
+    .name--sales {
+        background: $button-theme-gradient;
+    }
+
+    .remark-message__content {
+        max-width: calc(100% - 46px);
+        padding: 11px 14px;
+        border: 1px solid;
+        border-radius: 4px 12px 12px;
+        box-shadow: 0 2px 6px rgba(17, 45, 75, 0.04);
+
+        p {
+            margin: 6px 0 0;
+            color: #263b50;
+            font-size: font-size(13);
+            line-height: 1.55;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+    }
+
+    .remark-message--outgoing .remark-message__content {
+        border-radius: 12px 4px 12px 12px;
+    }
+
+    .remark-message__meta {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+    }
+
+    .remark-message__team {
+        color: #355a7d;
+        font-size: font-size(11);
+        font-weight: font-weight(600);
+    }
+
+    .time_date {
+        color: #8090a0;
+        font-size: font-size(10);
+        white-space: nowrap;
+    }
+
+    .remark-empty {
+        display: flex;
+        min-height: 205px;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+
+        h6 {
+            margin: 12px 0 4px;
+            color: $heading;
+            font-size: font-size(15);
+            font-weight: font-weight(600);
+        }
+
+        p {
+            margin: 0;
+            color: #7c8c9d;
+            font-size: font-size(12);
+        }
+    }
+
+    .remark-empty__icon {
+        display: flex;
+        width: 48px;
+        height: 48px;
+        align-items: center;
+        justify-content: center;
+        border-radius: border(50);
+        background: #e6eef6;
+        color: $primary-blue;
+        font-size: font-size(20);
+    }
+
+    .type_msg {
+        border-top: 1px solid #e4eaf0;
+    }
+
+    .input_msg_write {
+        display: flex;
+        align-items: center;
+        padding: 0px 0px 5px 6px;
+        border: 1px solid $border-color;
+        border-radius: border(8);
+        background: $white;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+        &:focus-within {
+            border-color: #6f8da9;
+            box-shadow: 0 0 0 3px rgba(64, 102, 143, 0.1);
+        }
+    }
+
+    .write_msg {
+        flex: 1;
+        min-width: 0;
+        padding: 8px 0;
+        border: 0;
+        outline: 0;
+        background: transparent;
+        color: #263b50;
+
+        &::placeholder {
+            color: #9aa8b6;
+        }
+    }
+
+    .msg_send_btn {
+        display: flex;
+        width: 30px;
+        height: 30px;
+        margin-right: 7px;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: border(7);
+        background: $button-theme-gradient;
+        color: $white;
+        cursor: pointer;
+        transition: box-shadow 0.2s ease, transform 0.2s ease;
+
+        &:hover:not(:disabled) {
+            box-shadow: 0 4px 10px rgba(41, 75, 112, 0.24);
+            transform: translateY(-1px);
+        }
+
+        &:disabled {
+            cursor: not-allowed;
+            opacity: 0.65;
+        }
+    }
+
+    .remark-composer-hint {
+        display: block;
+        margin: 7px 2px 0;
+        color: #8897a6;
+        font-size: font-size(10);
+        text-align: right;
+    }
+}
+.form-control{
+    font-size: font-size(12);
+}
+
+@media (max-width: 575.98px) {
+    .remark-modal {
+        .modal-header {
+            padding: 18px 18px 15px;
+        }
+
+        .modal-title {
+            font-size: font-size(13);
+        }
+
+        .total_msgs {
+            padding: 18px;
+        }
+
+        .type_msg {
+            padding: 13px 18px 11px;
+        }
+
+        .remark-message__meta {
+            align-items: flex-start;
+            flex-direction: column;
+            gap: 2px;
+        }
+    }
+}

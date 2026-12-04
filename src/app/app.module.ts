@@ -11,7 +11,7 @@ import { TranslateHttpLoader } from '@ngx-translate/http-loader';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
-import { SortPipe } from './sort.pipe';
+import { SortPipe } from './shared/pipes/sort.pipe';
 // @ts-ignore
 import {MatDialogModule} from '@angular/material/dialog';
 import {NgxPaginationModule} from 'ngx-pagination';
@@ -19,8 +19,8 @@ import { NgxUiLoaderModule } from 'ngx-ui-loader';
 
 import {NgbModule} from '@ng-bootstrap/ng-bootstrap';
 
-import { HttpTokenInterceptorService } from './building-blocks/interceptor/http-token-interceptor.service';
-import { ApiPrifixInterceptorService } from './building-blocks/interceptor/api-prifix-interceptor.service';
+import { HttpTokenInterceptorService } from './core/interceptors/http-token-interceptor.service';
+import { ApiPrifixInterceptorService } from './core/interceptors/api-prifix-interceptor.service';
 
 import { environment } from '../environments/environment';
 import { ToastrModule } from 'ngx-toastr';

@@ -1,0 +1,266 @@
+@import '../../payments/scss/variables/variables';
+.block_div{
+    background-color:  #f9f9f9;
+}
+.head_top{
+    font-family: 25px;
+}
+.input_feild{
+    position: absolute;
+}
+.image_feild{
+    position: relative;
+    float: right;
+    margin-top: 40px;
+    padding-right: 250px;
+}
+.image_feild_add{
+    position: relative;
+    float: right;
+    padding-right: 250px;
+}
+.remark_reject{
+    width: 20px;
+    margin-left: 12px;
+}
+
+.top_head{
+    font-weight: font-weight(300);
+    margin-bottom: 30px;
+}
+.accordina_bar{
+    border:1px solid $border-color;
+    color: #444;
+    padding: 14px 10px;
+    width: 100%;
+    text-align: left;
+    outline: none;
+    font-size: font-size(14);
+    transition: 0.4s;
+    position: relative;
+    display: flex; justify-content: space-between; align-items: center;
+}
+.accordion {
+    font-size: 40px;
+    margin: 0px;
+    padding: 0px;
+    line-height: 24px;
+    border: none;
+    cursor: pointer;
+    background:none;
+    display: flex;
+    align-items: center; justify-content: center;
+
+}  
+.accordion:after {
+    content: '\002B';
+    color: #aaaeb3;
+    cursor: pointer;
+}  
+.active:after {
+    content: "\2212";
+}
+.panel {
+    background-color: #f6f6f6;
+    padding: 0px;
+    height: 0px ;
+    opacity: 0;
+    overflow: hidden;
+    -webkit-transition: .7s ease;
+    -moz-transition: .7s ease;
+    -ms-transition: .7s ease;
+    -o-transition: .7s ease;
+    transition: .7s ease;
+}
+.panel.open_detail {
+    height: auto;
+    opacity: 1;
+    
+}
+.panel form{
+    padding: 15px;
+    font-size: font-size(14);
+}
+.form-control{
+    margin: 10px 0px;
+}
+button:focus{
+    outline: none;
+}
+.minus{
+    width: 27px;
+    border-bottom: 5px solid #d9dade;
+    padding: 1px 10px 15px;
+    position: absolute;
+    right: 10px;
+    top: 14px;
+    cursor: pointer;
+}
+.panel .form-control{
+    max-width: 300px;
+}
+.accordion.minus_btn:after{
+    display: none;
+}
+.larg_btn{
+    padding: 10px 30px;
+	font-size: font-size(12);
+    letter-spacing: 1.4px;
+    color: $white;
+    border-radius: .2rem;
+	margin: 30px 0 0 0;
+}
+
+.larg_btn:hover{
+    background-image: linear-gradient(259deg, #1dc4e9, #1de9b6);
+}
+
+[type="checkbox"]:checked + label:before, [type="checkbox"]:not(:checked) + label:before{
+    background: none;
+}
+.panel [type="checkbox"]:checked, .panel [type="checkbox"]:not(:checked){
+    left: 13px;
+    top: 2px;
+    z-index: 9;
+    height: 20px;
+    width: 25px;
+    cursor: pointer;
+    opacity: 0;
+}
+.panel [type="checkbox"]:checked + label,
+.panel [type="checkbox"]:not(:checked) + label{
+    cursor: default ;
+}
+.addNominee{ 
+    h4{font-size: font-size(15); font-weight: font-weight(600);}
+    .form-control{width:100%; height:40px; font-size: font-size(14); margin: 0;}
+    label{font-size: font-size(14); margin-bottom: 3px;}
+    .custom-checkbox .custom-control-input:checked~.custom-control-label::after{
+        background-image:none !important; color:$white;
+    }
+    .mat-form-field,
+    .mat-mdc-form-field { width: 100%; }
+    .top-nav{
+        background:#ccc; margin-bottom: 15px; display: flex;
+        .nav_content {
+            padding: 7px 11px; display: inline-block; font-size: font-size(15);
+            flex:1 1 auto; font-weight: font-weight(500); border:0; outline: none !important;
+            &.active{
+                background-image: $button-theme-gradient; color:$white;
+                &:after{display: none;}
+            }
+            &:hover{
+                background-image: $button-reverse-theme-gradient;
+            }
+            &:not(:last-child){
+                border-right:1px solid rgba(0,0,0,.07);
+            }
+        }
+    }
+    .address-proof-upload{
+        img{margin-bottom: 5px; max-height:100px;}
+    }
+    .image-upload{
+        img{max-height:150px;}
+    }
+    [type="radio"]:checked + label:after, [type="radio"]:not(:checked) + label:after {
+        top: 4px;
+    }
+    [type="radio"]:checked + label:before, [type="radio"]:not(:checked) + label:before {
+        top: 0;
+    }
+    .custom-radio .custom-control-input:checked ~ .custom-control-label::before {
+        background-color: transparent;
+        border-color: $background-theme-color;
+    }
+    .custom-radio .custom-control-input:checked~.custom-control-label::after {
+        background-image: none;
+    }
+}
+.additional_content{
+    mat-radio-group mat-radio-button:not(:last-child) {
+        margin-right: 10px;
+    }
+}
+.accordianRightBar{
+    display: flex;
+    align-items: center;
+    .review-card__actions{margin-right: 10px;}
+    .accordion{
+        line-height: 32px;
+        &:after{margin-left: 0;}
+    }
+}
+
+// Restyle the accordion shell to match the shared review-card palette
+// (see src/styles/pages/review-card.scss) without changing its behaviour —
+// same elements, same click handlers, same *ngIf/[ngClass] conditions.
+.accordina_bar{
+    background: $white;
+    border: 1px solid $border-color;
+    border-radius: border(8);
+    color: $heading;
+    font-weight: font-weight(600);
+    font-size: font-size(13);
+    margin-bottom: 10px;
+    box-shadow: 0 1px 3px rgba(17, 45, 75, 0.04);
+    transition: box-shadow 0.15s ease, border-color 0.15s ease;
+
+    &:hover{
+        border-color: #c9d6e3;
+        box-shadow: 0 4px 10px rgba(17, 45, 75, 0.08);
+    }
+}
+.accordion{
+    width: 26px;
+    height: 26px;
+    border-radius: border(50);
+    background: #f3f6f9;
+    border: 1px solid $border-color !important;
+    transition: background-color 0.15s ease, color 0.15s ease;
+
+    &:hover{
+        background: #e7eef5;
+    }
+}
+.accordion:after{
+    color: #617992;
+    font-size: font-size(18);
+    line-height: 24px;
+}
+.accordion.minus_btn{
+    background: #eaf5ef;
+    border-color: #d4ebdc !important;
+}
+.panel{
+    background-color: #f8fafc;
+    border: 1px solid $border-color;
+    border-top: 0;
+    border-radius: 0 0 8px 8px;
+    margin-top: -10px;
+}
+.panel.open_detail{
+    margin-bottom: 10px;
+}
+.minus{
+    width: 26px;
+    height: 26px;
+    border: 1px solid $border-color;
+    border-radius: border(50);
+    background: $border-color;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &:before{
+        content: '';
+        display: block;
+        width: 10px;
+        height: 1px;
+        background: #31734b;
+    }
+}
+.mesgs{
+    float:  none !important;
+}

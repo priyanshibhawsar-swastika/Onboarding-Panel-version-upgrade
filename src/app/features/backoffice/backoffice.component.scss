@@ -1,0 +1,95 @@
+@import '../../features/payments/scss/variables/variables';
+.chooseFileForm {
+    display: block;
+    width: 300px;
+    height: auto;
+    border: 1px solid $border-color;
+    box-shadow: 0px 1px 3px #ccc;
+    border-radius: border(15);
+    // top: 50%;
+    // left: 50%;
+    // transform: translate(-50%, -50%);
+    padding: 30px;
+    text-align: center;
+    margin: 0 auto;
+}
+
+.chooseFileForm input {
+    margin: 30px 0px;
+}
+
+// #1DC4E9, #1DE9B6
+.chooseFileForm button {
+    background: $light-green;
+    border: none;
+    color: $white;
+    border-radius: border(30);
+    padding: 5px 12px;
+    text-transform: uppercase;
+    font-weight: font-weight(600);
+}
+
+.chooseFileForm input.hideInput {
+    opacity: 0;
+    margin: 0px;
+    height: 1px;
+    display: inline-block;
+}
+
+.chooseFileForm select {
+    margin: 15px 0px;
+    padding: 2px 15px;
+}
+
+.main-container {
+    width: 100%;
+}
+
+.boxed {
+    border: 1px solid #1dc4e9;
+    // background:  #1dc4e9;
+    /* margin-left: 26%;*/
+    margin-top: 23px;
+    margin-left: 18rem !important;
+    margin-right: 18rem !important;
+    font-size: font-size(14);
+    font-weight: font-weight(500);
+    padding: 5px;
+    color: $black;
+    line-height: 2;
+}
+
+.wrapChooseForm {
+    /*margin: 30px 0px;
+    margin-left: 23%;*/
+    margin-top: 20px;
+}
+
+.wrapper {
+    padding: 0 40px;
+}
+
+.mat-tab-group.mat-primary .mat-ink-bar,
+.mat-tab-nav-bar.mat-primary .mat-ink-bar,
+.mat-mdc-tab-group.mat-primary .mdc-tab-indicator__content--underline,
+.mat-mdc-tab-nav-bar.mat-primary .mdc-tab-indicator__content--underline {
+    background-color: #1EC8E7 !important;
+}
+
+.borderTop{
+    border-top: grey 1px solid
+}
+
+
+.or-text {
+    width: 100%;
+    text-align: center;
+    border-bottom: 1px solid $black;
+    line-height: 0.1em;
+    margin: 10px 0 20px;
+}
+
+.or-text span {
+    background:$white;
+    padding:0 10px;
+}

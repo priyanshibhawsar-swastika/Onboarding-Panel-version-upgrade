@@ -1,0 +1,114 @@
+@import '../../payments/scss/variables/variables';
+.change{
+    padding-left: 30px;
+    text-decoration: underline !important;
+    color: blue !important;
+}
+.brok{
+    font-weight: font-weight(500);
+    margin: 8px 20px 8px 0px;
+}
+.rect{
+    // width: 100%;
+    //height: 28.8px;
+    background-color: #f0f0f0;
+    margin-top:5%;
+    
+    text-align: left;
+}
+.stock{
+    font-size: font-size(12);
+    line-height: 30px;
+    color: rgba(69, 69, 69, 0.5);
+    display: inline-block;
+    vertical-align: top;
+}
+.ttl{
+    width: 64px;
+    height: 22px;
+    font-size: font-size(18);
+    font-weight: font-weight(300);
+    line-height: 1.17;
+    color: #454545;
+    
+}
+.details{
+    margin-top: 3.4%;
+    // margin-left: 10%;
+    // display: -webkit-inline-box;
+}
+.value{
+    width: 31.2px;
+    height: 32px;
+    border: solid 1px $border-color;
+    background-color: $white;
+}
+.marg_152{
+    margin-left: 152px;
+    width: 72px;
+    height: 22px;
+    font-size: font-size(15);
+    font-weight: font-weight(600);
+    line-height: 1.17;
+    text-align: left;
+    color: #454545;
+    display: inline;
+}
+.image-upload img{
+    cursor: pointer;
+}
+.image-upload > input{
+    display: none;
+}
+.upload{
+    height: 94px;
+    width: 285px;
+    border: solid 1px $border-color;
+    margin-top:5vh;
+}
+.upload_data{
+    margin-top: 5%;
+    display: inline-flex;
+}
+.center_image{
+    text-align: center;
+    margin-top: 3vh;
+}
+.height_240{
+    height: 170%;
+}
+.indicate_text{
+    font-size: font-size(12);
+    line-height: 1.17;
+    letter-spacing: 0.4px;
+    text-align: left;
+    color: #aaaeb3;
+}
+
+.button_submit{
+    margin-top: 230px;
+}
+.input_feild{
+    position: absolute;
+}
+.image_feild{
+    position: relative;
+    float: right;
+    margin: 0px;
+}
+.input_feild2{
+    margin-top: 12px;
+}
+.remark_reject{
+    width: 20px;
+    margin-left: 12px;
+}
+.ng-pristine .value{
+    margin: 0px 5px;
+}
+
+@media (max-width: 1360px){
+    .max_width550{
+        max-width: 550px;
+    }
+}

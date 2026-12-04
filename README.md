@@ -1,6 +1,8 @@
 # EkycOnboardingPanelWebAppV16
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.16.
+This project currently uses Angular 19.2 and Angular CLI 19.2.
+
+See [the Angular version and project structure guide](docs/angular-version-and-project-structure.md) for the version history, runtime requirements, and application folder layout.
 
 ## Development server
 

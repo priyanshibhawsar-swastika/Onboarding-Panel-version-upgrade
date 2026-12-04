@@ -1,0 +1,23 @@
+@import '../../features/payments/scss/variables/variables';
+.visible-md {
+    display: none;
+}
+.fa-search[_ngcontent-c7] {
+    color: #AAAEB3;
+}
+.form-control-feedback {
+    margin-left: -21px;
+}
+.filter_nav a {
+    color: #aaaeb3;
+    margin-top: 9px;
+    display: inline-block;
+}
+.mat-toolbar-single-row.filter_nav {
+    display: inline-block;
+}
+.btn.blueBTN:hover,
+.btn.blueBTN{
+    color: $white;
+}
+.containerContent.teleContent{margin-top: 85px;}

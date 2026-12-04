@@ -1,0 +1,45 @@
+@import '../../payments/scss/variables/variables';
+.btn_form{
+    margin-top: 10%
+}
+.input_feild{
+    position: absolute;
+}
+.image_feild{
+    position: relative;
+    float: right;
+    margin-top: 40px;
+    margin-right: -90px;
+}
+.remark_reject{
+    width: 20px;
+    margin-left: 12px;
+}
+.name{
+    width: 30px;
+    height: 30px;
+    background: linear-gradient(259deg, #1de9b6, #1dc4e9);
+    margin-left: 5%;
+    border-radius: border(50);
+    line-height: 30.25px;
+    font-size: font-size(12);
+    text-align: center;
+    color: white;
+}
+.class_inline{
+    display: inline-block
+}
+.class_inline_sent{
+    margin-left: 45%;
+    display: inline-block;
+}
+.name_sent{
+    width: 30px;
+    height: 30px;
+    background: $button-theme-gradient;
+    border-radius: border(50);
+    line-height: 30.25px;
+    font-size: font-size(12);
+    text-align: center;
+    color: white;
+}

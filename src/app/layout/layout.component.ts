@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { AuthenticationService } from '../building-blocks/authentication/authentication.service';
+// import { Router } from '@angular/router';
+// import { AuthenticationService } from '../core/authentication/authentication.service';
 import { DepartmentRedirectionService } from '../shared/services/department-redirection.service';
 import { CommonRequestService } from '../shared/services/common-request.service';
-import { ShowFormService } from './dashboard/show-form.service';
+import { ShowFormService } from '../features/dashboard/show-form.service';
 @Component({
     selector: 'app-layout',
     templateUrl: './layout.component.html',

@@ -5,7 +5,7 @@ import { CommonRequestService } from 'src/app/shared/services/common-request.ser
 import { DepartmentRedirectionService } from 'src/app/shared/services/department-redirection.service';
 import { RequestEnumService } from 'src/app/shared/services/request-enum.service';
 import { environment } from 'src/environments/environment';
-import { ShowFormService } from '../../dashboard/show-form.service';
+import { ShowFormService } from 'src/app/features/dashboard/show-form.service';
 
 // @ts-ignore
 var AES256 = require('aes-everywhere');
