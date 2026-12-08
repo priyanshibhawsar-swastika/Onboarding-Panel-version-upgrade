@@ -85,7 +85,7 @@ thead th {
         margin: 15px 0 0;
         border-bottom: 1px solid #f7f7f7;
         height: auto;
-        width: 93%;
+        width: 72%;
 
         a {
             color: #484848;
@@ -104,9 +104,10 @@ thead th {
     }
 
     .helpdesk-section {
-        width: 100%;
+        // width: 100%;
         margin-bottom: 20px;
         background: $white;
+        margin-left: 75px;
     }
 
     .helpdesk-status-tabs {
@@ -254,9 +255,9 @@ thead th {
         }
 
         .close {
-            color: #718394;
-            opacity: 1;
-            text-shadow: none;
+            border: none;
+            background: none;
+            font-size: 30px;
 
             &:hover {
                 color: $heading;
@@ -440,4 +441,11 @@ thead th {
     select{
         appearance: auto;
     }
+}
+
+a{
+    text-decoration: none;
+    // &:hover {
+        cursor: pointer;
+    // }
 }

@@ -1,268 +1,319 @@
 @import '../../features/payments/scss/variables/variables';
 
-  .remarkTable td {
-    white-space: initial !important;
-    word-break: break-all;
-    overflow: hidden !important;
-    text-overflow: initial !important;
+:host {
+  display: block;
+  min-width: 0;
+  color: #263b50;
+  margin-left: 85px;
 }
-.adminHeader{
-  width: 100%;
-  margin: 0 auto;
-  left: 0;
-  right: 0;
-  padding: 25px 25px 0 80px;
-}
- 
-  .tab-slider-container{
-    &.m-80{
-      margin-top: 30px;
-    }
-  }
-  label { 
-    font-size: font-size(14);
-  }
-.search-hero{
-  position: relative;
-  :after {
-    position: absolute;
-    width: 1px;
-    right: -15px;
-    background-color: #afafaf;
-    height: 30px;
-    content: '';
-    top: 35px;
-  }
-  
-}
-.downloadOption{
-  margin-bottom: 15px;
-}
-  // input[type=date], input[type=datetime-local], input[type=month], input[type=time]{
-  //   -webkit-appearance: none;
-  //  -moz-appearance:    none;
-  //  appearance:         none;
-  // }
-//   ::-webkit-datetime-edit-year-field:not([aria-valuenow]),
-// ::-webkit-datetime-edit-month-field:not([aria-valuenow]),
-// ::-webkit-datetime-edit-day-field:not([aria-valuenow]) {
-//     color: transparent;
-// }
 
-// input[type="date"]:in-range::-webkit-datetime-edit-year-field, input[type="date"]:in-range::-webkit-datetime-edit-month-field, input[type="date"]:in-range::-webkit-datetime-edit-day-field, input[type="date"]:in-range::-webkit-datetime-edit-text { 	color: transparent; }
-  
-  .mat-toolbar-row, .mat-toolbar-single-row{
-    height: auto;
-    width: auto;
-    display: block;
-    padding: 5px 0;
-    margin-bottom: 15px;
-  }
-  .tab-slider-nav {
-    width: 100%;
-    display: inline-block;
-  
-  }
-  .nav_content.active::after{
-      bottom: -8px;
-  }
-  .fix-nav a {
-    color: #484848;
-    font-weight: bold;
-    font-size: font-size(16);
+.contentContainer.app-themed-page {
+  min-height: calc(100vh - 60px);
+  background: #f4f7fa;
 }
-  .tab-slider-tabs {
-    float: left;
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    list-style: none;
-    position: relative;
-    overflow: hidden;
-    background: #eee;
-    white-space: nowrap;
-    overflow-x: auto;
+
+.app-themed-navigation .fix-nav {
+  gap: 20px;
+}
+
+.rbh-page-heading {
+  min-width: 230px !important;
+
+  h2 {
+    margin: 3px 0 !important;
+    color: #173754 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
   }
-  .tab-slider-trigger {
-    font-family: $font-family;
-    font-weight: font-weight(200);
-    font-size: font-size(14);
-    line-height: 1;
-    color: #aaaeb3;
+
+  p {
+    margin: 0 !important;
+    color: #7b8b9b !important;
+    font-size: 11px !important;
+  }
+}
+
+.rbh-primary-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.app-themed-content {
+  max-width: 100%;
+}
+
+.tab-slider-body.app-themed-card {
+  min-width: 0;
+  margin-bottom: 16px;
+  padding: 18px;
+  border-radius: 10px;
+}
+
+.btn_section {
+  display: block;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 0 0 16px;
+  border-bottom: 1px solid #e8edf2;
+  background: #fff;
+
+  > .row {
+    align-items: flex-end;
+    margin: 0 -7px;
+    background: transparent;
+  }
+
+  [class*='col-'] {
+    padding: 0 7px;
+    margin-bottom: 8px;
+  }
+
+  .btn {
+    margin-top: 0;
+  }
+}
+
+.search-hero {
+  position: relative;
+  margin-bottom: 8px;
+
+  &:after {
+    display: none;
+  }
+}
+
+.app-themed-page label,
+.search-hero label {
+  display: block;
+  margin: 0 0 6px;
+  color: #536b83;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.app-themed-page .form-control {
+  min-height: 38px;
+  padding: 8px 10px;
+  border: 1px solid #dce5ef;
+  border-radius: 6px;
+  background-color: #fbfcfe;
+  color: #263c52;
+  font-size: 12px;
+  box-shadow: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:focus {
+    border-color: #7894ae;
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(64, 102, 143, 0.1);
+    outline: 0;
+  }
+
+  &:disabled,
+  &[readonly] {
+    background-color: #f0f3f6 !important;
+    color: #8392a1;
+  }
+}
+
+.app-themed-page .btn.btn_form {
+  min-height: 36px;
+  margin: 0;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #4255b4, #3b77ed);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 600;
+  box-shadow: 0 3px 8px rgba(41, 75, 112, 0.16);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(259deg, #3b77ed, #4255b4);
+    box-shadow: 0 5px 12px rgba(41, 75, 112, 0.22);
+    transform: translateY(-1px);
+  }
+
+  &:disabled {
+    background: #e8edf2;
+    color: #8797a7;
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  &.red_shad {
+    background: #c44852;
+    color: #fff;
+  }
+}
+
+.downloadOption {
+  display: flex;
+  justify-content: flex-end;
+  margin: 0 0 12px;
+}
+
+.tab-slider-nav.app-themed-tabs {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+}
+
+.app-themed-page .form-horizontal {
+  max-width: 100%;
+  margin: 0;
+}
+
+.app-themed-page table.app-data-table {
+  min-width: 900px;
+}
+
+.app-themed-page .form-horizontal.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.app-themed-page .alert-danger {
+  padding: 12px 14px;
+  border: 1px solid #e3eaf1;
+  border-radius: 6px;
+  background: #f7f9fc;
+  color: #62768a;
+  font-size: 12px;
+  margin-top: 2%;
+}
+
+.adminHeader{
+  background: #f4f7fa;
+}
+
+.remarkTable {
+  margin: 0;
+  color: #344a60;
+  font-size: 12px;
+
+  thead th {
+    border-color: #dce5ef;
+    background: #f4f7fa;
+    color: #4255b4;
+    font-size: 10px;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
-    text-align: center;
-    padding: 20px 50px;
-    position: relative;
-    z-index: 2;
-    cursor: pointer;
-    display: inline-block;
-    -webkit-transition: color 250ms ease-in-out;
-    transition: color 250ms ease-in-out;
   }
-  .tab-slider-trigger.active {
-    color: $white;
-    background-image: linear-gradient(to left, #1de9b6, #1dc4e9);
+
+  td {
+    white-space: normal !important;
+    overflow-wrap: anywhere;
   }
-  .tab-slider-body {
-    margin-bottom: 20px;
+}
+
+.modal_style {
+  height: auto;
+  padding: 18px;
+
+  h6 {
+    margin: 0 0 16px;
+    color: #173754;
+    font-size: 16px;
+    font-weight: 600;
   }
-  [type="radio"]:checked, [type="radio"]:not(:checked) {
-    position: absolute;
-    left: 39px;
-    top: -4px;
-    display: inline-block;
-    vertical-align: top;
+
+  .modal-body {
+    padding: 0;
+  }
+}
+
+:host ::ng-deep .ui-dialog {
+  overflow: hidden;
+  border: 1px solid #dce5ef;
+  border-radius: 10px;
+  box-shadow: 0 16px 48px rgba(17, 45, 75, 0.2);
+
+  .ui-dialog-titlebar {
+    padding: 14px 18px;
+    border: 0;
+    border-bottom: 1px solid #e8edf2;
+    background: #fff;
+    color: #173754;
+  }
+
+  .ui-dialog-content {
+    padding: 16px;
+    background: #fff;
+    color: #344a60;
+  }
+}
+
+@media (max-width: 900px) {
+  .contentContainer.app-themed-page {
+    padding: 10px;
+  }
+
+  .app-themed-navigation .fix-nav {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .rbh-primary-tabs {
     width: 100%;
-    height: 20px;
-    z-index: 99;
-    opacity: 0;
-    cursor: pointer;
+    flex-wrap: wrap;
+    margin-left: 0;
   }
-  .form-group{
-    display: flex;
+
+  .rbh-page-heading {
+    min-width: 0 !important;
   }
-  thead{
-    background-image: linear-gradient(to left, #1de9b6, #1dc4e9);
-    color: $white;
+
+  .tab-slider-body.app-themed-card {
+    padding: 14px;
   }
-  thead th{
-    font-weight: font-weight(600);
+
+  .btn_section > .row {
+    row-gap: 12px;
   }
-  .btn_section{
-    display: inline-block;
-    width: 100%;
-    background: #f8f8f8;
-    padding: 10px 15px;
-    margin: 0 0px 15px;
-  }
-  .btn_section .btn{
-    margin: 0px;
-  }
-  .alert-danger{
-    padding:5px 0px;
-    border: none;
-    display: inline-block;
-    width: 100%;
-    margin: 0px;
-  }
-  // select {
-  // background-image:
-  //   linear-gradient(45deg, transparent 50%, gray 50%),
-  //   linear-gradient(135deg, gray 50%, transparent 50%),
-  //   linear-gradient(to right, #ccc, #ccc);
-  // background-position:
-  //   calc(100% - 20px) calc(1em + 2px),
-  //   calc(100% - 15px) calc(1em + 2px),
-  //   calc(100% - 2.5em) 0.5em;
-  // background-size:
-  //   5px 5px,
-  //   5px 5px,
-  //   1px 1.5em;
-  // background-repeat: no-repeat;
-  // }
-  
-  // select:focus {
-  // background-image:
-  //   linear-gradient(45deg, #ccc 50%, transparent 50%),
-  //   linear-gradient(135deg, transparent 50%, #ccc 50%),
-  //   linear-gradient(to right, #ccc, #ccc);
-  // background-position:
-  //   calc(100% - 15px) 1em,
-  //   calc(100% - 20px) 1em,
-  //   calc(100% - 2.5em) 0.5em;
-  // background-size:
-  //   5px 5px,
-  //   5px 5px,
-  //   1px 1.5em;
-  // background-repeat: no-repeat;
-  // border-color: #ccc;
-  // outline: 0;
-  // }
-  .tab-slider-body-new{
-  margin-bottom: 20px;
-  }
-  
-  .sub-tab-slider-trigger{
-  font-family: $font-family;
-  font-weight: font-weight(200);
-  font-size: font-size(12);
-  line-height: 1;
-  color: #aaaeb3;
-  text-transform: uppercase;
-  text-align: center;
-  padding: 15px 25px;
-  position: relative;
-  z-index: 2;
-  cursor: pointer;
-  display: inline-block;
-  transition: color 250ms ease-in-out
-  }
-  
-  .sub-tab-slider-trigger.active{color: $white;
-  background-image: linear-gradient(to left, #1de9b6, #1dc4e9);
-  }
-  .modal-header{
-  border-bottom: none;
-  }
-  .clientcode{
-  font-size: font-size(9);
-  }
-  
-  .tooltip {
-  position: relative;
-  display: inline-block;
-  border-bottom: 1px dotted $black;
-  }
-  
-  .tooltip .tooltiptext {
-  visibility: hidden;
-  width: 120px;
-  background-color: $black;
-  color: $white;
-  text-align: center;
-  border-radius: border(6);
-  padding: 5px 0;
-  
-  /* Position the tooltip */
-  position: absolute;
-  z-index: 1;
-  }
-  
-  .tooltip:hover .tooltiptext {
-  visibility: visible;
-  }
-  
-  .searchDate{
-    margin: 0 -5px;
-    [class*='col-']{
-      padding: 0 5px;
-    }
-  }
-  .btn_section{
-    select{appearance:auto;}
-  }
-.btn.btn_form{
-    &:disabled{
-        background-image: none;
-        color: $black;
+}
+
+@media (min-width: 768px) {
+    .col-md-3 {
+        flex: 0 0 auto;
+        width: 100%;
     }
 }
-.form-control, .form-control[readonly]{
-    &:disabled, &[readonly]{
-        background-color: #e9ecef !important;
-    }
-}
-.dateField {
-  position: relative;
-  .dateFormate {
-    position: absolute;
-    left: 1px;
-    top: 1px;
-    padding: 6px 8px;
-    background: $white;
-    border-radius: 4px;
-    width: 70%;
+
+@media (max-width: 575.98px) {
+  .contentContainer.app-themed-page {
+    padding: 8px;
   }
-  .dateFormate:empty{padding: 0;}
-  .form-control:disabled ~ .dateFormate{background:transparent;}
+
+  .app-themed-navigation .fix-nav {
+    padding: 10px;
+  }
+
+  .rbh-primary-tabs {
+    gap: 2px;
+
+    .nav_content {
+      min-height: 32px;
+      margin: 0;
+      padding: 0 9px;
+      font-size: 11px;
+    }
+  }
+
+  .tab-slider-body.app-themed-card {
+    padding: 12px;
+  }
+
+  .app-themed-page table.app-data-table {
+    min-width: 760px;
+  }
+
+  .downloadOption {
+    justify-content: flex-start;
+  }
 }

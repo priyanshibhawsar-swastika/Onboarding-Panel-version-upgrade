@@ -18,6 +18,7 @@
     // max-height: 320px;
     max-height: calc(100vh - 73px);
     overflow-y: auto;
+    scrollbar-width: thin;
     &.mNotify{
         max-height: calc(100vh - 70px);overflow-y: auto;
     }

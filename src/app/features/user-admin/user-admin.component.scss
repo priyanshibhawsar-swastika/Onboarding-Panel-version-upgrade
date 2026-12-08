@@ -246,6 +246,8 @@ thead th {
 
 .main-container {
     width: 100%;
+    // margin-left: 85px !important;
+    // width: 72% !important;
 }
 
 .boxed {
@@ -1233,7 +1235,7 @@ select {
 
     .admin-tool-card input[type="file"] {
         height: auto;
-        min-height: 42px;
+        min-height: 30px;
         padding: 7px 9px;
         background: $white;
     }

@@ -43,7 +43,6 @@ export class AuditorComponent implements OnInit {
   reportRequestType: any;
   submitted: boolean;
   searchKey:any;
-  accountSearchOpen: boolean = false;
   clientCodeSearchOpen: boolean = false;
   modificationRequestType:any = 0
   modificationData: any = [];

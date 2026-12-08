@@ -11,7 +11,7 @@
  Please wait {{ formatTime(remainingTime) }} minutes
             </div>
 
-             <button (click)="submitBOD()" [disabled]="loading || !buttonVisible" class="btn btn_form mr-3">BOD Done
+             <button (click)="submitBOD()" [disabled]="loading || !buttonVisible" class="btn btn_form mr-3 mt-0">BOD Done
                 <span *ngIf="loading" class="spinner-border spinner-border-sm detail-spinner text-light" role="status">
               <span class="sr-only">Loading...</span>
             </span>

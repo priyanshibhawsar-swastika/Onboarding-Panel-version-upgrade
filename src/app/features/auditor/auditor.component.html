@@ -1,15 +1,18 @@
 <div class="contentContainer auditor-page app-themed-page">
-  <header class="w-100">
-    <mat-toolbar class="fix-nav">
+  <header>
+    <mat-toolbar class="fix-nav justify-content-between">
+      <div>
+        <span class="nav-spacer">Auditor</span>
 
-      <a class="nav_content" [ngClass]="{'active':tabActive=='accountOpen'}"
-        (click)="OnStatusClick('accountOpen')">New Account</a>
-      <a class="nav_content" [ngClass]="{'active':tabActive=='Modification'}"
-        (click)="tabActive!='Modification' ? OnStatusClick('Modification') : ''">Modification</a>
-      <a class="nav_content" [ngClass]="{'active':tabActive=='acReport'}"
-        (click)="OnStatusClick('acReport')">Account Report</a>
-      <a class="nav_content" [ngClass]="{'active':tabActive=='mdReport'}"
-        (click)="OnStatusClick('mdReport')">Modification Report</a>
+        <a class="nav_content" [ngClass]="{'active':tabActive=='accountOpen'}"
+          (click)="OnStatusClick('accountOpen')">New Account</a>
+        <a class="nav_content" [ngClass]="{'active':tabActive=='Modification'}"
+          (click)="tabActive!='Modification' ? OnStatusClick('Modification') : ''">Modification</a>
+        <a class="nav_content" [ngClass]="{'active':tabActive=='acReport'}"
+          (click)="OnStatusClick('acReport')">Account Report</a>
+        <a class="nav_content" [ngClass]="{'active':tabActive=='mdReport'}"
+          (click)="OnStatusClick('mdReport')">Modification Report</a>
+      </div>
     </mat-toolbar>
   </header>
 
@@ -30,24 +33,19 @@
           (click)="viewMode ='tab4';getAuditorData(6,1,25);p = 1">
           Authorized</li>
       </ul> -->
-      <div class="custom-search-form app-themed-actions app-search-toggle">
-        <button type="button" class="app-search-toggle__button" *ngIf="!accountSearchOpen"
-          (click)="accountSearchOpen = true" aria-label="Open account search" title="Search applications">
-          <i class="fa fa-search" aria-hidden="true"></i>
-        </button>
-        <div class="app-search-toggle__fields" *ngIf="accountSearchOpen">
-          <input type="text" (keypress)="Helper.omitSpecialChar($event)" name="search"
-            [(ngModel)]="searchText" autocomplete="off" placeholder="Search applications"
-            aria-label="Search applications" (keyup.enter)="onSearchChange(searchText)">
-          <button type="button" class="app-search-toggle__button" *ngIf="searchText"
-            (click)="searchText = ''; onSearchChange('')" aria-label="Clear account search" title="Clear search">
-            <i class="fa fa-times" aria-hidden="true"></i>
-          </button>
-          <button type="button" class="app-search-toggle__button"
-            (click)="accountSearchOpen = false; searchText = ''; onSearchChange('')"
-            aria-label="Close account search" title="Close search">
-          <i class="fa fa-times" aria-hidden="true"></i>
-          </button>
+      <div class="user-directory-actions">
+        <div class="app-search-toggle user-directory-search">
+          <div class="search-box">
+            <input type="text"
+              (keypress)="Helper.omitSpecialChar($event)"
+              name="search"
+              (keyup.enter)="onSearchChange(searchText)"
+              [(ngModel)]="searchText"
+              autocomplete="off"
+              placeholder="Search applications"
+              aria-label="Search applications">
+            <span class="fa fa-search" aria-hidden="true"></span>
+          </div>
         </div>
       </div>
     </div>

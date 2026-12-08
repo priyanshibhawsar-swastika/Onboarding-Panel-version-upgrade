@@ -1,21 +1,27 @@
-<div class="contentContainer">
+<div class="contentContainer app-themed-page">
 
-  <header class="adminHeader">
+  <header class="adminHeader app-themed-navigation">
     <mat-toolbar class="fix-nav mb-0">
-      <span class="nav-spacer"></span>
-      <a class="nav_content" [ngClass]="{'active':isActive=='RBH'}" (click)="OnStatusClick('RBH')">New Application</a>
-      <a class="nav_content" [ngClass]="{'active':isActive=='modification'}"
-        (click)="OnStatusClick('modification')">Modification</a>
-      <a class="nav_content" [ngClass]="{'active':isActive=='report'}"
-        (click)="OnStatusClick('report')">Report</a>
+      <div class="app-themed-heading rbh-page-heading">
+        <span class="user-list-heading__eyebrow">REGIONAL OPERATIONS</span>
+        <h2>Regional Business Head</h2>
+        <p>Manage applications, modifications, and reports.</p>
+      </div>
+      <nav class="rbh-primary-tabs" aria-label="RBH sections">
+        <a class="nav_content" [ngClass]="{'active':isActive=='RBH'}" (click)="OnStatusClick('RBH')">New Application</a>
+        <a class="nav_content" [ngClass]="{'active':isActive=='modification'}"
+          (click)="OnStatusClick('modification')">Modification</a>
+        <a class="nav_content" [ngClass]="{'active':isActive=='report'}"
+          (click)="OnStatusClick('report')">Report</a>
+      </nav>
     </mat-toolbar>
   </header>
 
 
-  <div class="tab-slider-container m-80">
+  <div class="tab-slider-container app-themed-content">
 
 
-    <div class="tab-slider-body" *ngIf="isActive == 'RBH'">
+    <div class="tab-slider-body app-themed-card" *ngIf="isActive == 'RBH'">
 
       <div class="btn_section">
         <div class="row">
@@ -62,7 +68,6 @@
                 <label>From Date</label>
                 <div class="dateField">
                   <input type="date" class="form-control" [max]="futureDate" (change)="modFromDate()"  placeholder="Start Date"  [(ngModel)]="frmDate">
-                  <span class="dateFormate">{{frmDate | date: 'dd/MM/yyyy'}}</span>
                   </div>
               </div>
 
@@ -70,7 +75,6 @@
                 <label>To Date</label>
                 <div class="dateField">
                   <input type="date" class="form-control" placeholder="End Date" [disabled]="!frmDate" [max]="monthValidation" [min]="frmDate" [(ngModel)]="toDate">
-                  <span class="dateFormate">{{toDate | date: 'dd/MM/yyyy'}}</span>
                   </div>
               </div>
 
@@ -1024,7 +1028,7 @@
     </div>
 
     <!-- Modification -->
-    <div class="tab-slider-body" *ngIf="isActive == 'modification'">
+    <div class="tab-slider-body app-themed-card" *ngIf="isActive == 'modification'">
 
       <div class="btn_section">
         <div class="row">
@@ -1138,7 +1142,7 @@
         <div>
 
 
-          <div class="tab-slider-nav">
+          <div class="tab-slider-nav app-themed-tabs">
             <ul class="tab-slider-tabs">
               <li class="sub-tab-slider-trigger active" [class.active]="subViewModemodification == 'submtab11'" rel="submtab11"
                 (click)="subViewModemodification ='submtab11';getAllModification('open')">
@@ -1465,10 +1469,10 @@
     </div>
 
      <!-- report -->
-     <div class="tab-slider-body" *ngIf="isActive == 'report'">
+     <div class="tab-slider-body app-themed-card" *ngIf="isActive == 'report'">
     
       <div class="">
-        <div class="tab-slider-nav">
+        <div class="tab-slider-nav app-themed-tabs">
           <ul class="tab-slider-tabs">
             <li class="sub-tab-slider-trigger" [ngClass]="{'active':tabActive=='Referral'}" (click)="reportTab('Referral')">Report by Referral</li>
             <li class="sub-tab-slider-trigger" [ngClass]="{'active':tabActive=='Esign'}" (click)="reportTab('Esign')">Report by Esign</li>
